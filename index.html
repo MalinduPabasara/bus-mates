@@ -281,8 +281,69 @@
   }
   .feature .fi{ font-size:19px; }
   .about-footer{ text-align:center; padding:8px 0 2px; }
-  .about-footer .made{ font-size:15px; font-weight:800; }
+  .about-footer .made{ font-size:13.5px; font-weight:700; color:var(--muted); }
   .about-footer .ver{ font-size:12.5px; color:var(--muted); margin-top:4px; font-weight:700; }
+
+  /* ---------- Add bus (owner) ---------- */
+  .add-bus-link-wrap{ text-align:center; margin-top:10px; }
+  .add-bus-link{
+    display:inline-flex; align-items:center; justify-content:center;
+    color:var(--muted); padding:11px 14px; line-height:0;
+  }
+  .add-bus-link svg{ width:22px; height:22px; display:block; }
+  .add-panel .field{ margin-bottom:13px; }
+  .text-input{
+    width:100%; padding:13px 16px; font-size:16px; font-weight:600;
+    background:var(--input); border:1.5px solid var(--line); border-radius:14px; outline:none;
+  }
+  .text-input:focus{ border-color:var(--brand2); box-shadow:0 0 0 3px rgba(37,99,235,.16); }
+  .panel-note{
+    background:var(--chip); border:1px solid var(--line); color:var(--muted);
+    font-size:13.5px; font-weight:600; line-height:1.55;
+    padding:11px 14px; border-radius:12px; margin-bottom:14px;
+  }
+  .panel-actions{ display:flex; gap:10px; margin-top:16px; }
+  .panel-btn{
+    flex:1; padding:14px; border-radius:14px; font-size:15.5px; font-weight:800;
+    background:var(--chip); color:var(--ink); border:1.5px solid var(--line);
+    transition:transform .15s ease;
+  }
+  .panel-btn:active{ transform:scale(.97); }
+  .panel-btn.primary{
+    background:linear-gradient(120deg,var(--brand1),var(--brand2)); color:#fff; border:none;
+    box-shadow:0 10px 22px rgba(37,99,235,.28);
+  }
+  .panel-btn:disabled{ opacity:.55; }
+  .form-error{ color:#dc2626; font-size:14px; font-weight:700; margin-top:12px; line-height:1.5; }
+  [data-theme="dark"] .form-error{ color:#fca5a5; }
+  .form-ok{ color:var(--good); font-size:14px; font-weight:700; margin-top:12px; line-height:1.5; }
+  .type-toggle{ display:flex; gap:8px; margin-bottom:16px; }
+  .type-btn{
+    flex:1; padding:11px 8px; border-radius:12px; font-size:13.5px; font-weight:800;
+    background:var(--chip); border:1.5px solid var(--line); color:var(--muted);
+    transition:background .2s ease,color .2s ease;
+  }
+  .type-btn.active{ background:var(--brand2); border-color:var(--brand2); color:#fff; }
+  .manage-row{ display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:13px; }
+  .manage-row:nth-child(odd){ background:var(--input); }
+  .manage-summary{ flex:1; min-width:0; font-size:14.5px; font-weight:700; overflow-wrap:anywhere; }
+  .delete-btn{
+    flex:0 0 auto; font-size:13px; font-weight:800; white-space:nowrap;
+    color:#dc2626; background:var(--ctb-bg); padding:7px 13px; border-radius:999px;
+  }
+  [data-theme="dark"] .delete-btn{ color:#fca5a5; }
+  .delete-btn.confirm{ background:#dc2626; color:#fff; }
+  .signed-in-row{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    font-size:13.5px; font-weight:700; color:var(--muted);
+  }
+  .signed-in-row span{ flex:1; min-width:0; overflow-wrap:anywhere; }
+  .signout-link{
+    flex:0 0 auto; font-size:13.5px; font-weight:800; color:var(--brand2);
+    padding:6px 10px; border-radius:999px; background:var(--chip);
+    border:1.5px solid var(--line);
+  }
+  [data-theme="dark"] .signout-link{ color:#93c5fd; }
 
   /* ---------- Bottom tab bar ---------- */
   .tabbar{
@@ -463,8 +524,120 @@
       </div>
 
       <div class="about-footer">
-        <p class="made" data-i18n="madeWith">Made with ❤️ for Neluwa</p>
-        <p class="ver" data-i18n="version">Version 3.0</p>
+        <p class="made" data-i18n="madeWith">Made with ❤️</p>
+        <p class="ver" data-i18n="version">Version 3.1</p>
+      </div>
+
+      <p class="add-bus-link-wrap">
+        <button type="button" class="add-bus-link" id="addBusLink" aria-label="Add bus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="4" y="3.5" width="16" height="13.5" rx="2.5"/>
+            <path d="M4 10h16"/>
+            <path d="M7 17v2.3M17 17v2.3"/>
+            <circle cx="7.6" cy="13.8" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="16.4" cy="13.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </p>
+    </section>
+
+    <!-- Add bus panel (owner only, Google sign-in) -->
+    <section class="card add-panel" id="addPanel" style="display:none">
+      <h2 class="section-title" style="margin-bottom:12px" data-i18n="addBusTitle">Add a bus</h2>
+      <div class="panel-note" id="panelOffline" style="display:none"></div>
+
+      <div id="signInGate">
+        <p class="section-sub" data-i18n="signInPrompt">Sign in with Google to add buses. Only the owner account can add or delete buses.</p>
+        <p class="form-error" id="signInError" style="display:none"></p>
+        <div class="panel-actions">
+          <button class="panel-btn primary" id="signInBtn" type="button" data-i18n="signInGoogle">Sign in with Google</button>
+          <button class="panel-btn" id="panelClose1" type="button" data-i18n="close">Close</button>
+        </div>
+      </div>
+
+      <div id="notOwnerGate" style="display:none">
+        <p class="section-sub" id="notOwnerText"></p>
+        <div class="panel-actions">
+          <button class="panel-btn" id="signOutBtn1" type="button" data-i18n="signOut">Sign out</button>
+          <button class="panel-btn" id="panelClose3" type="button" data-i18n="close">Close</button>
+        </div>
+      </div>
+
+      <div id="addFormWrap" style="display:none">
+        <div class="signed-in-row">
+          <span id="signedInAs"></span>
+          <button type="button" class="signout-link" id="signOutBtn2" data-i18n="signOut">Sign out</button>
+        </div>
+        <div class="type-toggle">
+          <button type="button" id="typeColomboBtn" class="type-btn active" data-i18n="typeColombo">Colombo-route bus</button>
+          <button type="button" id="typeVillageBtn" class="type-btn" data-i18n="typeVillage">Village departure from Neluwa</button>
+        </div>
+
+        <div id="colomboFields">
+          <div class="field">
+            <label for="abName" data-i18n="busName">Bus name</label>
+            <input type="text" id="abName" class="text-input" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="abOperator" data-i18n="operator">Operator</label>
+            <div class="select-wrap">
+              <select id="abOperator">
+                <option value="Private" data-i18n="private">Private</option>
+                <option value="CTB">CTB</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="abMorawaka" id="lblStopMorawaka">Morawaka (optional)</label>
+            <input type="time" id="abMorawaka" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abNeluwa" id="lblStopNeluwa">Neluwa</label>
+            <input type="time" id="abNeluwa" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abMathugama" id="lblStopMathugama">Mathugama</label>
+            <input type="time" id="abMathugama" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abColombo" id="lblStopColombo">Colombo</label>
+            <input type="time" id="abColombo" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abReturn" id="lblReturn">Return from Colombo (optional)</label>
+            <input type="time" id="abReturn" class="time-input">
+          </div>
+        </div>
+
+        <div id="villageFields" style="display:none">
+          <div class="field">
+            <label for="abDestination" data-i18n="destination">Destination</label>
+            <div class="select-wrap"><select id="abDestination"></select></div>
+          </div>
+          <div class="field">
+            <label for="abVillageTime" data-i18n="departureTime">Departure time</label>
+            <input type="time" id="abVillageTime" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abVillageOperator" data-i18n="operator">Operator</label>
+            <div class="select-wrap">
+              <select id="abVillageOperator">
+                <option value="Private" data-i18n="private">Private</option>
+                <option value="CTB">CTB</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error" id="addError" style="display:none"></p>
+        <p class="form-ok" id="addOk" style="display:none"></p>
+        <div class="panel-actions">
+          <button class="panel-btn primary" id="addSubmitBtn" type="button" data-i18n="addBus">Add bus</button>
+          <button class="panel-btn" id="panelClose2" type="button" data-i18n="close">Close</button>
+        </div>
+
+        <h3 class="section-title" style="font-size:16px;margin-top:26px;margin-bottom:10px" data-i18n="addedBusesTitle">Added buses</h3>
+        <div id="manageList"></div>
       </div>
     </section>
   </main>
@@ -508,17 +681,17 @@ const VILLAGE_CITIES = ['Galle','Udugama','Dellawa'];
 const COLOMBO_BUSES = [
   { name:'Ruhunu',     operator:'Private', returnTime:'08:55',
     stops:{ Morawaka:'01:30', Neluwa:'02:15', Mathugama:'03:30', Colombo:'05:15' } },
-  { name:'CTB 130',    operator:'CTB',     returnTime:'02:35',
+  { name:'CTB 130',    operator:'CTB',     returnTime:'14:35',
     stops:{ Morawaka:'02:00', Neluwa:'02:45', Mathugama:'04:00', Colombo:'05:30' } },
-  { name:'Maharagama', operator:'Private', returnTime:'01:45',
+  { name:'Maharagama', operator:'Private', returnTime:'13:45',
     stops:{ Neluwa:'03:00', Mathugama:'04:20', Colombo:'06:30' } },
-  { name:'Gamage',     operator:'Private', returnTime:'03:30',
+  { name:'Gamage',     operator:'Private', returnTime:'15:30',
     stops:{ Morawaka:'02:45', Neluwa:'03:45', Mathugama:'05:05', Colombo:'06:45' } },
-  { name:'Jayasinghe', operator:'Private', returnTime:'02:00',
+  { name:'Jayasinghe', operator:'Private', returnTime:'14:00',
     stops:{ Morawaka:'03:40', Neluwa:'04:45', Mathugama:'06:35', Colombo:'08:15' } },
   { name:'Nelum',      operator:'Private', returnTime:'11:00',
     stops:{ Morawaka:'05:00', Neluwa:'06:00', Mathugama:'08:30', Colombo:'10:50' } },
-  { name:'Opatha',     operator:'Private', returnTime:'02:25',
+  { name:'Opatha',     operator:'Private', returnTime:'14:25',
     stops:{ Neluwa:'07:00', Mathugama:'09:25', Colombo:'11:30' } }
 ];
 
@@ -609,8 +782,29 @@ const I18N = {
     how4:'Open the Timetable page to see every bus on both routes.',
     contactTitle:'Contact & support',
     contactText:'Found a wrong time, or a bus we are missing? Let us know and we will update the timetable. Safe travels!',
-    madeWith:'Made with ❤️ for Neluwa', version:'Version 3.0',
-    liveTitle:'People using the app now'
+    madeWith:'Made with ❤️', version:'Version 3.1',
+    liveTitle:'People using the app now',
+    addBus:'Add bus', addBusTitle:'Add a bus',
+    signInPrompt:'Sign in with Google to add buses. Only the owner account can add or delete buses.',
+    signInGoogle:'Sign in with Google',
+    signedInAs:'Signed in as {email}', signOut:'Sign out',
+    notOwner:'This account can\'t add buses. Only the owner account can add or delete buses.',
+    signInFailed:'Sign-in did not complete. Please try again.',
+    close:'Close',
+    connecting:'Connecting…',
+    offlineMsg:'No internet connection. Adding buses needs internet — please try again when you are online.',
+    typeColombo:'Colombo-route bus', typeVillage:'Village departure from Neluwa',
+    busName:'Bus name', operator:'Operator', optional:'optional',
+    returnFromColombo:'Return from Colombo', destination:'Destination',
+    addedOk:'Bus added. It now appears for everyone.',
+    addFailed:'Could not add the bus. Check your connection and try again.',
+    errName:'Please enter a bus name.',
+    errTime:'Please enter a valid time for {field}.',
+    errOrder:'Stop times must be in order along the route.',
+    addedBusesTitle:'Added buses', noAddedBuses:'No buses added yet.',
+    delete:'Delete', deleteConfirm:'Tap again to delete',
+    deletedOk:'Bus deleted.',
+    deleteFailed:'Could not delete. Check your connection and try again.'
   },
   si: {
     subtitle:'නෙළුව බස් වේලාසටහන',
@@ -664,15 +858,37 @@ const I18N = {
     how4:'මාර්ග දෙකේම සියලුම බස් බැලීමට වේලාසටහන පිටුව අරින්න.',
     contactTitle:'සම්බන්ධ වන්න',
     contactText:'වැරදි වේලාවක් හෝ අපට අඩු බස් එකක් දුටුවාද? අපට දන්වන්න, අපි වේලාසටහන යාවත්කාලීන කරන්නෙමු. සුබ ගමනක්!',
-    madeWith:'නෙළුව වෙනුවෙන් ❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.0',
-    liveTitle:'දැන් ඇප් එක භාවිතා කරන අය'
+    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.1',
+    liveTitle:'දැන් ඇප් එක භාවිතා කරන අය',
+    addBus:'බස් එකක් එක් කරන්න', addBusTitle:'බස් එකක් එක් කරන්න',
+    signInPrompt:'බස් එක් කිරීමට Google සමඟ ඇතුළු වන්න. බස් එක් කිරීමට හෝ මැකීමට හැක්කේ හිමිකරුගේ ගිණුමට පමණි.',
+    signInGoogle:'Google සමඟ ඇතුළු වන්න',
+    signedInAs:'{email} ලෙස ඇතුළු වී ඇත', signOut:'ඉවත් වන්න',
+    notOwner:'මෙම ගිණුමට බස් එක් කළ නොහැක. බස් එක් කිරීමට හෝ මැකීමට හැක්කේ හිමිකරුගේ ගිණුමට පමණි.',
+    signInFailed:'ඇතුළු වීම සම්පූර්ණ නොවීය. නැවත උත්සාහ කරන්න.',
+    close:'වසන්න',
+    connecting:'සම්බන්ධ වෙමින් පවතී…',
+    offlineMsg:'අන්තර්ජාල සම්බන්ධතාවක් නැත. බස් එක් කිරීමට අන්තර්ජාලය අවශ්‍යයි. සම්බන්ධ වූ පසු නැවත උත්සාහ කරන්න.',
+    typeColombo:'කොළඹ මාර්ගයේ බස් එක', typeVillage:'නෙළුවෙන් ගම්මාන බස් එක',
+    busName:'බස් එකේ නම', operator:'බස් වර්ගය', optional:'අත්‍යවශ්‍ය නොවේ',
+    returnFromColombo:'කොළඹින් ආපසු පිටත්වීම', destination:'ගමනාන්තය',
+    addedOk:'බස් එක එක් කරන ලදී. දැන් එය සියලු දෙනාටම පෙනේ.',
+    addFailed:'බස් එක එක් කිරීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    errName:'කරුණාකර බස් එකේ නම ඇතුළත් කරන්න.',
+    errTime:'{field} සඳහා නිවැරදි වේලාවක් ඇතුළත් කරන්න.',
+    errOrder:'නැවතුම් වේලාවන් මාර්ගය ඔස්සේ පිළිවෙළට තිබිය යුතුය.',
+    addedBusesTitle:'එක් කළ බස්', noAddedBuses:'තවම බස් එක් කර නැත.',
+    delete:'මකන්න', deleteConfirm:'මැකීමට නැවත ඔබන්න',
+    deletedOk:'බස් එක මකා දමන ලදී.',
+    deleteFailed:'මැකීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.'
   }
 };
 
 /* ---------------- State ---------------- */
 let lang = localStorage.getItem('busMatesLanguage') === 'si' ? 'si' : 'en';
-let theme = localStorage.getItem('busMatesTheme') ||
-  (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+/* Default is always light on first visit (owner's choice); only an
+   explicit toggle choice saved on the device changes it. */
+let theme = localStorage.getItem('busMatesTheme') === 'dark' ? 'dark' : 'light';
 let lastSearch = null; /* {from, to, timeMins} */
 
 /* ---------------- Helpers ---------------- */
@@ -713,6 +929,65 @@ function operatorBadge(op){
     : '<span class="badge badge-priv">' + t('private') + '</span>';
 }
 function villageBusName(op){ return op === 'CTB' ? t('ctbBus') : t('privateBus'); }
+/* Escape text before it goes into innerHTML. Built-in names are safe,
+   but owner-added bus names come from the shared database and must
+   never be able to inject markup. */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+/* ---------------- Owner-added buses (shared via Firebase) ----------------
+   Records live under busmatesBuses in the Realtime Database and are
+   merged with the built-in timetable for every visitor. Anything
+   malformed coming back from the database is dropped here. */
+let addedBuses = [];
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+function validTimeStr(s){ return typeof s === 'string' && TIME_RE.test(s); }
+
+function sanitizeAdded(raw){
+  const out = [];
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const r = raw[id];
+    if (!r || typeof r !== 'object') return;
+    const operator = r.operator === 'CTB' ? 'CTB'
+                   : r.operator === 'Private' ? 'Private' : null;
+    if (!operator) return;
+    if (r.type === 'colombo'){
+      const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
+      const src = (r.stops && typeof r.stops === 'object') ? r.stops : {};
+      const stops = {};
+      let ok = !!name;
+      COLOMBO_ROUTE.forEach(c => {
+        if (src[c] != null && src[c] !== ''){
+          if (validTimeStr(src[c])) stops[c] = src[c]; else ok = false;
+        }
+      });
+      if (!stops.Neluwa || !stops.Mathugama || !stops.Colombo) ok = false;
+      let ret = null;
+      if (r.returnTime != null && r.returnTime !== ''){
+        if (validTimeStr(r.returnTime)) ret = r.returnTime; else ok = false;
+      }
+      if (ok) out.push({ id, type:'colombo', name, operator, stops, returnTime: ret });
+    } else if (r.type === 'village'){
+      if (!VILLAGE_CITIES.includes(r.destination)) return;
+      if (!validTimeStr(r.time)) return;
+      out.push({ id, type:'village', destination:r.destination, time:r.time, operator });
+    }
+  });
+  return out.slice(0, 500);
+}
+
+function allColomboBuses(){
+  return COLOMBO_BUSES.concat(addedBuses.filter(b => b.type === 'colombo'));
+}
+function allVillageRoutes(city){
+  const extra = addedBuses
+    .filter(b => b.type === 'village' && b.destination === city)
+    .map(b => [b.time, b.operator === 'CTB' ? 'CTB' : 'P']);
+  return VILLAGE_ROUTES[city].concat(extra);
+}
 
 /* ---------------- Route logic ---------------- */
 function validDestinations(from){
@@ -728,7 +1003,7 @@ function searchBuses(from, to, timeMins){
   if (onColombo(from) && onColombo(to)){
     const fi = COLOMBO_ROUTE.indexOf(from), ti = COLOMBO_ROUTE.indexOf(to);
     if (fi < ti){ /* forward: per-stop times both ends */
-      const all = COLOMBO_BUSES
+      const all = allColomboBuses()
         .filter(b => b.stops[from] && b.stops[to])
         .map(b => ({ name:b.name, operator:b.operator, dep:b.stops[from], arr:b.stops[to], from, to, note:null }))
         .sort((a,b) => toMin(a.dep) - toMin(b.dep));
@@ -737,7 +1012,8 @@ function searchBuses(from, to, timeMins){
     }
     /* backward */
     if (from === 'Colombo'){ /* return departures; intermediate stop times unknown */
-      const all = COLOMBO_BUSES
+      const all = allColomboBuses()
+        .filter(b => b.returnTime)
         .map(b => ({ name:b.name, operator:b.operator, dep:b.returnTime, arr:null, from, to, note:'arrivalNotListed' }))
         .sort((a,b) => toMin(a.dep) - toMin(b.dep));
       return { kind:'results', items: all.filter(i => toMin(i.dep) >= timeMins),
@@ -747,7 +1023,7 @@ function searchBuses(from, to, timeMins){
   }
 
   if (from === 'Neluwa' && VILLAGE_CITIES.includes(to)){
-    const all = VILLAGE_ROUTES[to]
+    const all = allVillageRoutes(to)
       .map(([time, op]) => ({ name: villageBusName(op === 'P' ? 'Private' : 'CTB'),
                               operator: op === 'P' ? 'Private' : 'CTB',
                               dep: time, arr: null, from, to, note: null }))
@@ -764,11 +1040,11 @@ function searchBuses(from, to, timeMins){
 /* All departures from Neluwa today, sorted (for the hero) */
 function neluwaDepartures(){
   const list = [];
-  COLOMBO_BUSES.forEach(b => list.push({
+  allColomboBuses().forEach(b => list.push({
     name:b.name, operator:b.operator, dep:b.stops.Neluwa, arr:b.stops.Colombo, to:'Colombo'
   }));
   VILLAGE_CITIES.forEach(city => {
-    VILLAGE_ROUTES[city].forEach(([time, op]) => list.push({
+    allVillageRoutes(city).forEach(([time, op]) => list.push({
       name: villageBusName(op === 'P' ? 'Private' : 'CTB'),
       operator: op === 'P' ? 'Private' : 'CTB', dep: time, arr: null, to: city
     }));
@@ -801,13 +1077,13 @@ function renderHero(){
   hero.innerHTML =
     '<div class="hero-label"><span class="live-dot"></span>' + label + '</div>' +
     '<div class="hero-main">' +
-      '<div><div class="hero-name">' + bus.name + '</div>' +
+      '<div><div class="hero-name">' + esc(bus.name) + '</div>' +
       '<div class="hero-route">' + cityName('Neluwa') + ' → ' + cityName(bus.to) + '</div></div>' +
       '<div class="hero-time-block"><div class="hero-time">' + fmt12(bus.dep) + '</div>' + count + '</div>' +
     '</div>' +
     '<div class="hero-meta">' + meta + '</div>' +
     (then ? '<div class="hero-then">' + t('thenNext', {
-        name: then.name, city: cityName(then.to), time: fmt12(then.dep) }) + '</div>' : '');
+        name: esc(then.name), city: cityName(then.to), time: fmt12(then.dep) }) + '</div>' : '');
 }
 
 /* ---------------- Results ---------------- */
@@ -835,7 +1111,7 @@ function resultCard(item, isNext){
   }
 
   return '<article class="bus-card' + (isNext ? ' is-next' : '') + '" style="--stripe:' + stripe + '">' +
-    '<div class="bus-top"><span class="bus-name">' + item.name + '</span>' + operatorBadge(item.operator) +
+    '<div class="bus-top"><span class="bus-name">' + esc(item.name) + '</span>' + operatorBadge(item.operator) +
       (isNext ? '<span class="badge badge-next">★ ' + t('next') + '</span>' : '') + chip + '</div>' +
     '<div class="bus-times">' + times + '</div>' +
     (item.note ? '<p class="bus-note">ℹ️ ' + t(item.note) + '</p>' : '') +
@@ -903,7 +1179,7 @@ function renderTimetable(){
   $('colomboHead').innerHTML =
     '<th>' + t('busCol') + '</th>' +
     COLOMBO_ROUTE.map(c => '<th>' + cityName(c) + '</th>').join('');
-  const buses = [...COLOMBO_BUSES].sort((a,b) => toMin(a.stops.Neluwa) - toMin(b.stops.Neluwa));
+  const buses = [...allColomboBuses()].sort((a,b) => toMin(a.stops.Neluwa) - toMin(b.stops.Neluwa));
   let nextIdx = buses.findIndex(b => toMin(b.stops.Neluwa) >= now);
   const colomboTomorrow = nextIdx === -1;
   if (colomboTomorrow) nextIdx = 0;
@@ -912,13 +1188,14 @@ function renderTimetable(){
     const tag = i === nextIdx
       ? '<span class="next-tag">' + t('next') + (colomboTomorrow ? ' · ' + t('tomorrow') : '') + '</span>' : '';
     return '<tr class="' + (i === nextIdx ? 'is-next' : past ? 'past' : '') + '">' +
-      '<td class="bus-cell">' + b.name + tag + '<br>' + operatorBadge(b.operator) + '</td>' +
+      '<td class="bus-cell">' + esc(b.name) + tag + '<br>' + operatorBadge(b.operator) + '</td>' +
       COLOMBO_ROUTE.map(c => '<td>' + (b.stops[c] ? fmt12(b.stops[c]) : '—') + '</td>').join('') +
     '</tr>';
   }).join('');
 
   /* Return list */
-  const returns = [...COLOMBO_BUSES].sort((a,b) => toMin(a.returnTime) - toMin(b.returnTime));
+  const returns = allColomboBuses().filter(b => b.returnTime)
+    .sort((a,b) => toMin(a.returnTime) - toMin(b.returnTime));
   let rNext = returns.findIndex(b => toMin(b.returnTime) >= now);
   const returnTomorrow = rNext === -1;
   if (returnTomorrow) rNext = 0;
@@ -927,13 +1204,13 @@ function renderTimetable(){
     const tag = i === rNext
       ? '<span class="next-tag">' + t('next') + (returnTomorrow ? ' · ' + t('tomorrow') : '') + '</span>' : '';
     return '<div class="return-row' + (i === rNext ? ' is-next' : past ? ' past' : '') + '">' +
-      '<span class="rname">' + b.name + '</span>' + operatorBadge(b.operator) + tag +
+      '<span class="rname">' + esc(b.name) + '</span>' + operatorBadge(b.operator) + tag +
       '<span class="rtime">' + fmt12(b.returnTime) + '</span></div>';
   }).join('');
 
   /* Village groups */
   $('villageGroups').innerHTML = VILLAGE_CITIES.map(city => {
-    const rows = [...VILLAGE_ROUTES[city]].sort((a,b) => toMin(a[0]) - toMin(b[0]));
+    const rows = [...allVillageRoutes(city)].sort((a,b) => toMin(a[0]) - toMin(b[0]));
     let nIdx = rows.findIndex(([time]) => toMin(time) >= now);
     const tomorrowMode = nIdx === -1;
     if (tomorrowMode) nIdx = 0;
@@ -984,9 +1261,14 @@ function applyLanguage(){
   });
   $('langToggle').textContent = lang === 'en' ? 'සිංහල' : 'English';
   $('livePill').title = t('liveTitle');
+  $('addBusLink').setAttribute('aria-label', t('addBus'));
   const from = $('fromCity').value, to = $('toCity').value;
   fillSelect($('fromCity'), CITIES, from);
   refreshToOptions(to);
+  fillSelect($('abDestination'), VILLAGE_CITIES, $('abDestination').value || 'Galle');
+  renderAddLabels();
+  renderPanelAuth();
+  updatePanelConnection();
   renderChips();
   renderHero();
   if (lastSearch && $('resultsSection').style.display !== 'none'){
@@ -1011,10 +1293,11 @@ function switchPage(name){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ---------------- Live user counter (Firebase) ----------------
-   Same Firebase project as Nihongo Dojo; presence is kept under
-   its own path so the two apps count separately. If Firebase
-   cannot load (offline), the pill shows "—" and nothing breaks. */
+/* ---------------- Firebase: live counter + shared added buses ----------------
+   Same Firebase project as Nihongo Dojo; presence and added buses are
+   kept under their own paths so the two apps stay separate. If Firebase
+   cannot load (offline), the pill shows "—", the built-in timetable
+   works exactly as before, and the add-bus panel says it needs internet. */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCMMxLrggAhJhShYK0DN04xsgbZwzAPz1s",
   authDomain: "nihongo-dojo-ce099.firebaseapp.com",
@@ -1024,7 +1307,22 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "759833739459",
   appId: "1:759833739459:web:ff44dd8d84007371b4e276"
 };
-function initLiveCounter(){
+let fbDb = null;
+let fbAuth = null;
+let fbReady = false;   /* signed in (anonymous or Google) and database reachable */
+let fbSettled = false; /* connection attempt finished, one way or the other */
+let authUser = null;   /* current Firebase user, or null while signed out */
+
+function refreshDynamic(){
+  renderHero();
+  if (lastSearch && $('resultsSection').style.display !== 'none'){
+    renderResults(searchBuses(lastSearch.from, lastSearch.to, lastSearch.timeMins),
+                  lastSearch.from, lastSearch.to);
+  }
+  if ($('page-timetable').classList.contains('active')) renderTimetable();
+}
+
+function initFirebase(){
   const el = $('liveCount');
   try {
     const load = src => new Promise((res, rej) => {
@@ -1040,23 +1338,316 @@ function initLiveCounter(){
         if (typeof firebase === 'undefined' || !firebase.initializeApp) throw new Error('firebase unavailable');
         if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
         const db = firebase.database();
-        return firebase.auth().signInAnonymously().then(() => {
+        const auth = firebase.auth();
+        fbDb = db;
+        fbAuth = auth;
+
+        /* Presence + listeners are set up once and kept across
+           anonymous <-> Google sign-in changes, so the live counter
+           never breaks when the owner signs in or out. */
+        let presenceRef = null;
+        let countListening = false;
+        let busesListening = false;
+        const ensurePresence = () => {
+          if (presenceRef) return;
           const id = 'v' + Math.random().toString(36).slice(2, 10);
-          const ref = db.ref('busmatesPresence/' + id);
-          ref.onDisconnect().remove();
-          ref.set({ t: Date.now() });
+          presenceRef = db.ref('busmatesPresence/' + id);
+          presenceRef.onDisconnect().remove();
+          presenceRef.set({ t: Date.now() });
+        };
+        const listenCount = () => {
+          if (countListening) return;
+          countListening = true;
           db.ref('busmatesPresence').on('value', snap => {
             const v = snap.val();
             const n = v ? Object.keys(v).length : 0;
             el.textContent = String(Math.max(n, 1));
-          }, () => { el.textContent = '—'; });
+          }, () => { countListening = false; el.textContent = '—'; });
+        };
+        const listenBuses = () => {
+          if (busesListening) return;
+          busesListening = true;
+          db.ref('busmatesBuses').on('value', snap => {
+            addedBuses = sanitizeAdded(snap.val());
+            refreshDynamic();
+            renderManageList();
+          }, () => { busesListening = false; /* keep built-in data only */ });
+        };
+
+        /* Complete a redirect sign-in if the popup flow fell back to it */
+        auth.getRedirectResult().catch(err => {
+          if (err && err.code && err.code !== 'auth/no-auth-event') showSignInError(t('signInFailed'));
+        });
+
+        auth.onAuthStateChanged(user => {
+          authUser = user;
+          renderPanelAuth();
+          if (!user){
+            /* Signed out: fall back to anonymous so the counter and
+               shared buses keep working for every visitor. */
+            auth.signInAnonymously().catch(() => {
+              el.textContent = '—';
+              fbSettled = true;
+              updatePanelConnection();
+            });
+            return;
+          }
+          fbReady = true;
+          fbSettled = true;
+          updatePanelConnection();
+          ensurePresence();
+          listenCount();
+          listenBuses();
         });
       })
-      .catch(() => { el.textContent = '—'; });
+      .catch(() => {
+        el.textContent = '—';
+        fbSettled = true;
+        updatePanelConnection();
+      });
   } catch (e) {
     el.textContent = '—';
+    fbSettled = true;
+    updatePanelConnection();
   }
 }
+
+/* ---------------- Add bus panel (owner) ----------------
+   Locked to the owner's Google account. The email below is only an
+   identifier, not a secret: Firebase verifies the Google sign-in,
+   and the Realtime Database rules only allow writes from this
+   verified account, so reading this file gives nobody access. */
+const OWNER_EMAIL = 'alllecture2022@gmail.com';
+let addType = 'colombo';
+let pendingDeleteId = null;
+let pendingDeleteTimer = null;
+
+function updatePanelConnection(){
+  const note = $('panelOffline');
+  if (!note) return;
+  if (fbReady){
+    note.style.display = 'none';
+    note.textContent = '';
+  } else {
+    note.style.display = 'block';
+    note.textContent = fbSettled ? t('offlineMsg') : t('connecting');
+  }
+}
+function renderAddLabels(){
+  $('lblStopMorawaka').textContent = cityName('Morawaka') + ' (' + t('optional') + ')';
+  $('lblStopNeluwa').textContent = cityName('Neluwa');
+  $('lblStopMathugama').textContent = cityName('Mathugama');
+  $('lblStopColombo').textContent = cityName('Colombo');
+  $('lblReturn').textContent = t('returnFromColombo') + ' (' + t('optional') + ')';
+}
+function isOwner(u){
+  return !!u && !u.isAnonymous && u.email === OWNER_EMAIL && u.emailVerified === true;
+}
+function renderPanelAuth(){
+  const gate = $('signInGate'), notOwner = $('notOwnerGate'), form = $('addFormWrap');
+  if (!gate || !notOwner || !form) return;
+  if (isOwner(authUser)){
+    gate.style.display = 'none';
+    notOwner.style.display = 'none';
+    form.style.display = 'block';
+    $('signedInAs').textContent = t('signedInAs', { email: authUser.email });
+    renderManageList();
+  } else if (authUser && !authUser.isAnonymous){
+    gate.style.display = 'none';
+    form.style.display = 'none';
+    notOwner.style.display = 'block';
+    $('notOwnerText').textContent =
+      t('signedInAs', { email: authUser.email || '' }) + ' ' + t('notOwner');
+  } else {
+    gate.style.display = 'block';
+    notOwner.style.display = 'none';
+    form.style.display = 'none';
+  }
+}
+function showSignInError(msg){
+  const e = $('signInError');
+  if (!e) return;
+  e.textContent = msg;
+  e.style.display = 'block';
+}
+function doSignIn(){
+  $('signInError').style.display = 'none';
+  if (!fbAuth || typeof firebase === 'undefined'){
+    showSignInError(t('offlineMsg'));
+    return;
+  }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  fbAuth.signInWithPopup(provider).catch(err => {
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/web-storage-unsupported'){
+      /* Mobile browsers often block popups: fall back to redirect.
+         getRedirectResult() in initFirebase completes it on return. */
+      fbAuth.signInWithRedirect(provider).catch(() => showSignInError(t('signInFailed')));
+    } else if (code === 'auth/popup-closed-by-user' ||
+               code === 'auth/cancelled-popup-request'){
+      /* The user closed the popup themselves: stay quiet. */
+    } else {
+      showSignInError(t('signInFailed'));
+    }
+  });
+}
+function doSignOut(){
+  if (fbAuth){
+    fbAuth.signOut().catch(() => {});
+    /* onAuthStateChanged re-renders the panel and restores the
+       anonymous session behind the live counter. */
+  } else {
+    authUser = null;
+    renderPanelAuth();
+  }
+}
+function openAddPanel(){
+  $('addPanel').style.display = 'block';
+  updatePanelConnection();
+  renderPanelAuth();
+  $('addPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function closeAddPanel(){ $('addPanel').style.display = 'none'; }
+function setAddType(type){
+  addType = type;
+  $('typeColomboBtn').classList.toggle('active', type === 'colombo');
+  $('typeVillageBtn').classList.toggle('active', type === 'village');
+  $('colomboFields').style.display = type === 'colombo' ? 'block' : 'none';
+  $('villageFields').style.display = type === 'village' ? 'block' : 'none';
+}
+function showAddError(msg){
+  const e = $('addError');
+  e.textContent = msg;
+  e.style.display = 'block';
+  $('addOk').style.display = 'none';
+}
+function showAddOk(msg){
+  const e = $('addOk');
+  e.textContent = msg;
+  e.style.display = 'block';
+  $('addError').style.display = 'none';
+}
+function submitAddBus(){
+  let record = null;
+  if (addType === 'colombo'){
+    const name = $('abName').value.trim();
+    if (!name){ showAddError(t('errName')); return; }
+    const stops = {};
+    const fields = [
+      ['Morawaka', 'abMorawaka', false],
+      ['Neluwa', 'abNeluwa', true],
+      ['Mathugama', 'abMathugama', true],
+      ['Colombo', 'abColombo', true]
+    ];
+    for (const [city, id, required] of fields){
+      const v = $(id).value;
+      if (!v){
+        if (required){ showAddError(t('errTime', { field: cityName(city) })); return; }
+        continue;
+      }
+      if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return; }
+      stops[city] = v;
+    }
+    const ordered = COLOMBO_ROUTE.filter(c => stops[c]).map(c => toMin(stops[c]));
+    for (let i = 1; i < ordered.length; i++){
+      if (ordered[i] <= ordered[i - 1]){ showAddError(t('errOrder')); return; }
+    }
+    record = { type:'colombo', name:name.slice(0, 40),
+               operator:$('abOperator').value, stops, createdAt:Date.now() };
+    const ret = $('abReturn').value;
+    if (ret){
+      if (!validTimeStr(ret)){ showAddError(t('errTime', { field: t('returnFromColombo') })); return; }
+      record.returnTime = ret;
+    }
+  } else {
+    const time = $('abVillageTime').value;
+    if (!validTimeStr(time)){ showAddError(t('errTime', { field: t('departureTime') })); return; }
+    record = { type:'village', destination:$('abDestination').value, time,
+               operator:$('abVillageOperator').value, createdAt:Date.now() };
+  }
+  if (!isOwner(authUser)){ showAddError(t('notOwner')); return; }
+  if (!fbReady || !fbDb){ showAddError(t('offlineMsg')); return; }
+  const btn = $('addSubmitBtn');
+  btn.disabled = true;
+  fbDb.ref('busmatesBuses').push(record).then(() => {
+    showAddOk(t('addedOk'));
+    ['abName','abMorawaka','abNeluwa','abMathugama','abColombo','abReturn','abVillageTime']
+      .forEach(id => { $(id).value = ''; });
+  }).catch(() => {
+    showAddError(t('addFailed'));
+  }).then(() => { btn.disabled = false; });
+}
+function renderManageList(){
+  const wrap = $('manageList');
+  if (!wrap) return;
+  if (!addedBuses.length){
+    wrap.innerHTML = '<p class="section-sub" style="margin:0">' + t('noAddedBuses') + '</p>';
+    return;
+  }
+  wrap.innerHTML = addedBuses.map(b => {
+    const summary = b.type === 'colombo'
+      ? esc(b.name) + ' · ' + cityName('Neluwa') + ' ' + fmt12(b.stops.Neluwa) +
+        ' → ' + cityName('Colombo') + ' ' + fmt12(b.stops.Colombo)
+      : cityName('Neluwa') + ' → ' + cityName(b.destination) + ' · ' + fmt12(b.time);
+    const confirming = pendingDeleteId === b.id;
+    return '<div class="manage-row"><span class="manage-summary">' + summary + '</span>' +
+      operatorBadge(b.operator) +
+      '<button type="button" class="delete-btn' + (confirming ? ' confirm' : '') +
+      '" data-del="' + esc(b.id) + '">' +
+      (confirming ? t('deleteConfirm') : t('delete')) + '</button></div>';
+  }).join('');
+}
+function handleDeleteClick(btn){
+  const id = btn.getAttribute('data-del');
+  if (pendingDeleteId !== id){
+    pendingDeleteId = id;
+    renderManageList();
+    clearTimeout(pendingDeleteTimer);
+    pendingDeleteTimer = setTimeout(() => {
+      pendingDeleteId = null;
+      renderManageList();
+    }, 3500);
+    return;
+  }
+  clearTimeout(pendingDeleteTimer);
+  pendingDeleteId = null;
+  if (!isOwner(authUser) || !fbReady || !fbDb){
+    showAddError(t('deleteFailed'));
+    renderManageList();
+    return;
+  }
+  fbDb.ref('busmatesBuses/' + id).remove().then(() => {
+    showAddOk(t('deletedOk'));
+  }).catch(() => {
+    showAddError(t('deleteFailed'));
+  });
+}
+
+/* Local test hook: lets verification inject sample added-bus records
+   and simulate auth states without network. Affects only this page's
+   rendering; real writes are still enforced by database rules. */
+window.BusMatesTest = {
+  setAddedBuses: function(raw){
+    addedBuses = sanitizeAdded(raw);
+    refreshDynamic();
+    renderManageList();
+  },
+  getAddedBuses: function(){ return addedBuses; },
+  setAuthState: function(state){
+    if (state === 'owner'){
+      authUser = { email: OWNER_EMAIL, emailVerified: true, isAnonymous: false };
+    } else if (state === 'non-owner'){
+      authUser = { email: 'someone.else@example.com', emailVerified: true, isAnonymous: false };
+    } else if (state === 'anonymous'){
+      authUser = { email: null, emailVerified: false, isAnonymous: true };
+    } else {
+      authUser = null;
+    }
+    renderPanelAuth();
+  }
+};
 
 /* ---------------- Init ---------------- */
 function init(){
@@ -1131,17 +1722,26 @@ function init(){
     }
   });
 
-  /* Keep hero, countdowns and highlights fresh */
-  setInterval(() => {
-    renderHero();
-    if (lastSearch && $('resultsSection').style.display !== 'none'){
-      renderResults(searchBuses(lastSearch.from, lastSearch.to, lastSearch.timeMins),
-                    lastSearch.from, lastSearch.to);
-    }
-    if ($('page-timetable').classList.contains('active')) renderTimetable();
-  }, 30000);
+  /* Add bus panel (owner) */
+  $('addBusLink').addEventListener('click', openAddPanel);
+  $('signInBtn').addEventListener('click', doSignIn);
+  $('signOutBtn1').addEventListener('click', doSignOut);
+  $('signOutBtn2').addEventListener('click', doSignOut);
+  $('panelClose1').addEventListener('click', closeAddPanel);
+  $('panelClose2').addEventListener('click', closeAddPanel);
+  $('panelClose3').addEventListener('click', closeAddPanel);
+  $('typeColomboBtn').addEventListener('click', () => setAddType('colombo'));
+  $('typeVillageBtn').addEventListener('click', () => setAddType('village'));
+  $('addSubmitBtn').addEventListener('click', submitAddBus);
+  $('manageList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-del]');
+    if (btn) handleDeleteClick(btn);
+  });
 
-  setTimeout(initLiveCounter, 600);
+  /* Keep hero, countdowns and highlights fresh */
+  setInterval(refreshDynamic, 30000);
+
+  setTimeout(initFirebase, 600);
 }
 
 document.addEventListener('DOMContentLoaded', init);
