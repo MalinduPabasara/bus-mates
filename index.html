@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-band="day">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -320,18 +320,34 @@
   .route-head{ display:flex; align-items:center; gap:10px; margin-bottom:4px; }
   .route-dot{ width:13px; height:13px; border-radius:50%; flex:0 0 13px; }
   .table-wrap{ position:relative; }
-  .table-wrap::after{
-    content:""; position:absolute; top:0; right:-6px; bottom:0; width:30px; pointer-events:none;
-    background:linear-gradient(to right, transparent, var(--card));
-  }
-  @media (min-width:760px){ .table-wrap::after{ display:none; } }
-  .table-scroll{ overflow-x:auto; margin:12px -6px 0; padding:0 6px; }
-  table.tt{ width:100%; border-collapse:separate; border-spacing:0; font-size:14.5px; min-width:520px; }
+  .table-scroll{ margin:12px 0 0; }
+  table.tt{ width:100%; border-collapse:separate; border-spacing:0; font-size:14px; table-layout:fixed; }
+  table.tt th:nth-child(1){ width:24%; }
+  table.tt th:nth-child(n+2){ width:19%; }
   table.tt th{
     text-align:left; font-size:12px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
     color:var(--muted); padding:9px 10px; border-bottom:2px solid var(--line); white-space:nowrap;
   }
-  table.tt td{ padding:12px 10px; border-bottom:1px solid var(--line); white-space:nowrap; font-weight:600; }
+  table.tt td{ padding:12px 3px; border-bottom:1px solid var(--line); white-space:nowrap; font-weight:600; font-size:12px; }
+  table.tt th{ padding:9px 2px; font-size:9px; letter-spacing:0; }
+  table.tt td.bus-cell{ white-space:normal; overflow-wrap:anywhere; font-size:13px; }
+  table.tt .owner-actions{ display:flex; flex-wrap:wrap; margin:6px 0 0; }
+  table.tt .edit-btn, table.tt .owner-actions .delete-btn{ padding:5px 8px; font-size:11px; }
+  .more-btn{ font-size:12px; font-weight:800; white-space:nowrap; color:var(--brand2); background:var(--chip); border:1.5px solid var(--line); padding:6px 11px; border-radius:999px; margin-top:7px; }
+  [data-theme="dark"] .more-btn{ color:#93c5fd; }
+  table.tt tr.more-row td{ white-space:normal; background:var(--input); border-radius:0 0 12px 12px; padding:12px 14px; }
+  .more-group{ margin-bottom:9px; }
+  .more-group:last-child{ margin-bottom:0; }
+  .more-group-title{ font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+  .more-stop{ display:flex; justify-content:space-between; gap:12px; padding:4px 0; font-size:14px; }
+  .more-stop .mp{ font-weight:700; overflow-wrap:anywhere; }
+  .more-stop .mt{ font-weight:800; white-space:nowrap; }
+  .more-none{ font-size:13.5px; color:var(--muted); font-weight:600; }
+  @media (max-width:560px){ #page-timetable .card{ padding-left:12px; padding-right:12px; } }
+  @media (min-width:760px){
+    table.tt td{ font-size:14.5px; padding:12px 10px; }
+    table.tt th{ font-size:12px; padding:9px 10px; letter-spacing:.6px; }
+  }
   table.tt tr:last-child td{ border-bottom:none; }
   table.tt td.bus-cell{ font-weight:800; }
   table.tt tr.is-next td{ background:var(--good-bg); }
@@ -397,6 +413,18 @@
     font-size:13.5px; font-weight:600; line-height:1.55;
     padding:11px 14px; border-radius:12px; margin-bottom:14px;
   }
+  .stop-row{ display:grid; grid-template-columns:1fr 118px; gap:8px; margin-bottom:8px; align-items:center; }
+  .stop-row .place-input{ width:100%; padding:12px 13px; font-size:15.5px; font-weight:600; background:var(--input); border:1.5px solid var(--line); border-radius:12px; outline:none; min-width:0; }
+  .stop-row .place-input:focus{ border-color:var(--brand2); box-shadow:0 0 0 3px rgba(37,99,235,.16); }
+  .stop-row .time-input{ padding:11px 10px; font-size:15.5px; border-radius:12px; min-width:0; }
+  .stop-row .dir-wrap{ position:relative; grid-column:1 / 2; }
+  .stop-row .dir-wrap select{ width:100%; appearance:none; -webkit-appearance:none; padding:11px 34px 11px 13px; font-size:14.5px; font-weight:700; background:var(--input); border:1.5px solid var(--line); border-radius:12px; outline:none; }
+  .stop-row .dir-wrap::after{ content:""; position:absolute; right:13px; top:50%; width:9px; height:9px; pointer-events:none; border-right:2.5px solid var(--muted); border-bottom:2.5px solid var(--muted); transform:translateY(-70%) rotate(45deg); }
+  .stop-row .remove-place-btn{ grid-column:2 / 3; justify-self:end; font-size:13px; font-weight:800; color:#dc2626; background:var(--ctb-bg); padding:8px 13px; border-radius:999px; }
+  [data-theme="dark"] .stop-row .remove-place-btn{ color:#fca5a5; }
+  .add-place-btn{ width:100%; padding:12px; border-radius:12px; font-size:14.5px; font-weight:800; color:var(--brand2); background:var(--chip); border:1.5px dashed var(--line); margin:2px 0 14px; }
+  [data-theme="dark"] .add-place-btn{ color:#93c5fd; }
+  .stops-label{ display:block; font-size:12.5px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); margin:4px 0 8px; }
   .panel-actions{ display:flex; gap:10px; margin-top:16px; }
   .panel-btn{
     flex:1; padding:14px; border-radius:14px; font-size:15.5px; font-weight:800;
@@ -440,6 +468,57 @@
   }
   [data-theme="dark"] .signout-link{ color:#93c5fd; }
 
+
+  /* ---------- Update requests (v3.9) ---------- */
+  .request-btn{ font-size:12px; font-weight:800; white-space:nowrap; color:#9a3412; background:#ffedd5; border:1.5px solid #fed7aa; padding:6px 11px; border-radius:999px; margin-top:7px; }
+  [data-theme="dark"] .request-btn{ color:#fdba74; background:#431407; border-color:#7c2d12; }
+  table.tt .request-btn{ display:block; padding:5px 7px; font-size:11px; white-space:normal; line-height:1.3; max-width:88px; text-align:center; }
+  .return-row .request-btn{ margin-top:0; }
+  .bus-card .request-btn{ margin-top:12px; }
+  .chip-request-btn{ font-size:11px; font-weight:800; width:24px; height:24px; border-radius:50%; background:#ffedd5; color:#9a3412; border:1.5px solid #fed7aa; line-height:1; padding:0; }
+  [data-theme="dark"] .chip-request-btn{ color:#fdba74; background:#431407; border-color:#7c2d12; }
+  .time-chip.is-next .chip-request-btn{ background:rgba(255,255,255,.25); color:#fff; border-color:rgba(255,255,255,.4); }
+  .req-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .req-head .section-title{ margin-bottom:0; }
+  .req-badge{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 7px; border-radius:999px; background:#dc2626; color:#fff; font-size:13px; font-weight:900; }
+  .tab{ position:relative; }
+  .tab-badge{ position:absolute; top:4px; right:calc(50% - 26px); min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:#dc2626; color:#fff; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .req-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .req-actions .panel-btn{ flex:1 1 160px; }
+  .req-list{ margin-top:8px; }
+  .req-row{ padding:12px; border-radius:13px; margin-bottom:9px; background:var(--input); border:1px solid var(--line); }
+  .req-row-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .req-bus{ font-weight:900; font-size:15px; overflow-wrap:anywhere; }
+  .req-meta{ font-size:13px; color:var(--muted); font-weight:600; margin-top:4px; overflow-wrap:anywhere; line-height:1.55; }
+  .req-note{ font-size:13.5px; margin-top:7px; line-height:1.55; overflow-wrap:anywhere; }
+  .status-tag.pending{ background:#fef3c7; color:#92400e; }
+  .status-tag.approved{ background:var(--good-bg); color:var(--good); }
+  .status-tag.rejected{ background:var(--ctb-bg); color:#dc2626; }
+  [data-theme="dark"] .status-tag.pending{ background:#451a03; color:#fcd34d; }
+  [data-theme="dark"] .status-tag.rejected{ color:#fca5a5; }
+  .diff-list{ margin-top:10px; display:grid; gap:6px; }
+  .diff-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; font-weight:700; padding:8px 10px; border-radius:10px; background:var(--card); border:1px solid var(--line); }
+  .diff-row .diff-place{ flex:1; min-width:110px; overflow-wrap:anywhere; }
+  .diff-row .diff-old{ color:var(--muted); text-decoration:line-through; }
+  .diff-row .diff-arrow{ color:var(--muted); }
+  .diff-row.changed{ border-color:#f59e0b; background:#fffbeb; }
+  .diff-row.added{ border-color:var(--good); background:var(--good-bg); }
+  .diff-row.removed{ border-color:#fca5a5; background:#fef2f2; }
+  [data-theme="dark"] .diff-row.changed{ background:#451a03; }
+  [data-theme="dark"] .diff-row.removed{ background:#450a0a; }
+  .diff-tag{ font-size:10px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; padding:2px 7px; border-radius:999px; background:var(--chip); color:var(--muted); }
+  .req-decide{ display:flex; gap:10px; margin-top:12px; }
+  .accept-btn{ flex:1; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; color:#fff; background:var(--good); }
+  .reject-btn{ flex:1; padding:12px; border-radius:12px; font-size:14.5px; font-weight:900; color:#dc2626; background:var(--ctb-bg); border:1.5px solid #fecaca; }
+  [data-theme="dark"] .reject-btn{ color:#fca5a5; border-color:#7f1d1d; }
+  .reject-btn.confirm{ background:#dc2626; color:#fff; }
+  .accept-btn:disabled,.reject-btn:disabled{ opacity:.55; }
+  .note-input{ width:100%; padding:12px 14px; font-size:15.5px; font-weight:600; background:var(--input); border:1.5px solid var(--line); border-radius:14px; outline:none; resize:vertical; min-height:64px; font-family:inherit; }
+  .note-input:focus{ border-color:var(--brand2); box-shadow:0 0 0 3px rgba(37,99,235,.16); }
+  .toast{ position:fixed; left:50%; transform:translate(-50%,20px); bottom:calc(92px + env(safe-area-inset-bottom)); z-index:80; max-width:calc(100% - 36px); padding:13px 18px; border-radius:14px; background:#14532d; color:#fff; font-size:14.5px; font-weight:800; box-shadow:0 16px 36px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .25s ease,transform .25s ease; text-align:center; }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .req-empty{ font-size:14px; color:var(--muted); font-weight:600; padding:10px 2px; }
+
   /* ---------- Bottom tab bar ---------- */
   .tabbar{
     position:fixed; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom));
@@ -468,11 +547,294 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation-duration:.001s !important; transition-duration:.001s !important; }
   }
-</style>
+
+  /* Time-of-day header (v3.8): html[data-band] set by JS from local time:
+     morning 05-11 Sunrise, day 11-16 Fresh Light, evening 16-19 Sunset, night 19-05 Night Glass. */
+  
+  /* ---------- Common ---------- */
+  .header{ position:relative; overflow:hidden; isolation:isolate; transition:background 1.2s ease,box-shadow 1.2s ease; }
+  .header-inner{ position:relative; z-index:2; }
+  .header-art{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .header-art svg{ width:100%; height:100%; display:block; }
+  .header-art .art{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
+  html[data-band="morning"] .header-art .art-morning,
+  html[data-band="day"] .header-art .art-day,
+  html[data-band="evening"] .header-art .art-evening,
+  html[data-band="night"] .header-art .art-night{ opacity:1; }
+  .header .live-pill{ min-height:40px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .header .lang-btn{ height:40px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .header .icon-btn{ width:40px; height:40px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .header .app-title{ line-height:1.15; padding-bottom:2px; }
+  
+  /* ---------- Morning · Sunrise Route ---------- */
+  html[data-band="morning"] .header{
+    background:
+      radial-gradient(560px 240px at 82% -40px, rgba(255,214,120,.85), rgba(255,214,120,0) 62%),
+      linear-gradient(115deg,#f97316 0%,#ec4899 48%,#7c3aed 100%);
+    color:#fff; border-radius:0 0 34px 34px;
+    box-shadow:0 18px 40px rgba(219,39,119,.34);
+  }
+  html[data-band="morning"] .logo-badge{
+    background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.55);
+    border-radius:18px; box-shadow:0 10px 24px rgba(124,45,18,.30), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  html[data-band="morning"] .app-title{ text-shadow:0 2px 14px rgba(124,45,18,.38); letter-spacing:.3px; }
+  html[data-band="morning"] .app-subtitle{ opacity:.96; font-weight:600; text-shadow:0 1px 8px rgba(124,45,18,.35); }
+  html[data-band="morning"] .live-pill,
+  html[data-band="morning"] .lang-btn,
+  html[data-band="morning"] .icon-btn{
+    background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.48); color:#fff;
+    box-shadow:0 6px 18px rgba(124,45,18,.22), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  html[data-theme="dark"][data-band="morning"] .header{
+    background:
+      radial-gradient(560px 240px at 82% -40px, rgba(251,146,60,.55), rgba(251,146,60,0) 62%),
+      linear-gradient(115deg,#9a3412 0%,#9d174d 48%,#4c1d95 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.5);
+  }
+  
+  /* ---------- Night · Night Glass Route ---------- */
+  html[data-band="night"] .header{
+    background:
+      radial-gradient(700px 300px at 88% -80px, rgba(34,211,238,.30), rgba(34,211,238,0) 60%),
+      radial-gradient(520px 260px at 4% 120%, rgba(124,58,237,.34), rgba(124,58,237,0) 62%),
+      linear-gradient(118deg,#070d1f 0%,#0b1e33 55%,#0d2f3a 100%);
+    color:#f2fbff; border-radius:0 0 34px 34px;
+    box-shadow:0 18px 42px rgba(3,10,28,.5), inset 0 -1px 0 rgba(103,232,249,.45);
+  }
+  html[data-band="night"] .logo-badge{
+    background:rgba(10,26,46,.62); border:1.5px solid rgba(103,232,249,.65);
+    border-radius:18px; box-shadow:0 0 0 4px rgba(34,211,238,.12), 0 10px 26px rgba(0,0,0,.45);
+  }
+  html[data-band="night"] .app-title{
+    background:linear-gradient(92deg,#ffffff 20%,#a5f3fc 72%,#67e8f9 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 12px rgba(34,211,238,.28));
+  }
+  html[data-band="night"] .app-subtitle{ color:#b9d9e8; opacity:1; font-weight:600; letter-spacing:.2px; }
+  html[data-band="night"] .live-pill,
+  html[data-band="night"] .lang-btn,
+  html[data-band="night"] .icon-btn{
+    background:rgba(8,22,42,.58); border:1px solid rgba(103,232,249,.45); color:#e6fbff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 6px 18px rgba(0,0,0,.35);
+  }
+  html[data-theme="dark"][data-band="night"] .header{
+    box-shadow:0 18px 42px rgba(0,0,0,.65), inset 0 -1px 0 rgba(103,232,249,.55);
+  }
+  
+  /* ---------- Day · Fresh Light Art ---------- */
+  html[data-band="day"] .header{
+    background:
+      radial-gradient(520px 240px at 92% -60px, rgba(251,191,36,.34), rgba(251,191,36,0) 62%),
+      radial-gradient(560px 280px at -4% 130%, rgba(45,212,191,.28), rgba(45,212,191,0) 62%),
+      linear-gradient(112deg,#fffaf0 0%,#eef6ff 52%,#f5f0ff 100%);
+    color:#16203c; border-radius:0 0 34px 34px;
+    box-shadow:0 16px 38px rgba(22,32,60,.13), inset 0 -1px 0 rgba(22,32,60,.06);
+  }
+  html[data-band="day"] .logo-badge{
+    background:linear-gradient(135deg,#0d9488,#2563eb 58%,#db2777);
+    border:2px solid #ffffff; border-radius:18px;
+    box-shadow:0 12px 26px rgba(37,99,235,.32);
+  }
+  html[data-band="day"] .app-title{
+    background:linear-gradient(92deg,#0f766e 0%,#2563eb 46%,#7c3aed 76%,#db2777 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  html[data-band="day"] .app-subtitle{ color:#5b6b8c; opacity:1; font-weight:700; }
+  html[data-band="day"] .live-pill,
+  html[data-band="day"] .lang-btn,
+  html[data-band="day"] .icon-btn{
+    background:rgba(255,255,255,.88); border:1px solid #e2e8f5; color:#24304f;
+    box-shadow:0 7px 18px rgba(22,32,60,.10);
+  }
+  html[data-theme="dark"][data-band="day"] .header{
+    background:
+      radial-gradient(520px 240px at 92% -60px, rgba(251,191,36,.20), rgba(251,191,36,0) 62%),
+      radial-gradient(560px 280px at -4% 130%, rgba(45,212,191,.20), rgba(45,212,191,0) 62%),
+      linear-gradient(112deg,#141c33 0%,#16233f 52%,#211a3d 100%);
+    color:#edf1fa; box-shadow:0 16px 38px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.08);
+  }
+  html[data-theme="dark"][data-band="day"] .app-title{
+    background:linear-gradient(92deg,#5eead4 0%,#93c5fd 46%,#c4b5fd 76%,#f9a8d4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  html[data-theme="dark"][data-band="day"] .app-subtitle{ color:#aab6d3; }
+  html[data-theme="dark"][data-band="day"] .live-pill,
+  html[data-theme="dark"][data-band="day"] .lang-btn,
+  html[data-theme="dark"][data-band="day"] .icon-btn{
+    background:rgba(29,41,71,.88); border:1px solid #33436e; color:#edf1fa;
+    box-shadow:0 7px 18px rgba(0,0,0,.35);
+  }
+  html[data-theme="dark"][data-band="day"] .logo-badge{ border-color:rgba(255,255,255,.28); }
+  
+  /* ---------- Evening · Sunset Route (derived from Sunrise, deeper dusk) ---------- */
+  html[data-band="evening"] .header{
+    background:
+      radial-gradient(520px 260px at 80% 118%, rgba(251,146,60,.80), rgba(251,146,60,0) 62%),
+      radial-gradient(420px 200px at 8% -30%, rgba(190,24,93,.45), rgba(190,24,93,0) 65%),
+      linear-gradient(115deg,#7c2d12 0%,#be185d 52%,#4c1d95 100%);
+    color:#fff7ed; border-radius:0 0 34px 34px;
+    box-shadow:0 18px 40px rgba(124,45,18,.42);
+  }
+  html[data-band="evening"] .logo-badge{
+    background:rgba(255,237,213,.20); border:1.5px solid rgba(255,214,170,.60);
+    border-radius:18px; box-shadow:0 10px 24px rgba(67,20,7,.40), inset 0 1px 0 rgba(255,237,213,.55);
+  }
+  html[data-band="evening"] .app-title{ text-shadow:0 2px 14px rgba(67,20,7,.50); letter-spacing:.3px; }
+  html[data-band="evening"] .app-subtitle{ opacity:.97; font-weight:600; text-shadow:0 1px 8px rgba(67,20,7,.45); }
+  html[data-band="evening"] .live-pill,
+  html[data-band="evening"] .lang-btn,
+  html[data-band="evening"] .icon-btn{
+    background:rgba(255,237,213,.18); border:1px solid rgba(255,214,170,.52); color:#fff7ed;
+    box-shadow:0 6px 18px rgba(67,20,7,.30), inset 0 1px 0 rgba(255,237,213,.45);
+  }
+  html[data-theme="dark"][data-band="evening"] .header{
+    background:
+      radial-gradient(520px 260px at 80% 118%, rgba(234,88,12,.55), rgba(234,88,12,0) 62%),
+      radial-gradient(420px 200px at 8% -30%, rgba(157,23,77,.40), rgba(157,23,77,0) 65%),
+      linear-gradient(115deg,#431407 0%,#831843 52%,#312e81 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.55);
+  }
+  </style>
+<script>
+/* Time-of-day header + auto dark mode (local time):
+   morning 05-11, day 11-16, evening 16-19, night 19-05.
+   Night band => dark mode automatically; other bands => light.
+   A manual moon-toggle tap overrides auto only for the current
+   period (one night, or one daytime stretch): the override is
+   stored with its period id, so reloading in the same period
+   keeps the user's choice, and the next night<->day transition
+   (19:00 / 05:00) clears it and auto resumes. Runs in <head>
+   before first paint, so there is no flash of the wrong theme. */
+(function(){
+  var META = { morning:'#db2777', day:'#eef6ff', evening:'#9a3412', night:'#0b1e33' };
+  var OVERRIDE_KEY = 'busMatesThemeOverride';
+  var LEGACY_KEY = 'busMatesTheme';
+  function bandForHour(h){
+    return (h >= 5 && h < 11) ? 'morning'
+         : (h >= 11 && h < 16) ? 'day'
+         : (h >= 16 && h < 19) ? 'evening' : 'night';
+  }
+  /* Period id: a night is named by the date it started (19:00),
+     a daytime stretch by its own date. It changes exactly at the
+     05:00 and 19:00 transitions. */
+  function periodId(now){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var h = now.getHours();
+    if (h < 5) d.setDate(d.getDate() - 1); /* after midnight: last night */
+    var stamp = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    return ((h >= 19 || h < 5) ? 'night-' : 'day-') + stamp;
+  }
+  var currentPeriod = null;
+  function readOverride(){
+    try {
+      var raw = localStorage.getItem(OVERRIDE_KEY);
+      if (raw){
+        var o = JSON.parse(raw);
+        if (o && (o.theme === 'dark' || o.theme === 'light') && o.period) return o;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function applyTimeTheme(now){
+    now = now || new Date();
+    var band = bandForHour(now.getHours());
+    var period = periodId(now);
+    currentPeriod = period;
+    var override = readOverride();
+    if (!override){
+      /* One-time migration: a theme saved by the old always-remember
+         toggle counts as a manual choice for the current period only. */
+      try {
+        var legacy = localStorage.getItem(LEGACY_KEY);
+        if (legacy === 'dark' || legacy === 'light'){
+          override = { theme: legacy, period: period };
+          localStorage.setItem(OVERRIDE_KEY, JSON.stringify(override));
+          localStorage.removeItem(LEGACY_KEY); /* migrate once only */
+        }
+      } catch (e) {}
+    }
+    var theme;
+    if (override && override.period === period){
+      theme = override.theme; /* user's manual choice for this period */
+    } else {
+      if (override){ try { localStorage.removeItem(OVERRIDE_KEY); } catch (e) {} }
+      theme = band === 'night' ? 'dark' : 'light'; /* auto */
+    }
+    var root = document.documentElement;
+    var changed = root.getAttribute('data-band') !== band ||
+                  root.getAttribute('data-theme') !== theme;
+    root.setAttribute('data-band', band);
+    root.setAttribute('data-theme', theme);
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c1120' : META[band]);
+    /* Keep the main script's theme variable / toggle icon in sync
+       when a transition happens while the app is open. */
+    if (changed && typeof window.__onAutoThemeChange === 'function'){
+      window.__onAutoThemeChange(theme, band);
+    }
+    return { band: band, theme: theme, period: period };
+  }
+  applyTimeTheme();
+  setInterval(function(){ applyTimeTheme(); }, 60000);
+  window.__headerBandForHour = bandForHour;
+  window.__busMatesPeriodId = periodId;
+  window.__busMatesCurrentPeriod = function(){ return currentPeriod; };
+  window.__applyTimeTheme = applyTimeTheme;
+})();
+</script>
 </head>
 <body>
 
 <header class="header">
+  <div class="header-art" aria-hidden="true">
+    <svg class="art art-morning" viewBox="0 0 1200 190" preserveAspectRatio="none" focusable="false">
+      <path d="M0,128 C220,84 380,150 620,116 C860,82 1020,132 1200,104 L1200,190 L0,190 Z" fill="#581c87" opacity=".30"/>
+      <path d="M0,158 C260,118 470,172 720,142 C940,116 1080,152 1200,138 L1200,190 L0,190 Z" fill="#3b0764" opacity=".42"/>
+      <path d="M-20,182 C300,128 560,196 860,146 C1010,122 1120,140 1230,124" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 14" opacity=".75"/>
+      <circle cx="860" cy="146" r="7" fill="#ffffff" opacity=".95"/>
+      <circle cx="300" cy="150" r="6" fill="#ffffff" opacity=".8"/>
+    </svg>
+    <svg class="art art-day" viewBox="0 0 1200 190" preserveAspectRatio="none" focusable="false">
+      <defs><linearGradient id="hdrArc" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#14b8a6"/><stop offset=".42" stop-color="#2563eb"/>
+        <stop offset=".74" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/>
+      </linearGradient></defs>
+      <path d="M-20,176 C300,104 560,190 850,128 C1000,96 1110,116 1230,92" fill="none" stroke="url(#hdrArc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14" opacity=".85"/>
+      <g stroke="#ffffff" stroke-width="3">
+        <circle cx="240" cy="140" r="9" fill="#14b8a6"/>
+        <circle cx="520" cy="158" r="9" fill="#2563eb"/>
+        <circle cx="800" cy="136" r="10" fill="#7c3aed"/>
+        <circle cx="1060" cy="106" r="9" fill="#db2777"/>
+      </g>
+    </svg>
+    <svg class="art art-evening" viewBox="0 0 1200 190" preserveAspectRatio="none" focusable="false">
+      <ellipse cx="625" cy="132" rx="108" ry="40" fill="#fdba74" opacity=".35"/>
+      <ellipse cx="625" cy="132" rx="82" ry="29" fill="#ffedd5" opacity=".90"/>
+      <g fill="none" stroke="#fff7ed" stroke-width="3" stroke-linecap="round" opacity=".75">
+        <path d="M720,32 q10,-9 20,0 q10,-9 20,0"/>
+        <path d="M845,20 q8,-7 16,0 q8,-7 16,0"/>
+        <path d="M985,44 q9,-8 18,0 q9,-8 18,0"/>
+      </g>
+      <path d="M0,132 C230,92 400,154 640,120 C880,86 1030,136 1200,110 L1200,190 L0,190 Z" fill="#2e1065" opacity=".48"/>
+      <path d="M0,160 C270,122 480,174 730,144 C950,118 1090,154 1200,140 L1200,190 L0,190 Z" fill="#1e1b4b" opacity=".62"/>
+      <path d="M-20,184 C300,132 560,198 860,148 C1010,124 1120,142 1230,126" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 14" opacity=".85"/>
+      <circle cx="860" cy="148" r="7" fill="#ffedd5" opacity=".95"/>
+      <circle cx="300" cy="152" r="6" fill="#ffedd5" opacity=".85"/>
+    </svg>
+    <svg class="art art-night" viewBox="0 0 1200 190" preserveAspectRatio="none" focusable="false">
+      <g fill="#bae6fd"><circle cx="90" cy="34" r="2.4" opacity=".8"/><circle cx="250" cy="18" r="1.8" opacity=".6"/>
+      <circle cx="470" cy="40" r="2.2" opacity=".7"/><circle cx="700" cy="22" r="1.7" opacity=".55"/>
+      <circle cx="930" cy="44" r="2.4" opacity=".8"/><circle cx="1120" cy="24" r="1.9" opacity=".65"/>
+      <circle cx="610" cy="66" r="1.6" opacity=".5"/><circle cx="150" cy="74" r="1.6" opacity=".5"/></g>
+      <path d="M-20,168 C260,96 470,178 720,118 C920,72 1080,110 1230,76" fill="none" stroke="#22d3ee" stroke-width="9" stroke-linecap="round" opacity=".20"/>
+      <path d="M-20,168 C260,96 470,178 720,118 C920,72 1080,110 1230,76" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11" opacity=".95"/>
+      <g><circle cx="250" cy="130" r="8" fill="#0b1e33" stroke="#67e8f9" stroke-width="3"/>
+      <circle cx="540" cy="150" r="8" fill="#0b1e33" stroke="#a78bfa" stroke-width="3"/>
+      <circle cx="830" cy="98" r="9" fill="#ecfeff" stroke="#22d3ee" stroke-width="3"/>
+      <circle cx="1085" cy="96" r="8" fill="#0b1e33" stroke="#f0abfc" stroke-width="3"/></g>
+    </svg>
+  </div>
   <div class="header-inner">
     <div class="header-top">
       <div class="logo-badge" aria-hidden="true">🚌</div>
@@ -652,12 +1014,12 @@
 
       <div class="about-item">
         <h3>📞 <span data-i18n="contactTitle">Contact &amp; support</span></h3>
-        <p data-i18n="contactText">Found a wrong time, or a bus we are missing? Let us know and we will update the timetable. Safe travels!</p>
+        <p data-i18n="contactText">Found a wrong time, or a bus we are missing? Send an update request below with your Gmail — the admin will check and accept it. Safe travels!</p>
       </div>
 
       <div class="about-footer">
         <p class="made" data-i18n="madeWith">Made with ❤️</p>
-        <p class="ver" data-i18n="version">Version 3.7</p>
+        <p class="ver" data-i18n="version">Version 3.9</p>
       </div>
 
       <p class="add-bus-link-wrap">
@@ -671,6 +1033,115 @@
           </svg>
         </button>
       </p>
+    </section>
+
+
+    <!-- Update requests (v3.9): anyone with a Gmail can request a
+         bus-time change; only the super admin can accept it. -->
+    <section class="card" id="requestsCard">
+      <div class="req-head">
+        <h2 class="section-title" data-i18n="requestsTitle">Bus time update requests</h2>
+        <span class="req-badge" id="adminPendingBadge" style="display:none"></span>
+      </div>
+      <p class="section-sub" data-i18n="requestsSub">Saw a wrong time or a missing bus? Sign in with your Gmail and send a request. The admin checks and accepts it before anything changes.</p>
+      <div id="requestsAuthArea"></div>
+      <div class="req-actions">
+        <button type="button" class="panel-btn primary" id="requestNewBusBtn" data-i18n="requestNewBus">Request a new bus</button>
+      </div>
+      <div id="myRequestsWrap" style="display:none">
+        <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:8px" data-i18n="myRequests">My requests</h3>
+        <div class="req-list" id="myRequestsList"></div>
+      </div>
+      <div id="adminRequestsWrap" style="display:none">
+        <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:8px" data-i18n="adminRequests">Requests to check</h3>
+        <div class="req-list" id="adminRequestsList"></div>
+        <div id="adminHistoryWrap" style="display:none">
+          <h3 class="section-title" style="font-size:15px;margin-top:20px;margin-bottom:8px" data-i18n="recentDecisions">Recent decisions</h3>
+          <div class="req-list" id="adminHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request form (signed-in users) -->
+    <section class="card add-panel" id="requestPanel" style="display:none">
+      <h2 class="section-title" id="requestPanelTitle" style="margin-bottom:12px">Request update</h2>
+      <div id="requestSignInGate" style="display:none">
+        <p class="section-sub" data-i18n="requestSignInPrompt">Sign in with your Gmail to send this request. Only the admin can accept it — your request does not change the timetable by itself.</p>
+        <p class="form-error" id="requestSignInError" style="display:none"></p>
+        <div class="panel-actions">
+          <button class="panel-btn primary" id="requestSignInBtn" type="button" data-i18n="signInGoogle">Sign in with Google</button>
+          <button class="panel-btn" id="requestClose1" type="button" data-i18n="close">Close</button>
+        </div>
+      </div>
+      <div id="requestFormWrap" style="display:none">
+        <div class="signed-in-row">
+          <span id="requestSignedInAs"></span>
+          <button type="button" class="signout-link" id="requestSignOutBtn" data-i18n="signOut">Sign out</button>
+        </div>
+        <div class="type-toggle" id="requestTypeToggle" style="display:none">
+          <button type="button" id="reqTypeColomboBtn" class="type-btn active" data-i18n="typeColombo">Colombo-route bus</button>
+          <button type="button" id="reqTypeVillageBtn" class="type-btn" data-i18n="typeVillage">Village departure from Neluwa</button>
+        </div>
+        <div id="reqColomboFields">
+          <p class="panel-note" data-i18n="requestFormNote">Change the times, or add a place this bus stops. The admin will check your request before it is accepted.</p>
+          <div class="field">
+            <label for="reqName" data-i18n="busName">Bus name</label>
+            <input type="text" id="reqName" class="text-input" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="reqOperator" data-i18n="operator">Operator</label>
+            <div class="select-wrap">
+              <select id="reqOperator">
+                <option value="Private" data-i18n="private">Private</option>
+                <option value="CTB">CTB</option>
+                <option value="A/C">A/C</option>
+                <option value="Unknown" data-i18n="operatorNotListed">Operator not listed</option>
+              </select>
+            </div>
+          </div>
+          <span class="stops-label" data-i18n="placesAndTimes">Places &amp; times</span>
+          <div id="reqStopRows"></div>
+          <button type="button" class="add-place-btn" id="reqAddPlaceBtn" data-i18n="addPlace">+ Add place</button>
+        </div>
+        <div id="reqVillageFields" style="display:none">
+          <div class="field">
+            <label for="reqVillageName" id="lblReqVillageName">Bus name (optional)</label>
+            <input type="text" id="reqVillageName" class="text-input" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="reqDestination" data-i18n="destination">Destination</label>
+            <div class="select-wrap"><select id="reqDestination"></select></div>
+          </div>
+          <div class="field">
+            <label for="reqVillageTime" data-i18n="departureTime">Departure time</label>
+            <input type="time" id="reqVillageTime" class="time-input">
+          </div>
+          <div class="field">
+            <label for="reqVillageOperator" data-i18n="operator">Operator</label>
+            <div class="select-wrap">
+              <select id="reqVillageOperator">
+                <option value="Private" data-i18n="private">Private</option>
+                <option value="CTB">CTB</option>
+                <option value="A/C">A/C</option>
+                <option value="Unknown" data-i18n="operatorNotListed">Operator not listed</option>
+              </select>
+            </div>
+          </div>
+          <span class="stops-label" data-i18n="otherPlaces">Other places this bus stops</span>
+          <div id="reqVillageStopRows"></div>
+          <button type="button" class="add-place-btn" id="reqAddVillagePlaceBtn" data-i18n="addPlace">+ Add place</button>
+        </div>
+        <div class="field">
+          <label for="reqNote" data-i18n="requestNote">Note for the admin (optional)</label>
+          <textarea id="reqNote" class="note-input" maxlength="200" rows="2"></textarea>
+        </div>
+        <p class="form-error" id="requestError" style="display:none"></p>
+        <p class="form-ok" id="requestOk" style="display:none"></p>
+        <div class="panel-actions">
+          <button class="panel-btn primary" id="requestSubmitBtn" type="button" data-i18n="sendRequest">Send request</button>
+          <button class="panel-btn" id="requestClose2" type="button" data-i18n="close">Close</button>
+        </div>
+      </div>
     </section>
 
     <!-- Add bus panel (owner only, Google sign-in) -->
@@ -706,7 +1177,7 @@
         </div>
 
         <div id="colomboFields">
-          <p class="panel-note" data-i18n="optionalPlaces">All places are optional — fill only the times you know. A bus name and at least one time are needed.</p>
+          <p class="panel-note" data-i18n="optionalPlaces">Add only the places and times you know. A bus name and at least one place with a time are needed.</p>
           <div class="field">
             <label for="abName" data-i18n="busName">Bus name</label>
             <input type="text" id="abName" class="text-input" maxlength="40" autocomplete="off">
@@ -722,46 +1193,19 @@
               </select>
             </div>
           </div>
-          <div class="field">
-            <label for="abMorawaka" id="lblStopMorawaka">Morawaka (optional)</label>
-            <input type="time" id="abMorawaka" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abNeluwa" id="lblStopNeluwa">Neluwa</label>
-            <input type="time" id="abNeluwa" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abMathugama" id="lblStopMathugama">Mathugama</label>
-            <input type="time" id="abMathugama" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abKadawatha" id="lblStopKadawatha">Kadawatha (optional)</label>
-            <input type="time" id="abKadawatha" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abColombo" id="lblStopColombo">Colombo (optional)</label>
-            <input type="time" id="abColombo" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abReturn" id="lblReturn">Return from Colombo (optional)</label>
-            <input type="time" id="abReturn" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abRetKadawatha" id="lblRetKadawatha">Return Kadawatha (optional)</label>
-            <input type="time" id="abRetKadawatha" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abRetNeluwa" id="lblRetNeluwa">Return Neluwa (optional)</label>
-            <input type="time" id="abRetNeluwa" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abRetMathugama" id="lblRetMathugama">Return Mathugama (optional)</label>
-            <input type="time" id="abRetMathugama" class="time-input">
-          </div>
-          <div class="field">
-            <label for="abRetMorawaka" id="lblRetMorawaka">Return Morawaka (optional)</label>
-            <input type="time" id="abRetMorawaka" class="time-input">
-          </div>
+          <span class="stops-label" data-i18n="placesAndTimes">Places &amp; times</span>
+          <div id="stopRows"></div>
+          <button type="button" class="add-place-btn" id="addPlaceBtn" data-i18n="addPlace">+ Add place</button>
+          <datalist id="placeSuggestions">
+            <option value="Morawaka"></option>
+            <option value="Neluwa"></option>
+            <option value="Mathugama"></option>
+            <option value="Kadawatha"></option>
+            <option value="Colombo"></option>
+            <option value="Galle"></option>
+            <option value="Udugama"></option>
+            <option value="Dellawa"></option>
+          </datalist>
         </div>
 
         <div id="villageFields" style="display:none">
@@ -788,6 +1232,9 @@
               </select>
             </div>
           </div>
+          <span class="stops-label" data-i18n="otherPlaces">Other places this bus stops</span>
+          <div id="villageStopRows"></div>
+          <button type="button" class="add-place-btn" id="addVillagePlaceBtn" data-i18n="addPlace">+ Add place</button>
         </div>
 
         <p class="form-error" id="addError" style="display:none"></p>
@@ -816,6 +1263,8 @@
 
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <nav class="tabbar" aria-label="Main">
   <button class="tab active" id="tab-home" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
@@ -828,6 +1277,7 @@
   <button class="tab" id="tab-about" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg>
     <span data-i18n="about">About</span>
+    <span class="tab-badge" id="aboutTabBadge" style="display:none"></span>
   </button>
 </nav>
 
@@ -866,7 +1316,17 @@ const VILLAGE_CITIES = ['Galle','Udugama','Dellawa'];
    and Morawaka start were NOT given — not invented.
    v3.7 (2026-12-29): renamed Neluwa-Kadawatha (A/C), operator A/C.
    Owner edit/delete for ALL buses via Firebase override/tombstone
-   records; add form: every place optional. */
+   records; add form: every place optional.
+   v3.8 (2027-01-01): timetable main columns Morawaka/Neluwa/Mathugama/
+   Kadawatha only + per-bus More expansion (Colombo, return, custom
+   stops). Add/edit forms use dynamic place+time+direction rows; edit
+   shows only stops that already have times. Custom stops saved as
+   customStops:[{place,time,dir}]; standard places still map to
+   stops/returnTime/returnStops so search/hero are unchanged.
+   v3.9 (2027-01-01): anyone signed in with Gmail can REQUEST a bus
+   time update or a new bus (busmatesRequests); only the super admin
+   (owner account) can accept/reject. Requests never change the
+   timetable by themselves; busmatesBuses writes stay owner-only. */
 const COLOMBO_BUSES = [
   { id:'builtin-colombo-madhuka', name:'Madhuka',    operator:'Private', returnTime:'08:50',
     stops:{ Morawaka:'01:30', Mathugama:'03:35', Colombo:'05:00' },
@@ -992,7 +1452,7 @@ const I18N = {
     how4:'Open the Timetable page to see every bus on both routes.',
     contactTitle:'Contact & support',
     contactText:'Found a wrong time, or a bus we are missing? Let us know and we will update the timetable. Safe travels!',
-    madeWith:'Made with ❤️', version:'Version 3.7',
+    madeWith:'Made with ❤️', version:'Version 3.9',
     liveTitle:'People using the app now',
     addBus:'Add bus', addBusTitle:'Add a bus',
     signInPrompt:'Sign in with Google to manage buses. Only the owner account can add, update or delete buses.',
@@ -1011,7 +1471,15 @@ const I18N = {
     errName:'Please enter a bus name.',
     errTime:'Please enter a valid time for {field}.',
     errOrder:'Stop times must be in order along the route.',
-    optionalPlaces:'All places are optional — fill only the times you know. A bus name and at least one time are needed.',
+    optionalPlaces:'Add only the places and times you know. A bus name and at least one place with a time are needed.',
+    more:'More', less:'Less', otherStops:'Other stops',
+    noMoreStops:'No other stops listed for this bus.',
+    placesAndTimes:'Places & times', otherPlaces:'Other places this bus stops',
+    place:'Place', addPlace:'+ Add place', removePlace:'Remove',
+    goToColombo:'Go to Colombo', returnFromColomboDir:'Return from Colombo',
+    goDir:'Go', returnDir:'Return',
+    errPlaceTime:'Please enter both the place and the time for each row, or remove the empty row.',
+    errDuplicateStop:'That place is already added for this direction.',
     edit:'Edit', updateBus:'Update bus', updateBusTitle:'Update bus', cancelEdit:'Cancel edit',
     manageBusesTitle:'Manage all buses', filterAll:'All buses', filterChanged:'Edited / deleted',
     editedTag:'Edited', deletedTag:'Deleted', addedTag:'Added', restore:'Restore',
@@ -1021,6 +1489,32 @@ const I18N = {
     addedBusesTitle:'Added buses', noAddedBuses:'No buses added yet.',
     delete:'Delete', deleteConfirm:'Tap again to delete',
     deletedOk:'Bus deleted.',
+    requestUpdate:'Request update', requestNewBus:'Request a new bus',
+    requestsTitle:'Bus time update requests',
+    requestsSub:'Saw a wrong time or a missing bus? Sign in with your Gmail and send a request. The admin checks and accepts it before anything changes.',
+    requestSignInPrompt:'Sign in with your Gmail to send this request. Only the admin can accept it — your request does not change the timetable by itself.',
+    requestFormNote:'Change the times, or add a place this bus stops. The admin will check your request before it is accepted.',
+    requestNote:'Note for the admin (optional)', sendRequest:'Send request',
+    requestSent:'Request sent. The admin will check it — see My requests below.',
+    requestFailed:'Could not send the request. Check your connection and try again.',
+    requestWait:'Please wait {s} seconds before sending another request.',
+    requestBadWords:'Please remove bad words from the bus name or note.',
+    myRequests:'My requests', noMyRequests:'No requests yet.',
+    adminRequests:'Requests to check', noPendingRequests:'No pending requests. 🎉',
+    recentDecisions:'Recent decisions',
+    statusPending:'Pending', statusApproved:'Accepted', statusRejected:'Rejected',
+    accept:'Accept', reject:'Reject', rejectConfirm:'Tap again to reject',
+    acceptedOk:'Request accepted. The timetable is updated for everyone.',
+    rejectedOk:'Request rejected.',
+    decideFailed:'Could not complete that. Check your connection and try again.',
+    reqTypeUpdate:'Update request', reqTypeAdd:'New bus request',
+    diffChanged:'Changed', diffAdded:'Added', diffRemoved:'Removed',
+    diffName:'Bus name', diffOperator:'Operator', diffDestination:'Destination',
+    noChanges:'No time changes in this request.',
+    busNotFound:'This bus is no longer in the timetable, so it cannot be accepted.',
+    requestedBy:'By {name} · {email}',
+    signInToRequest:'Sign in with Gmail to request updates',
+    updateFor:'Request update — {name}', newBusRequestTitle:'Request a new bus',
     deleteFailed:'Could not delete. Check your connection and try again.'
   },
   si: {
@@ -1086,7 +1580,7 @@ const I18N = {
     how4:'මාර්ග දෙකේම සියලුම බස් බැලීමට වේලාසටහන පිටුව අරින්න.',
     contactTitle:'සම්බන්ධ වන්න',
     contactText:'වැරදි වේලාවක් හෝ අපට අඩු බස් එකක් දුටුවාද? අපට දන්වන්න, අපි වේලාසටහන යාවත්කාලීන කරන්නෙමු. සුබ ගමනක්!',
-    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.7',
+    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.9',
     liveTitle:'දැන් ඇප් එක භාවිතා කරන අය',
     addBus:'බස් එකක් එක් කරන්න', addBusTitle:'බස් එකක් එක් කරන්න',
     signInPrompt:'බස් එක් කිරීමට Google සමඟ ඇතුළු වන්න. බස් එක් කිරීමට හෝ මැකීමට හැක්කේ හිමිකරුගේ ගිණුමට පමණි.',
@@ -1105,7 +1599,15 @@ const I18N = {
     errName:'කරුණාකර බස් එකේ නම ඇතුළත් කරන්න.',
     errTime:'{field} සඳහා නිවැරදි වේලාවක් ඇතුළත් කරන්න.',
     errOrder:'නැවතුම් වේලාවන් මාර්ගය ඔස්සේ පිළිවෙළට තිබිය යුතුය.',
-    optionalPlaces:'සියලුම ස්ථාන අත්‍යවශ්‍ය නොවේ — ඔබ දන්නා වේලාවන් පමණක් පුරවන්න. බස් නමක් සහ අවම වශයෙන් එක් වේලාවක් අවශ්‍යයි.',
+    optionalPlaces:'ඔබ දන්නා ස්ථාන සහ වේලාවන් පමණක් එක් කරන්න. බස් නමක් සහ වේලාවක් සහිත අවම වශයෙන් එක් ස්ථානයක් අවශ්‍යයි.',
+    more:'තව', less:'අඩු', otherStops:'වෙනත් නැවතුම්',
+    noMoreStops:'මෙම බස් එක සඳහා වෙනත් නැවතුම් සඳහන් නැත.',
+    placesAndTimes:'ස්ථාන සහ වේලාවන්', otherPlaces:'මෙම බස් එක නවත්වන වෙනත් ස්ථාන',
+    place:'ස්ථානය', addPlace:'+ ස්ථානයක් එක් කරන්න', removePlace:'ඉවත් කරන්න',
+    goToColombo:'කොළඹට යන විට', returnFromColomboDir:'කොළඹින් ආපසු එන විට',
+    goDir:'යන විට', returnDir:'ආපසු එන විට',
+    errPlaceTime:'කරුණාකර එක් එක් පේළියට ස්ථානය සහ වේලාව යන දෙකම ඇතුළත් කරන්න, නැතහොත් හිස් පේළිය ඉවත් කරන්න.',
+    errDuplicateStop:'එම ස්ථානය එම දිශාව සඳහා දැනටමත් එක් කර ඇත.',
     edit:'සංස්කරණය', updateBus:'බස් එක යාවත්කාලීන කරන්න', updateBusTitle:'බස් එක යාවත්කාලීන කරන්න', cancelEdit:'සංස්කරණය අවලංගු කරන්න',
     manageBusesTitle:'සියලුම බස් කළමනාකරණය', filterAll:'සියලුම බස්', filterChanged:'සංස්කරණය කළ / මැකූ',
     editedTag:'සංස්කරණය කළා', deletedTag:'මැකුවා', addedTag:'එක් කළා', restore:'ආපසු ගන්න',
@@ -1115,15 +1617,42 @@ const I18N = {
     addedBusesTitle:'එක් කළ බස්', noAddedBuses:'තවම බස් එක් කර නැත.',
     delete:'මකන්න', deleteConfirm:'මැකීමට නැවත ඔබන්න',
     deletedOk:'බස් එක මකා දමන ලදී.',
+    requestUpdate:'යාවත්කාලීනයක් ඉල්ලන්න', requestNewBus:'අලුත් බස් එකක් ඉල්ලන්න',
+    requestsTitle:'බස් වේලාව යාවත්කාලීන ඉල්ලීම්',
+    requestsSub:'වැරදි වේලාවක් හෝ අඩු බස් එකක් දුටුවාද? ඔබේ Gmail එකෙන් ඇතුළු වී ඉල්ලීමක් එවන්න. කිසිවක් වෙනස් වීමට පෙර පරිපාලක එය පරීක්ෂා කර පිළිගනී.',
+    requestSignInPrompt:'මෙම ඉල්ලීම එවීමට ඔබේ Gmail එකෙන් ඇතුළු වන්න. එය පිළිගත හැක්කේ පරිපාලකට පමණි — ඔබේ ඉල්ලීමෙන් පමණක් වේලාසටහන වෙනස් නොවේ.',
+    requestFormNote:'වේලාවන් වෙනස් කරන්න, නැතහොත් මෙම බස් එක නවත්වන ස්ථානයක් එක් කරන්න. පිළිගැනීමට පෙර පරිපාලක ඔබේ ඉල්ලීම පරීක්ෂා කරයි.',
+    requestNote:'පරිපාලකට සටහනක් (අත්‍යවශ්‍ය නොවේ)', sendRequest:'ඉල්ලීම එවන්න',
+    requestSent:'ඉල්ලීම එවන ලදී. පරිපාලක එය පරීක්ෂා කරයි — පහත මගේ ඉල්ලීම් බලන්න.',
+    requestFailed:'ඉල්ලීම එවීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    requestWait:'තවත් ඉල්ලීමක් එවීමට පෙර තත්පර {s} ක් රැඳී සිටින්න.',
+    requestBadWords:'කරුණාකර බස් නමෙන් හෝ සටහනෙන් නරක වචන ඉවත් කරන්න.',
+    myRequests:'මගේ ඉල්ලීම්', noMyRequests:'තවම ඉල්ලීම් නැත.',
+    adminRequests:'පරීක්ෂා කිරීමට ඇති ඉල්ලීම්', noPendingRequests:'බලාපොරොත්තු වන ඉල්ලීම් නැත. 🎉',
+    recentDecisions:'මෑත තීරණ',
+    statusPending:'බලාපොරොත්තුවෙන්', statusApproved:'පිළිගත්තා', statusRejected:'ප්‍රතික්ෂේප කළා',
+    accept:'පිළිගන්න', reject:'ප්‍රතික්ෂේප කරන්න', rejectConfirm:'ප්‍රතික්ෂේප කිරීමට නැවත ඔබන්න',
+    acceptedOk:'ඉල්ලීම පිළිගන්නා ලදී. වේලාසටහන සියලු දෙනාටම යාවත්කාලීන විය.',
+    rejectedOk:'ඉල්ලීම ප්‍රතික්ෂේප කරන ලදී.',
+    decideFailed:'එය සම්පූර්ණ කිරීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    reqTypeUpdate:'යාවත්කාලීන ඉල්ලීම', reqTypeAdd:'අලුත් බස් ඉල්ලීම',
+    diffChanged:'වෙනස් කළා', diffAdded:'එක් කළා', diffRemoved:'ඉවත් කළා',
+    diffName:'බස් නම', diffOperator:'බස් වර්ගය', diffDestination:'ගමනාන්තය',
+    noChanges:'මෙම ඉල්ලීමේ වේලාව වෙනස්කම් නැත.',
+    busNotFound:'මෙම බස් එක තවදුරටත් වේලාසටහනේ නැත, එබැවින් එය පිළිගත නොහැක.',
+    requestedBy:'{name} විසින් · {email}',
+    signInToRequest:'යාවත්කාලීන ඉල්ලීමට Gmail එකෙන් ඇතුළු වන්න',
+    updateFor:'යාවත්කාලීන ඉල්ලීම — {name}', newBusRequestTitle:'අලුත් බස් එකක් ඉල්ලන්න',
     deleteFailed:'මැකීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.'
   }
 };
 
 /* ---------------- State ---------------- */
 let lang = localStorage.getItem('busMatesLanguage') === 'si' ? 'si' : 'en';
-/* Default is always light on first visit (owner's choice); only an
-   explicit toggle choice saved on the device changes it. */
-let theme = localStorage.getItem('busMatesTheme') === 'dark' ? 'dark' : 'light';
+/* Auto dark at night, light by day (head script decides before first
+   paint; a manual toggle overrides only until the next 05:00/19:00
+   transition). Start from what the head script already applied. */
+let theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 let lastSearch = null; /* {from, to, timeMins} */
 
 /* ---------------- Helpers ---------------- */
@@ -1193,11 +1722,25 @@ function cleanStops(src, route){
   });
   return ok ? stops : null;
 }
+function cleanCustomStops(src){
+  if (src == null) return [];
+  if (!Array.isArray(src)) return null;
+  const out = [];
+  for (const e of src.slice(0, 20)){
+    if (!e || typeof e !== 'object') continue;
+    const place = typeof e.place === 'string' ? e.place.trim().slice(0, 40) : '';
+    if (!place || !validTimeStr(e.time)) continue;
+    if (e.dir !== 'go' && e.dir !== 'return') continue;
+    out.push({ place, time:e.time, dir:e.dir });
+  }
+  return out;
+}
 function cleanColomboFields(r){
   const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
   const operator = cleanOperator(r.operator);
-  const stops = cleanStops(r.stops, COLOMBO_ROUTE);
-  if (!name || !operator || !stops || !Object.keys(stops).length) return null;
+  const stops = cleanStops(r.stops, COLOMBO_ROUTE) || {};
+  const customStops = cleanCustomStops(r.customStops);
+  if (!name || !operator || customStops === null) return null;
   let ret = null;
   if (r.returnTime != null && r.returnTime !== ''){
     if (!validTimeStr(r.returnTime)) return null;
@@ -1206,15 +1749,19 @@ function cleanColomboFields(r){
   const returnStops = cleanStops(r.returnStops, COLOMBO_ROUTE);
   if (returnStops === null && r.returnStops != null) return null;
   const destination = COLOMBO_ROUTE.includes(r.destination) ? r.destination : null;
+  if (!Object.keys(stops).length && !ret &&
+      !(returnStops && Object.keys(returnStops).length) && !customStops.length) return null;
   return { name, operator, stops, returnTime: ret,
            returnStops: returnStops && Object.keys(returnStops).length ? returnStops : null,
-           destination };
+           customStops, destination };
 }
 function cleanVillageFields(r){
   const operator = cleanOperator(r.operator);
   if (!operator || !VILLAGE_CITIES.includes(r.destination) || !validTimeStr(r.time)) return null;
+  const customStops = cleanCustomStops(r.customStops);
+  if (customStops === null) return null;
   const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
-  return { name, operator, destination: r.destination, time: r.time };
+  return { name, operator, destination: r.destination, time: r.time, customStops };
 }
 function sanitizeAdded(raw){
   const out = [];
@@ -1264,7 +1811,17 @@ function mergeBuiltin(kind, base, ovr, dead){
   const o = ovr[base.id];
   if (!o) return { ...base, kind, builtin:true, edited:false };
   const { id, type, target, ...fields } = o;
-  return { ...base, ...fields, id:base.id, kind, builtin:true, edited:true, recordId:o.id };
+  const merged = { ...base, ...fields, id:base.id, kind, builtin:true, edited:true, recordId:o.id };
+  if (kind === 'colombo'){
+    merged.stops = fields.stops || {};
+    merged.returnTime = fields.returnTime || null;
+    merged.returnStops = fields.returnStops || null;
+    merged.customStops = fields.customStops || [];
+    merged.destination = fields.destination || null;
+  } else {
+    merged.customStops = fields.customStops || [];
+  }
+  return merged;
 }
 function allColomboBuses(){
   const ovr = overrideMap(), dead = tombstoneSet();
@@ -1320,7 +1877,7 @@ function searchBuses(from, to, timeMins){
     if (fi < ti){ /* forward: per-stop times both ends */
       const all = allColomboBuses()
         .filter(b => b.stops[from] && b.stops[to])
-        .map(b => ({ name:b.name, operator:b.operator, dep:b.stops[from], arr:b.stops[to], from, to, note:null }))
+        .map(b => ({ id:b.id, kind:'colombo', name:b.name, operator:b.operator, dep:b.stops[from], arr:b.stops[to], from, to, note:null }))
         .sort((a,b) => toMin(a.dep) - toMin(b.dep));
       return { kind:'results', items: all.filter(i => toMin(i.dep) >= timeMins),
                firstTomorrow: all.length ? all[0].dep : null };
@@ -1333,7 +1890,7 @@ function searchBuses(from, to, timeMins){
       if (b.returnStops) Object.assign(ret, b.returnStops);
       if (!ret[from]) return null;
       const arr = ret[to] || null;
-      return { name:b.name, operator:b.operator, dep:ret[from], arr, from, to,
+      return { id:b.id, kind:'colombo', name:b.name, operator:b.operator, dep:ret[from], arr, from, to,
                note: arr ? null : 'arrivalNotListed' };
     }).filter(Boolean).sort((a,b) => toMin(a.dep) - toMin(b.dep));
     if (all.length) return { kind:'results',
@@ -1344,7 +1901,7 @@ function searchBuses(from, to, timeMins){
 
   if (from === 'Neluwa' && VILLAGE_CITIES.includes(to)){
     const all = allVillageRoutes(to)
-      .map(b => ({ name: b.name || villageBusName(b.operator),
+      .map(b => ({ id:b.id, kind:'village', name: b.name || villageBusName(b.operator),
                     operator: b.operator,
                     dep: b.time, arr: null, from, to, note: null }))
       .sort((a,b) => toMin(a.dep) - toMin(b.dep));
@@ -1440,6 +1997,7 @@ function resultCard(item, isNext){
       (isNext ? '<span class="badge badge-next">★ ' + t('next') + '</span>' : '') + chip + '</div>' +
     '<div class="bus-times">' + times + '</div>' +
     (item.note ? '<p class="bus-note">ℹ️ ' + t(item.note) + '</p>' : '') +
+    (item.id && item.kind ? requestActionBtn(item.kind, item.id) : '') +
   '</article>';
 }
 
@@ -1496,6 +2054,19 @@ function doSearch(scroll){
   if (scroll) $('resultsSection').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
+/* Request-update button (v3.9): visible to everyone except the owner
+   (who edits directly). Signed-out tap prompts Gmail sign-in. */
+function requestActionBtn(kind, id, compact){
+  if (typeof isOwner === 'function' && isOwner(authUser)) return '';
+  const key = kind + ':' + id;
+  if (compact){
+    return '<button type="button" class="chip-request-btn" data-request="' + esc(key) +
+      '" aria-label="' + esc(t('requestUpdate')) + '" title="' + esc(t('requestUpdate')) + '">✎</button>';
+  }
+  return '<button type="button" class="request-btn" data-request="' + esc(key) + '">✎ ' +
+    t('requestUpdate') + '</button>';
+}
+
 /* Owner edit/delete controls (visible only to signed-in owner) */
 let pendingDeleteKey = null;
 let pendingDeleteTimer2 = null;
@@ -1516,13 +2087,37 @@ function ownerActions(kind, id, compact){
 }
 
 /* ---------------- Timetable ---------------- */
+const MAIN_COLS = ['Morawaka','Neluwa','Mathugama','Kadawatha'];
+const expandedMore = new Set();
+function moreStopsHtml(b){
+  const custom = Array.isArray(b.customStops) ? b.customStops : [];
+  const go = [];
+  if (b.stops && b.stops.Colombo) go.push({ place: cityName('Colombo'), time: b.stops.Colombo });
+  custom.filter(x => x.dir === 'go').sort((a, c) => toMin(a.time) - toMin(c.time))
+    .forEach(x => go.push({ place: x.place, time: x.time }));
+  const ret = [];
+  if (b.returnTime) ret.push({ place: cityName('Colombo'), time: b.returnTime });
+  if (b.returnStops) COLOMBO_ROUTE.slice().reverse().forEach(c => {
+    if (b.returnStops[c]) ret.push({ place: cityName(c), time: b.returnStops[c] });
+  });
+  custom.filter(x => x.dir === 'return').sort((a, c) => toMin(a.time) - toMin(c.time))
+    .forEach(x => ret.push({ place: x.place, time: x.time }));
+  if (!go.length && !ret.length)
+    return '<div class="more-none">' + t('noMoreStops') + '</div>';
+  const group = (title, list) => !list.length ? '' :
+    '<div class="more-group"><div class="more-group-title">' + title + '</div>' +
+    list.map(x => '<div class="more-stop"><span class="mp">' + esc(x.place) +
+      '</span><span class="mt">' + fmt12(x.time) + '</span></div>').join('') + '</div>';
+  return group(t('goToColombo'), go) + group(t('returnFromColomboDir'), ret);
+}
 function renderTimetable(){
   const now = nowMins();
 
-  /* Colombo table */
+  /* Colombo table: main columns only; Colombo/return/custom stops
+     are under each bus's More button so the table fits a phone. */
   $('colomboHead').innerHTML =
     '<th>' + t('busCol') + '</th>' +
-    COLOMBO_ROUTE.map(c => '<th>' + cityName(c) + '</th>').join('');
+    MAIN_COLS.map(c => '<th>' + cityName(c) + '</th>').join('');
   const firstStop = b => COLOMBO_ROUTE.map(c => b.stops[c]).find(Boolean) || '23:59';
   const buses = [...allColomboBuses()].sort((a,b) => toMin(firstStop(a)) - toMin(firstStop(b)));
   let nextIdx = buses.findIndex(b => b.stops.Neluwa && toMin(b.stops.Neluwa) >= now);
@@ -1532,10 +2127,17 @@ function renderTimetable(){
     const past = !colomboTomorrow && b.stops.Neluwa && toMin(b.stops.Neluwa) < now;
     const tag = i === nextIdx
       ? '<span class="next-tag">' + t('next') + (colomboTomorrow ? ' · ' + t('tomorrow') : '') + '</span>' : '';
-    return '<tr class="' + (i === nextIdx ? 'is-next' : past ? 'past' : '') + '">' +
-      '<td class="bus-cell">' + esc(b.name) + tag + '<br>' + operatorBadge(b.operator) + ownerActions('colombo', b.id) + '</td>' +
-      COLOMBO_ROUTE.map(c => '<td>' + (b.stops[c] ? fmt12(b.stops[c]) : '—') + '</td>').join('') +
+    const open = expandedMore.has(b.id);
+    let row = '<tr class="' + (i === nextIdx ? 'is-next' : past ? 'past' : '') + '">' +
+      '<td class="bus-cell">' + esc(b.name) + tag + '<br>' + operatorBadge(b.operator) +
+      ownerActions('colombo', b.id) + requestActionBtn('colombo', b.id) + '<br>' +
+      '<button type="button" class="more-btn" data-more="' + esc(b.id) +
+      '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      (open ? t('less') : t('more')) + (open ? ' ▴' : ' ▾') + '</button></td>' +
+      MAIN_COLS.map(c => '<td>' + (b.stops[c] ? fmt12(b.stops[c]) : '—') + '</td>').join('') +
     '</tr>';
+    if (open) row += '<tr class="more-row"><td colspan="5">' + moreStopsHtml(b) + '</td></tr>';
+    return row;
   }).join('');
 
   /* Return list */
@@ -1554,7 +2156,7 @@ function renderTimetable(){
           .map(c => cityName(c) + ' ' + fmt12(b.returnStops[c])).join(' · ') + '</span>' : '';
     return '<div class="return-row' + (i === rNext ? ' is-next' : past ? ' past' : '') + '">' +
       '<span class="rname">' + esc(b.name) + '</span>' + operatorBadge(b.operator) + tag + rStops +
-      ownerActions('colombo', b.id) +
+      ownerActions('colombo', b.id) + requestActionBtn('colombo', b.id) +
       '<span class="rtime">' + fmt12(b.returnTime) + '</span></div>';
   }).join('');
 
@@ -1572,10 +2174,13 @@ function renderTimetable(){
       const opCls = b.operator === 'CTB' ? 'badge-ctb'
                   : b.operator === 'A/C' ? 'badge-ac'
                   : b.operator === 'Private' ? 'badge-priv' : 'badge-unknown';
-      return '<span class="time-chip' + (i === nIdx ? ' is-next' : past ? ' past' : '') + '">' +
+      const cs = Array.isArray(b.customStops) ? b.customStops : [];
+      const csTitle = cs.length ? ' title="' + esc(cs.map(x => x.place + ' ' + fmt12(x.time)).join(' · ')) + '"' : '';
+      return '<span class="time-chip' + (i === nIdx ? ' is-next' : past ? ' past' : '') + '"' + csTitle + '>' +
         (b.name ? esc(b.name) + ' ' : '') + fmt12(b.time) +
+        (cs.length ? ' +' + cs.length : '') +
         '<span class="op ' + opCls + '">' + opLabel + '</span>' +
-        ownerActions('village', b.id, true) + '</span>';
+        ownerActions('village', b.id, true) + requestActionBtn('village', b.id, true) + '</span>';
     }).join('');
     return '<div class="village-group">' +
       '<div class="route-head"><span class="route-dot" style="background:' + DEST_STYLE[city].dot + '"></span>' +
@@ -1685,7 +2290,10 @@ function applyLanguage(){
   fillSelect($('fromCity'), CITIES, from);
   refreshToOptions(to);
   fillSelect($('abDestination'), VILLAGE_CITIES, $('abDestination').value || 'Galle');
+  fillSelect($('reqDestination'), VILLAGE_CITIES, $('reqDestination').value || 'Galle');
   renderAddLabels();
+  renderRequestLabels();
+  renderRequestsUI();
   renderPanelAuth();
   updatePanelConnection();
   renderChips();
@@ -1700,8 +2308,16 @@ function applyLanguage(){
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', theme);
   $('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
-  $('themeColorMeta').setAttribute('content', theme === 'dark' ? '#0c1120' : '#1d4ed8');
+  var bandMeta = { morning:'#db2777', day:'#eef6ff', evening:'#9a3412', night:'#0b1e33' };
+  $('themeColorMeta').setAttribute('content', theme === 'dark' ? '#0c1120'
+    : (bandMeta[document.documentElement.getAttribute('data-band')] || '#1d4ed8'));
 }
+/* Auto transition (05:00 / 19:00) while the app is open: head script
+   has already set data-band/data-theme; sync variable + toggle icon. */
+window.__onAutoThemeChange = function(newTheme){
+  theme = newTheme === 'dark' ? 'dark' : 'light';
+  applyTheme();
+};
 
 /* ---------------- Navigation ---------------- */
 function switchPage(name){
@@ -1803,6 +2419,7 @@ function initFirebase(){
         auth.onAuthStateChanged(user => {
           authUser = user;
           renderPanelAuth();
+          setupRequestListeners(db);
           if (!user){
             /* Signed out: fall back to anonymous so the counter and
                shared buses keep working for every visitor. */
@@ -1855,19 +2472,89 @@ function updatePanelConnection(){
 let editingBus = null; /* {kind, id, builtin} while updating */
 function renderAddLabels(){
   const opt = ' (' + t('optional') + ')';
-  $('lblStopMorawaka').textContent = cityName('Morawaka') + opt;
-  $('lblStopNeluwa').textContent = cityName('Neluwa') + opt;
-  $('lblStopMathugama').textContent = cityName('Mathugama') + opt;
-  $('lblStopKadawatha').textContent = cityName('Kadawatha') + opt;
-  $('lblStopColombo').textContent = cityName('Colombo') + opt;
-  $('lblReturn').textContent = t('returnFromColombo') + opt;
-  $('lblRetKadawatha').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Kadawatha') + opt;
-  $('lblRetNeluwa').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Neluwa') + opt;
-  $('lblRetMathugama').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Mathugama') + opt;
-  $('lblRetMorawaka').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Morawaka') + opt;
   $('lblVillageName').textContent = t('busName') + opt;
   $('panelTitle').textContent = editingBus ? t('updateBusTitle') : t('addBusTitle');
   $('addSubmitBtn').textContent = editingBus ? t('updateBus') : t('addBus');
+  document.querySelectorAll('.stop-row').forEach(row => {
+    const place = row.querySelector('.place-input');
+    if (place) place.placeholder = t('place');
+    const dir = row.querySelector('.dir-select');
+    if (dir){
+      const village = row.dataset.village === '1';
+      dir.options[0].textContent = village ? t('goDir') : t('goToColombo');
+      dir.options[1].textContent = village ? t('returnDir') : t('returnFromColomboDir');
+    }
+    const rm = row.querySelector('.remove-place-btn');
+    if (rm) rm.textContent = t('removePlace');
+  });
+}
+/* Dynamic place + time + direction rows (v3.8). Edit forms are seeded
+   ONLY with stops that already have times; new stops come from the
+   + Add place button, so no empty optional time fields are shown. */
+function addStopRow(containerId, data){
+  data = data || {};
+  const wrap = $(containerId);
+  if (!wrap) return null;
+  const village = containerId.toLowerCase().includes('village');
+  const row = document.createElement('div');
+  row.className = 'stop-row';
+  row.dataset.village = village ? '1' : '';
+  row.innerHTML =
+    '<input type="text" class="place-input" list="placeSuggestions" maxlength="40" autocomplete="off">' +
+    '<input type="time" class="time-input stop-time">' +
+    '<span class="dir-wrap"><select class="dir-select">' +
+      '<option value="go"></option><option value="return"></option></select></span>' +
+    '<button type="button" class="remove-place-btn"></button>';
+  row.querySelector('.place-input').value = data.place || '';
+  row.querySelector('.stop-time').value = data.time || '';
+  row.querySelector('.dir-select').value = data.dir === 'return' ? 'return' : 'go';
+  row.querySelector('.remove-place-btn').addEventListener('click', () => row.remove());
+  wrap.appendChild(row);
+  renderAddLabels();
+  return row;
+}
+function resetStopRows(){
+  $('stopRows').innerHTML = '';
+  $('villageStopRows').innerHTML = '';
+  addStopRow('stopRows');
+}
+function seedColomboRows(b, containerId){
+  containerId = containerId || 'stopRows';
+  $(containerId).innerHTML = '';
+  COLOMBO_ROUTE.forEach(c => {
+    if (b.stops && b.stops[c]) addStopRow(containerId, { place:c, time:b.stops[c], dir:'go' });
+  });
+  if (b.returnTime) addStopRow(containerId, { place:'Colombo', time:b.returnTime, dir:'return' });
+  if (b.returnStops) COLOMBO_ROUTE.slice().reverse().forEach(c => {
+    if (b.returnStops[c]) addStopRow(containerId, { place:c, time:b.returnStops[c], dir:'return' });
+  });
+  (b.customStops || []).forEach(x => addStopRow(containerId, x));
+}
+function seedVillageRows(b, containerId){
+  containerId = containerId || 'villageStopRows';
+  $(containerId).innerHTML = '';
+  ((b && b.customStops) || []).forEach(x => addStopRow(containerId, x));
+}
+function canonicalPlace(place){
+  const p = place.trim().toLowerCase();
+  for (const c of COLOMBO_ROUTE){
+    if (c.toLowerCase() === p || CITY_SI[c] === place.trim()) return c;
+  }
+  return null;
+}
+function readStopRows(containerId, errFn){
+  const showErr = errFn || showAddError;
+  const rows = [];
+  for (const row of $(containerId).querySelectorAll('.stop-row')){
+    const place = row.querySelector('.place-input').value.trim();
+    const time = row.querySelector('.stop-time').value;
+    const dir = row.querySelector('.dir-select').value === 'return' ? 'return' : 'go';
+    if (!place && !time) continue;
+    if (!place || !time){ showErr(t('errPlaceTime')); return null; }
+    if (!validTimeStr(time)){ showErr(t('errTime', { field: place })); return null; }
+    rows.push({ place: place.slice(0, 40), time, dir });
+  }
+  return rows;
 }
 function isOwner(u){
   return !!u && !u.isAnonymous && u.email === OWNER_EMAIL && u.emailVerified === true;
@@ -1896,12 +2583,16 @@ function renderPanelAuth(){
   }
   /* Owner controls in timetable appear/disappear with sign-in */
   if (typeof renderTimetable === 'function' && $('colomboBody')) renderTimetable();
+  if (typeof renderRequestsUI === 'function') renderRequestsUI();
+  if (typeof maybeOpenPendingRequest === 'function') maybeOpenPendingRequest();
 }
 function showSignInError(msg){
-  const e = $('signInError');
-  if (!e) return;
-  e.textContent = msg;
-  e.style.display = 'block';
+  ['signInError','requestSignInError'].forEach(id => {
+    const e = $(id);
+    if (!e) return;
+    e.textContent = msg;
+    e.style.display = 'block';
+  });
 }
 function doSignIn(){
   $('signInError').style.display = 'none';
@@ -1957,10 +2648,11 @@ function showAddOk(msg){
   e.style.display = 'block';
   $('addError').style.display = 'none';
 }
-const FORM_IDS = ['abName','abMorawaka','abNeluwa','abMathugama','abKadawatha','abColombo',
-  'abReturn','abRetKadawatha','abRetNeluwa','abRetMathugama','abRetMorawaka',
-  'abVillageName','abVillageTime'];
-function clearForm(){ FORM_IDS.forEach(id => { $(id).value = ''; }); }
+const FORM_IDS = ['abName','abVillageName','abVillageTime'];
+function clearForm(){
+  FORM_IDS.forEach(id => { $(id).value = ''; });
+  resetStopRows();
+}
 function cancelEdit(){
   editingBus = null;
   clearForm();
@@ -1977,55 +2669,43 @@ function startEdit(kind, id){
   if (kind === 'colombo'){
     $('abName').value = b.name || '';
     $('abOperator').value = b.operator;
-    COLOMBO_ROUTE.forEach(c => { $('ab' + c).value = b.stops[c] || ''; });
-    $('abReturn').value = b.returnTime || '';
-    const rs = b.returnStops || {};
-    $('abRetKadawatha').value = rs.Kadawatha || '';
-    $('abRetNeluwa').value = rs.Neluwa || '';
-    $('abRetMathugama').value = rs.Mathugama || '';
-    $('abRetMorawaka').value = rs.Morawaka || '';
+    seedColomboRows(b);
   } else {
     $('abVillageName').value = b.name || '';
     $('abDestination').value = b.destination;
     $('abVillageTime').value = b.time || '';
     $('abVillageOperator').value = b.operator;
+    seedVillageRows(b);
   }
   $('cancelEditBtn').style.display = 'block';
   renderAddLabels();
   switchPage('about');
   openAddPanel();
 }
-function readColomboForm(){
-  const name = $('abName').value.trim();
-  if (!name){ showAddError(t('errName')); return null; }
-  const stops = {};
-  for (const city of COLOMBO_ROUTE){
-    const v = $('ab' + city).value;
-    if (!v) continue;
-    if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return null; }
-    stops[city] = v;
-  }
-  const returnStops = {};
-  const retFields = [['Kadawatha','abRetKadawatha'],['Neluwa','abRetNeluwa'],
-                     ['Mathugama','abRetMathugama'],['Morawaka','abRetMorawaka']];
-  for (const [city, id] of retFields){
-    const v = $(id).value;
-    if (!v) continue;
-    if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return null; }
-    returnStops[city] = v;
-  }
+function readColomboForm(ids, errFn){
+  ids = ids || { name:'abName', operator:'abOperator', rows:'stopRows' };
+  const showErr = errFn || showAddError;
+  const name = $(ids.name).value.trim();
+  if (!name){ showErr(t('errName')); return null; }
+  const rows = readStopRows(ids.rows, showErr);
+  if (rows === null) return null;
+  if (!rows.length){ showErr(t('errOneTime')); return null; }
+  const stops = {}, returnStops = {}, customStops = [];
   let returnTime = null;
-  const ret = $('abReturn').value;
-  if (ret){
-    if (!validTimeStr(ret)){ showAddError(t('errTime', { field: t('returnFromColombo') })); return null; }
-    returnTime = ret;
-  }
-  if (!Object.keys(stops).length && !returnTime && !Object.keys(returnStops).length){
-    showAddError(t('errOneTime')); return null;
+  const seen = new Set();
+  for (const r of rows){
+    const city = canonicalPlace(r.place);
+    const key = (city || r.place.toLowerCase()) + ':' + r.dir;
+    if (seen.has(key)){ showErr(t('errDuplicateStop')); return null; }
+    seen.add(key);
+    if (city && r.dir === 'go') stops[city] = r.time;
+    else if (city && city === 'Colombo') returnTime = r.time;
+    else if (city) returnStops[city] = r.time;
+    else customStops.push({ place:r.place, time:r.time, dir:r.dir });
   }
   const ordered = COLOMBO_ROUTE.filter(c => stops[c]).map(c => toMin(stops[c]));
   for (let i = 1; i < ordered.length; i++){
-    if (ordered[i] <= ordered[i - 1]){ showAddError(t('errOrder')); return null; }
+    if (ordered[i] <= ordered[i - 1]){ showErr(t('errOrder')); return null; }
   }
   const retOrdered = [];
   if (returnTime) retOrdered.push(toMin(returnTime));
@@ -2033,22 +2713,29 @@ function readColomboForm(){
     if (returnStops[c]) retOrdered.push(toMin(returnStops[c]));
   });
   for (let i = 1; i < retOrdered.length; i++){
-    if (retOrdered[i] <= retOrdered[i - 1]){ showAddError(t('errOrder')); return null; }
+    if (retOrdered[i] <= retOrdered[i - 1]){ showErr(t('errOrder')); return null; }
   }
   const filled = COLOMBO_ROUTE.filter(c => stops[c]);
-  const fields = { name: name.slice(0, 40), operator: $('abOperator').value, stops };
+  const fields = { name: name.slice(0, 40), operator: $(ids.operator).value, stops };
   if (filled.length) fields.destination = filled[filled.length - 1];
   if (returnTime) fields.returnTime = returnTime;
   if (Object.keys(returnStops).length) fields.returnStops = returnStops;
+  if (customStops.length) fields.customStops = customStops;
   return fields;
 }
-function readVillageForm(){
-  const time = $('abVillageTime').value;
-  if (!validTimeStr(time)){ showAddError(t('errTime', { field: t('departureTime') })); return null; }
-  const fields = { destination: $('abDestination').value, time,
-                   operator: $('abVillageOperator').value };
-  const name = $('abVillageName').value.trim();
+function readVillageForm(ids, errFn){
+  ids = ids || { name:'abVillageName', destination:'abDestination',
+                 time:'abVillageTime', operator:'abVillageOperator', rows:'villageStopRows' };
+  const showErr = errFn || showAddError;
+  const time = $(ids.time).value;
+  if (!validTimeStr(time)){ showErr(t('errTime', { field: t('departureTime') })); return null; }
+  const rows = readStopRows(ids.rows, showErr);
+  if (rows === null) return null;
+  const fields = { destination: $(ids.destination).value, time,
+                   operator: $(ids.operator).value };
+  const name = $(ids.name).value.trim();
   if (name) fields.name = name.slice(0, 40);
+  if (rows.length) fields.customStops = rows;
   return fields;
 }
 function submitAddBus(){
@@ -2087,10 +2774,14 @@ function manageSummary(b){
         (filled.length > 1 ? ' → ' + cityName(filled[filled.length - 1]) + ' ' +
           fmt12(b.stops[filled[filled.length - 1]]) : '')
       : (b.returnTime ? cityName('Colombo') + ' ' + fmt12(b.returnTime) : '');
-    return esc(b.name) + (route ? ' · ' + route : '');
+    const extra = (b.customStops || []).length
+      ? ' · +' + b.customStops.length + ' ' + t('otherStops').toLowerCase() : '';
+    return esc(b.name) + (route ? ' · ' + route : '') + extra;
   }
+  const vExtra = (b.customStops || []).length
+    ? ' · +' + b.customStops.length + ' ' + t('otherStops').toLowerCase() : '';
   return (b.name ? esc(b.name) + ' · ' : '') + cityName('Neluwa') + ' → ' +
-         cityName(b.destination) + ' · ' + fmt12(b.time);
+         cityName(b.destination) + ' · ' + fmt12(b.time) + vExtra;
 }
 function renderManageList(){
   const wrap = $('manageList');
@@ -2172,6 +2863,495 @@ function handleRestoreBus(key){
     .then(refreshAfterWrite);
 }
 
+
+/* ---------------- Update requests (v3.9) ----------------
+   Anyone signed in with a verified Gmail can request a bus-time
+   update or a new bus. Requests live under busmatesRequests and
+   change nothing by themselves: only the super admin (owner
+   account) sees all requests and can accept (which applies the
+   change through the owner-only busmatesBuses write path) or
+   reject. Database rules enforce the same split server-side. */
+let myRequests = [];      /* signed-in user's own requests */
+let adminRequests = [];   /* all requests, owner only */
+let requestContext = null; /* {mode:'update'|'add', kind, busId, busName} */
+let pendingRequestContext = null; /* remembered across sign-in */
+let requestType = 'colombo'; /* for new-bus requests */
+let pendingRejectId = null;
+let pendingRejectTimer = null;
+let toastTimer = null;
+
+const BAD_WORDS = ['fuck','shit','bitch','asshole','bastard','dickhead','pussy','porn','motherfucker'];
+function hasBadWords(text){
+  const low = ' ' + String(text || '').toLowerCase().replace(/[^a-z]+/g, ' ') + ' ';
+  return BAD_WORDS.some(w => low.includes(' ' + w + ' ') || low.includes(' ' + w + 's '));
+}
+function isSignedInUser(u){
+  return !!u && !u.isAnonymous && !!u.email && u.emailVerified === true;
+}
+function showToast(msg){
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+}
+function cleanRequest(id, r){
+  if (!r || typeof r !== 'object') return null;
+  const uid = typeof r.uid === 'string' ? r.uid.slice(0, 128) : '';
+  const email = typeof r.email === 'string' ? r.email.trim().slice(0, 120) : '';
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 80) : '';
+  const busName = typeof r.busName === 'string' ? r.busName.trim().slice(0, 80) : '';
+  const note = typeof r.note === 'string' ? r.note.slice(0, 200) : '';
+  if (!uid || !email || !name || !busName) return null;
+  if (r.type !== 'update' && r.type !== 'add') return null;
+  if (!['pending','approved','rejected'].includes(r.status)) return null;
+  if (typeof r.createdAt !== 'number' || !(r.createdAt > 0)) return null;
+  const busId = typeof r.busId === 'string' && r.busId.length <= 100 ? r.busId : null;
+  if (r.type === 'update' && !busId) return null;
+  if (!r.payload || typeof r.payload !== 'object') return null;
+  let payload = null;
+  if (r.payload.type === 'colombo'){
+    const f = cleanColomboFields(r.payload);
+    if (f) payload = { type:'colombo', ...f };
+  } else if (r.payload.type === 'village'){
+    const f = cleanVillageFields(r.payload);
+    if (f) payload = { type:'village', ...f };
+  }
+  if (!payload) return null;
+  return { id, uid, email, name, type:r.type, busId, busName, note,
+           status:r.status, createdAt:r.createdAt, payload,
+           decidedAt: typeof r.decidedAt === 'number' ? r.decidedAt : null,
+           decidedBy: typeof r.decidedBy === 'string' ? r.decidedBy.slice(0, 120) : null };
+}
+function sanitizeRequests(raw){
+  const out = [];
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const r = cleanRequest(id, raw[id]);
+    if (r) out.push(r);
+  });
+  return out.sort((a, b) => b.createdAt - a.createdAt).slice(0, 500);
+}
+
+/* Live listeners, scoped by the rules: a user may only query their
+   own uid; the owner may read the whole node. Detached on sign-out
+   or account change so one account never sees another's requests. */
+let reqListenerRefs = [];
+function detachRequestListeners(){
+  reqListenerRefs.forEach(ref => { try { ref.off(); } catch (e) {} });
+  reqListenerRefs = [];
+}
+function setupRequestListeners(db){
+  detachRequestListeners();
+  myRequests = [];
+  adminRequests = [];
+  if (!db || !isSignedInUser(authUser)){ renderRequestsUI(); return; }
+  try {
+    if (isOwner(authUser)){
+      const ref = db.ref('busmatesRequests');
+      reqListenerRefs.push(ref);
+      ref.on('value', snap => {
+        adminRequests = sanitizeRequests(snap.val());
+        renderRequestsUI();
+      }, () => { adminRequests = []; renderRequestsUI(); });
+    } else {
+      const ref = db.ref('busmatesRequests').orderByChild('uid').equalTo(authUser.uid);
+      reqListenerRefs.push(ref);
+      ref.on('value', snap => {
+        myRequests = sanitizeRequests(snap.val());
+        renderRequestsUI();
+      }, () => { myRequests = []; renderRequestsUI(); });
+    }
+  } catch (e) { /* offline: panels stay empty, app still works */ }
+  renderRequestsUI();
+}
+
+function requestStatusTag(status){
+  const label = status === 'approved' ? t('statusApproved')
+              : status === 'rejected' ? t('statusRejected') : t('statusPending');
+  return '<span class="status-tag ' + status + '">' + label + '</span>';
+}
+function requestDateText(ts){
+  try {
+    return new Date(ts).toLocaleDateString(lang === 'si' ? 'si-LK' : 'en-GB',
+      { day:'numeric', month:'short', year:'numeric' });
+  } catch (e) { return ''; }
+}
+
+/* Flatten a bus/payload into comparable stop entries for the diff. */
+function stopEntries(kind, fields){
+  const out = [];
+  if (!fields) return out;
+  if (kind === 'colombo'){
+    COLOMBO_ROUTE.forEach(c => {
+      if (fields.stops && fields.stops[c])
+        out.push({ key:'go:' + c.toLowerCase(), place:cityName(c), dir:'go', time:fields.stops[c] });
+    });
+    if (fields.returnTime)
+      out.push({ key:'return:colombo', place:cityName('Colombo'), dir:'return', time:fields.returnTime });
+    if (fields.returnStops) COLOMBO_ROUTE.slice().reverse().forEach(c => {
+      if (c !== 'Colombo' && fields.returnStops[c])
+        out.push({ key:'return:' + c.toLowerCase(), place:cityName(c), dir:'return', time:fields.returnStops[c] });
+    });
+  } else {
+    if (fields.time)
+      out.push({ key:'go:neluwa', place:cityName('Neluwa'), dir:'go', time:fields.time });
+  }
+  (fields.customStops || []).forEach(x => {
+    out.push({ key:x.dir + ':' + x.place.toLowerCase(), place:x.place, dir:x.dir, time:x.time });
+  });
+  return out;
+}
+function diffHtml(req){
+  const kind = req.payload.type;
+  const dirLabel = d => kind === 'colombo'
+    ? (d === 'go' ? t('goToColombo') : t('returnFromColomboDir'))
+    : (d === 'go' ? t('goDir') : t('returnDir'));
+  const row = (cls, tag, place, dir, oldTime, newTime) =>
+    '<div class="diff-row ' + cls + '"><span class="diff-place">' + esc(place) +
+    ' <span class="req-meta">(' + esc(dirLabel(dir)) + ')</span></span>' +
+    (oldTime ? '<span class="diff-old">' + esc(oldTime) + '</span><span class="diff-arrow">→</span>' : '') +
+    '<span>' + esc(newTime) + '</span>' +
+    (tag ? '<span class="diff-tag">' + tag + '</span>' : '') + '</div>';
+
+  if (req.type === 'add'){
+    const rows = stopEntries(kind, req.payload)
+      .map(e => row('added', t('diffAdded'), e.place, e.dir, null, fmt12(e.time)));
+    const meta = '<div class="diff-row added"><span class="diff-place">' + t('diffOperator') +
+      '</span><span>' + esc(req.payload.operator) + '</span></div>' +
+      (kind === 'village'
+        ? '<div class="diff-row added"><span class="diff-place">' + t('diffDestination') +
+          '</span><span>' + esc(cityName(req.payload.destination)) + '</span></div>' : '');
+    return '<div class="diff-list">' + meta + rows.join('') + '</div>';
+  }
+
+  const current = findManageable(kind, req.busId);
+  if (!current || current.deleted)
+    return '<p class="form-error" style="display:block">' + t('busNotFound') + '</p>';
+  const oldMap = {}, newMap = {};
+  stopEntries(kind, current).forEach(e => { oldMap[e.key] = e; });
+  stopEntries(kind, req.payload).forEach(e => { newMap[e.key] = e; });
+  const rows = [];
+  const curName = current.name || villageBusName(current.operator);
+  const newName = req.payload.name || curName;
+  if (newName !== curName)
+    rows.push(row('changed', t('diffChanged'), t('diffName'), 'go', curName, newName)
+      .replace(' (' + esc(dirLabel('go')) + ')', ''));
+  if (req.payload.operator !== current.operator)
+    rows.push(row('changed', t('diffChanged'), t('diffOperator'), 'go',
+      current.operator, req.payload.operator)
+      .replace(' (' + esc(dirLabel('go')) + ')', ''));
+  if (kind === 'village' && req.payload.destination !== current.destination)
+    rows.push(row('changed', t('diffChanged'), t('diffDestination'), 'go',
+      cityName(current.destination), cityName(req.payload.destination))
+      .replace(' (' + esc(dirLabel('go')) + ')', ''));
+  Object.keys(newMap).forEach(k => {
+    const n = newMap[k], o = oldMap[k];
+    if (!o) rows.push(row('added', t('diffAdded'), n.place, n.dir, null, fmt12(n.time)));
+    else if (o.time !== n.time)
+      rows.push(row('changed', t('diffChanged'), n.place, n.dir, fmt12(o.time), fmt12(n.time)));
+  });
+  Object.keys(oldMap).forEach(k => {
+    if (!newMap[k]){
+      const o = oldMap[k];
+      rows.push(row('removed', t('diffRemoved'), o.place, o.dir, fmt12(o.time), '—'));
+    }
+  });
+  if (!rows.length) return '<p class="req-empty">' + t('noChanges') + '</p>';
+  return '<div class="diff-list">' + rows.join('') + '</div>';
+}
+
+function renderRequestsUI(){
+  const area = $('requestsAuthArea');
+  if (!area) return;
+  const owner = isOwner(authUser);
+  const signed = isSignedInUser(authUser);
+
+  if (owner){
+    area.innerHTML = '<p class="section-sub" style="margin:0">' +
+      esc(t('signedInAs', { email: authUser.email })) + '</p>';
+  } else if (signed){
+    area.innerHTML = '<div class="signed-in-row" style="margin:0"><span>' +
+      esc(t('signedInAs', { email: authUser.email })) + '</span>' +
+      '<button type="button" class="signout-link" id="requestsSignOutBtn">' + t('signOut') + '</button></div>';
+    const b = $('requestsSignOutBtn');
+    if (b) b.addEventListener('click', doSignOut);
+  } else {
+    area.innerHTML = '<div class="req-actions" style="margin-top:0">' +
+      '<button type="button" class="panel-btn" id="requestsSignInBtn">' + t('signInToRequest') + '</button></div>';
+    const b = $('requestsSignInBtn');
+    if (b) b.addEventListener('click', () => { switchPage('about'); doSignIn(); });
+  }
+  $('requestNewBusBtn').style.display = owner ? 'none' : '';
+
+  /* My requests (signed-in non-owner) */
+  const myWrap = $('myRequestsWrap');
+  if (signed && !owner){
+    myWrap.style.display = 'block';
+    $('myRequestsList').innerHTML = myRequests.length
+      ? myRequests.map(r =>
+          '<div class="req-row"><div class="req-row-top"><span class="req-bus">' +
+          esc(r.busName) + '</span>' + requestStatusTag(r.status) + '</div>' +
+          '<div class="req-meta">' +
+          esc(r.type === 'add' ? t('reqTypeAdd') : t('reqTypeUpdate')) +
+          ' · ' + esc(requestDateText(r.createdAt)) + '</div>' +
+          (r.note ? '<div class="req-note">' + esc(r.note) + '</div>' : '') +
+          '</div>').join('')
+      : '<p class="req-empty">' + t('noMyRequests') + '</p>';
+  } else {
+    myWrap.style.display = 'none';
+    $('myRequestsList').innerHTML = '';
+  }
+
+  /* Super-admin panel + pending badges */
+  const pending = owner ? adminRequests.filter(r => r.status === 'pending') : [];
+  const decided = owner ? adminRequests.filter(r => r.status !== 'pending').slice(0, 20) : [];
+  const badge = $('adminPendingBadge'), tabBadge = $('aboutTabBadge');
+  [badge, tabBadge].forEach(el => {
+    if (!el) return;
+    el.style.display = pending.length ? '' : 'none';
+    el.textContent = pending.length > 9 ? '9+' : String(pending.length);
+  });
+  const adminWrap = $('adminRequestsWrap');
+  if (owner){
+    adminWrap.style.display = 'block';
+    $('adminRequestsList').innerHTML = pending.length
+      ? pending.map(r => {
+          const target = r.type === 'update'
+            ? findManageable(r.payload.type, r.busId) : null;
+          const canAccept = r.type === 'add' || (target && !target.deleted);
+          const confirming = pendingRejectId === r.id;
+          return '<div class="req-row" data-req-row="' + esc(r.id) + '">' +
+            '<div class="req-row-top"><span class="req-bus">' + esc(r.busName) + '</span>' +
+            '<span class="status-tag">' + esc(r.type === 'add' ? t('reqTypeAdd') : t('reqTypeUpdate')) + '</span>' +
+            requestStatusTag(r.status) + '</div>' +
+            '<div class="req-meta">' + esc(t('requestedBy', { name:r.name, email:r.email })) +
+            ' · ' + esc(requestDateText(r.createdAt)) + '</div>' +
+            (r.note ? '<div class="req-note">“' + esc(r.note) + '”</div>' : '') +
+            diffHtml(r) +
+            '<div class="req-decide">' +
+            '<button type="button" class="accept-btn" data-accept="' + esc(r.id) + '"' +
+            (canAccept ? '' : ' disabled') + '>✓ ' + t('accept') + '</button>' +
+            '<button type="button" class="reject-btn' + (confirming ? ' confirm' : '') +
+            '" data-reject="' + esc(r.id) + '">' +
+            (confirming ? t('rejectConfirm') : '✕ ' + t('reject')) + '</button>' +
+            '</div></div>';
+        }).join('')
+      : '<p class="req-empty">' + t('noPendingRequests') + '</p>';
+    $('adminHistoryWrap').style.display = decided.length ? 'block' : 'none';
+    $('adminHistoryList').innerHTML = decided.map(r =>
+      '<div class="req-row"><div class="req-row-top"><span class="req-bus">' +
+      esc(r.busName) + '</span>' + requestStatusTag(r.status) + '</div>' +
+      '<div class="req-meta">' + esc(t('requestedBy', { name:r.name, email:r.email })) +
+      ' · ' + esc(requestDateText(r.decidedAt || r.createdAt)) + '</div></div>').join('');
+  } else {
+    adminWrap.style.display = 'none';
+    $('adminRequestsList').innerHTML = '';
+    $('adminHistoryList').innerHTML = '';
+  }
+}
+
+function renderRequestLabels(){
+  const opt = ' (' + t('optional') + ')';
+  if ($('lblReqVillageName')) $('lblReqVillageName').textContent = t('busName') + opt;
+  if (requestContext){
+    $('requestPanelTitle').textContent = requestContext.mode === 'add'
+      ? t('newBusRequestTitle')
+      : t('updateFor', { name: requestContext.busName });
+  }
+}
+function showRequestError(msg){
+  const e = $('requestError');
+  e.textContent = msg;
+  e.style.display = 'block';
+  $('requestOk').style.display = 'none';
+}
+function showRequestOk(msg){
+  const e = $('requestOk');
+  e.textContent = msg;
+  e.style.display = 'block';
+  $('requestError').style.display = 'none';
+}
+function setRequestType(type){
+  requestType = type;
+  $('reqTypeColomboBtn').classList.toggle('active', type === 'colombo');
+  $('reqTypeVillageBtn').classList.toggle('active', type === 'village');
+  $('reqColomboFields').style.display = type === 'colombo' ? 'block' : 'none';
+  $('reqVillageFields').style.display = type === 'village' ? 'block' : 'none';
+}
+function openRequestPanel(){
+  $('requestPanel').style.display = 'block';
+  const signed = isSignedInUser(authUser);
+  $('requestSignInGate').style.display = signed ? 'none' : 'block';
+  $('requestFormWrap').style.display = signed ? 'block' : 'none';
+  if (signed) $('requestSignedInAs').textContent = t('signedInAs', { email: authUser.email });
+  renderRequestLabels();
+  renderAddLabels();
+  $('requestPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function closeRequestPanel(){ $('requestPanel').style.display = 'none'; }
+
+function startRequest(context){
+  requestContext = context;
+  pendingRequestContext = isSignedInUser(authUser) ? null : context;
+  $('requestError').style.display = 'none';
+  $('requestOk').style.display = 'none';
+  $('reqNote').value = '';
+  $('requestTypeToggle').style.display = context.mode === 'add' ? 'flex' : 'none';
+  if (context.mode === 'update'){
+    const b = findManageable(context.kind, context.busId);
+    if (!b || b.deleted) return;
+    setRequestType(context.kind);
+    if (context.kind === 'colombo'){
+      $('reqName').value = b.name || '';
+      $('reqOperator').value = b.operator;
+      seedColomboRows(b, 'reqStopRows');
+    } else {
+      $('reqVillageName').value = b.name || '';
+      $('reqDestination').value = b.destination;
+      $('reqVillageTime').value = b.time || '';
+      $('reqVillageOperator').value = b.operator;
+      seedVillageRows(b, 'reqVillageStopRows');
+    }
+  } else {
+    setRequestType('colombo');
+    $('reqName').value = '';
+    $('reqVillageName').value = '';
+    $('reqVillageTime').value = '';
+    $('reqStopRows').innerHTML = '';
+    addStopRow('reqStopRows');
+    $('reqVillageStopRows').innerHTML = '';
+  }
+  switchPage('about');
+  openRequestPanel();
+}
+function openRequestUpdate(kind, id){
+  const b = findManageable(kind, id);
+  if (!b || b.deleted) return;
+  startRequest({ mode:'update', kind, busId:id,
+                 busName: b.name || villageBusName(b.operator) });
+}
+function openRequestNewBus(){
+  startRequest({ mode:'add', kind:'colombo', busId:null, busName:'' });
+}
+function maybeOpenPendingRequest(){
+  if (pendingRequestContext && isSignedInUser(authUser) && !isOwner(authUser)){
+    const ctx = pendingRequestContext;
+    pendingRequestContext = null;
+    startRequest(ctx);
+  } else if (pendingRequestContext && isSignedInUser(authUser)){
+    pendingRequestContext = null;
+    closeRequestPanel();
+  }
+}
+
+function submitRequest(){
+  if (!requestContext) return;
+  if (!isSignedInUser(authUser)){ openRequestPanel(); return; }
+  if (!fbDb){ showRequestError(t('offlineMsg')); return; }
+  const kind = requestContext.mode === 'update' ? requestContext.kind : requestType;
+  const fields = kind === 'colombo'
+    ? readColomboForm({ name:'reqName', operator:'reqOperator', rows:'reqStopRows' }, showRequestError)
+    : readVillageForm({ name:'reqVillageName', destination:'reqDestination',
+                        time:'reqVillageTime', operator:'reqVillageOperator',
+                        rows:'reqVillageStopRows' }, showRequestError);
+  if (!fields) return;
+  const note = $('reqNote').value.trim().slice(0, 200);
+  const busName = (fields.name || requestContext.busName ||
+    (kind === 'village' ? cityName('Neluwa') + ' → ' + cityName(fields.destination) : '')
+  ).slice(0, 80);
+  if (hasBadWords(note) || hasBadWords(fields.name || '')){
+    showRequestError(t('requestBadWords'));
+    return;
+  }
+  const now = Date.now();
+  let last = 0;
+  try { last = +localStorage.getItem('busMatesLastRequestAt') || 0; } catch (e) {}
+  if (now - last < 30000){
+    showRequestError(t('requestWait', { s: Math.ceil((30000 - (now - last)) / 1000) }));
+    return;
+  }
+  const record = {
+    uid: authUser.uid,
+    email: authUser.email,
+    name: (authUser.displayName || authUser.email.split('@')[0]).slice(0, 80),
+    type: requestContext.mode,
+    busName,
+    payload: { type: kind, ...fields },
+    note,
+    status: 'pending',
+    createdAt: now
+  };
+  if (requestContext.mode === 'update') record.busId = requestContext.busId;
+  const btn = $('requestSubmitBtn');
+  btn.disabled = true;
+  fbDb.ref('busmatesRequests').push(record).then(() => {
+    try { localStorage.setItem('busMatesLastRequestAt', String(Date.now())); } catch (e) {}
+    showRequestOk(t('requestSent'));
+    showToast(t('requestSent'));
+    /* Optimistic local echo until the listener delivers it */
+    const local = cleanRequest('local-' + now, record);
+    if (local && !myRequests.some(r => r.createdAt === local.createdAt)){
+      myRequests = [local].concat(myRequests);
+      renderRequestsUI();
+    }
+    setTimeout(closeRequestPanel, 900);
+  }).catch(() => {
+    showRequestError(t('requestFailed'));
+  }).then(() => { btn.disabled = false; });
+}
+
+function decideRequest(id, approve){
+  if (!isOwner(authUser) || !fbDb) return;
+  const req = adminRequests.find(r => r.id === id);
+  if (!req || req.status !== 'pending') return;
+  if (!approve && pendingRejectId !== id){
+    pendingRejectId = id;
+    renderRequestsUI();
+    clearTimeout(pendingRejectTimer);
+    pendingRejectTimer = setTimeout(() => {
+      pendingRejectId = null;
+      renderRequestsUI();
+    }, 3500);
+    return;
+  }
+  clearTimeout(pendingRejectTimer);
+  pendingRejectId = null;
+  const mark = status => fbDb.ref('busmatesRequests/' + id).update({
+    status, decidedAt: Date.now(), decidedBy: authUser.email
+  });
+  const done = status => {
+    req.status = status;
+    req.decidedAt = Date.now();
+    req.decidedBy = authUser.email;
+    renderRequestsUI();
+    showToast(status === 'approved' ? t('acceptedOk') : t('rejectedOk'));
+  };
+  if (!approve){
+    mark('rejected').then(() => done('rejected'))
+      .catch(() => { showToast(t('decideFailed')); renderRequestsUI(); });
+    return;
+  }
+  const kind = req.payload.type;
+  const { type, ...fields } = req.payload;
+  let apply;
+  if (req.type === 'add'){
+    apply = fbDb.ref('busmatesBuses').push({ type:kind, ...fields, createdAt:Date.now() });
+  } else {
+    const target = findManageable(kind, req.busId);
+    if (!target || target.deleted){ showToast(t('busNotFound')); renderRequestsUI(); return; }
+    apply = target.builtin
+      ? fbDb.ref('busmatesBuses/ovr-' + req.busId)
+          .set({ type:'override', kind, target:req.busId, ...fields, createdAt:Date.now() })
+      : fbDb.ref('busmatesBuses/' + req.busId)
+          .set({ type:kind, ...fields, createdAt:Date.now() });
+  }
+  apply.then(() => mark('approved'))
+    .then(() => { done('approved'); refreshDynamic(); renderManageList(); })
+    .catch(() => { showToast(t('decideFailed')); renderRequestsUI(); });
+}
+
 /* Local test hook: lets verification inject sample added-bus records
    and simulate auth states without network. Affects only this page's
    rendering; real writes are still enforced by database rules. */
@@ -2190,6 +3370,7 @@ window.BusMatesTest = {
       return {
         set: function(v){ record.push({ op:'set', path, value:v }); return Promise.resolve(); },
         push: function(v){ record.push({ op:'push', path, value:v }); return Promise.resolve(); },
+        update: function(v){ record.push({ op:'update', path, value:v }); return Promise.resolve(); },
         remove: function(){ record.push({ op:'remove', path }); return Promise.resolve(); }
       };
     } };
@@ -2197,16 +3378,27 @@ window.BusMatesTest = {
   },
   setAuthState: function(state){
     if (state === 'owner'){
-      authUser = { email: OWNER_EMAIL, emailVerified: true, isAnonymous: false };
+      authUser = { uid:'owner-uid', email: OWNER_EMAIL, displayName:'Malindu',
+                   emailVerified: true, isAnonymous: false };
     } else if (state === 'non-owner'){
-      authUser = { email: 'someone.else@example.com', emailVerified: true, isAnonymous: false };
+      authUser = { uid:'user-uid-1', email: 'someone.else@example.com',
+                   displayName:'Test User', emailVerified: true, isAnonymous: false };
     } else if (state === 'anonymous'){
-      authUser = { email: null, emailVerified: false, isAnonymous: true };
+      authUser = { uid:'anon-uid', email: null, emailVerified: false, isAnonymous: true };
     } else {
       authUser = null;
     }
     renderPanelAuth();
     refreshDynamic();
+  },
+  setRequests: function(raw, scope){
+    const list = sanitizeRequests(raw);
+    if (scope === 'mine') myRequests = list; else adminRequests = list;
+    renderRequestsUI();
+  },
+  getRequests: function(){ return { mine: myRequests, admin: adminRequests }; },
+  resetRequestCooldown: function(){
+    try { localStorage.removeItem('busMatesLastRequestAt'); } catch (e) {}
   }
 };
 
@@ -2238,7 +3430,17 @@ function init(){
   });
   $('themeToggle').addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('busMatesTheme', theme);
+    /* Manual override: respected until the next night<->day
+       transition (stored with the current period id), then the
+       automatic night-dark / day-light rule resumes. */
+    try {
+      localStorage.setItem('busMatesThemeOverride', JSON.stringify({
+        theme: theme,
+        period: window.__busMatesCurrentPeriod
+          ? window.__busMatesCurrentPeriod()
+          : window.__busMatesPeriodId(new Date())
+      }));
+    } catch (e) {}
     applyTheme();
   });
 
@@ -2305,9 +3507,45 @@ function init(){
   $('typeColomboBtn').addEventListener('click', () => setAddType('colombo'));
   $('typeVillageBtn').addEventListener('click', () => setAddType('village'));
   $('addSubmitBtn').addEventListener('click', submitAddBus);
+  $('addPlaceBtn').addEventListener('click', () => {
+    const row = addStopRow('stopRows');
+    if (row) row.querySelector('.place-input').focus();
+  });
+  $('addVillagePlaceBtn').addEventListener('click', () => {
+    const row = addStopRow('villageStopRows');
+    if (row) row.querySelector('.place-input').focus();
+  });
+  resetStopRows();
   $('cancelEditBtn').addEventListener('click', cancelEdit);
+
+  /* Update requests (v3.9) */
+  $('requestNewBusBtn').addEventListener('click', openRequestNewBus);
+  $('requestSignInBtn').addEventListener('click', doSignIn);
+  $('requestSignOutBtn').addEventListener('click', doSignOut);
+  $('requestClose1').addEventListener('click', closeRequestPanel);
+  $('requestClose2').addEventListener('click', closeRequestPanel);
+  $('requestSubmitBtn').addEventListener('click', submitRequest);
+  $('reqTypeColomboBtn').addEventListener('click', () => setRequestType('colombo'));
+  $('reqTypeVillageBtn').addEventListener('click', () => setRequestType('village'));
+  $('reqAddPlaceBtn').addEventListener('click', () => {
+    const row = addStopRow('reqStopRows');
+    if (row) row.querySelector('.place-input').focus();
+  });
+  $('reqAddVillagePlaceBtn').addEventListener('click', () => {
+    const row = addStopRow('reqVillageStopRows');
+    if (row) row.querySelector('.place-input').focus();
+  });
+  fillSelect($('reqDestination'), VILLAGE_CITIES, 'Galle');
+  renderRequestsUI();
   $('manageFilter').addEventListener('change', renderManageList);
   document.addEventListener('click', e => {
+    const moreBtn = e.target.closest('[data-more]');
+    if (moreBtn){
+      const id = moreBtn.getAttribute('data-more');
+      if (expandedMore.has(id)) expandedMore.delete(id); else expandedMore.add(id);
+      renderTimetable();
+      return;
+    }
     const editBtn = e.target.closest('[data-edit]');
     if (editBtn){
       const key = editBtn.getAttribute('data-edit');
@@ -2318,7 +3556,18 @@ function init(){
     const delBtn = e.target.closest('[data-delbus]');
     if (delBtn){ handleDeleteBus(delBtn.getAttribute('data-delbus')); return; }
     const resBtn = e.target.closest('[data-restore]');
-    if (resBtn) handleRestoreBus(resBtn.getAttribute('data-restore'));
+    if (resBtn){ handleRestoreBus(resBtn.getAttribute('data-restore')); return; }
+    const reqBtn = e.target.closest('[data-request]');
+    if (reqBtn){
+      const key = reqBtn.getAttribute('data-request');
+      const sep = key.indexOf(':');
+      openRequestUpdate(key.slice(0, sep), key.slice(sep + 1));
+      return;
+    }
+    const accBtn = e.target.closest('[data-accept]');
+    if (accBtn){ decideRequest(accBtn.getAttribute('data-accept'), true); return; }
+    const rejBtn = e.target.closest('[data-reject]');
+    if (rejBtn) decideRequest(rejBtn.getAttribute('data-reject'), false);
   });
 
   /* Keep hero, countdowns and highlights fresh */
