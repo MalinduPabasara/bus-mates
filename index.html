@@ -191,7 +191,7 @@
     border-radius:18px;
   }
   .route-tab{
-    width:100%; display:flex; align-items:center; gap:14px; text-align:left;
+    width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; text-align:left;
     color:#fff; background:transparent; border-radius:14px; padding:13px 12px;
     transition:background .15s ease, transform .15s ease;
   }
@@ -209,12 +209,29 @@
   .route-tab .rt-main{ flex:1 1 auto; min-width:0; }
   .route-tab .rt-name{ font-size:18px; font-weight:800; line-height:1.15; }
   .route-tab .rt-sub{ font-size:12.5px; font-weight:600; color:rgba(255,255,255,.88); margin-top:3px; line-height:1.4; }
-  .route-tab .rt-side{ flex:0 0 auto; display:flex; align-items:center; gap:8px; }
-  .route-tab .rt-next{
-    display:inline-block; padding:6px 12px; border-radius:999px; white-space:nowrap;
-    background:#fff; color:#1d4ed8; font-size:12.5px; font-weight:800;
+  .route-tab .rt-side{ flex:0 0 auto; order:3; display:flex; align-items:center; gap:8px; }
+  /* v4.0 hero return lines: next going + next returning per route */
+  .rt-lines{ display:block; flex:1 1 100%; order:4; margin-top:2px; min-width:0; }
+  .rt-line{
+    display:flex; align-items:center; gap:7px; min-width:0;
+    padding:5px 6px 5px 8px; border-radius:10px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18);
+    font-size:12.5px; font-weight:700; line-height:1.25;
   }
-  .route-tab.galle .rt-next{ color:#15803d; }
+  .rt-line + .rt-line{ margin-top:5px; }
+  .rt-line .rt-arrow{ flex:0 0 auto; font-weight:900; opacity:.95; }
+  .rt-line .rt-dir{ flex:0 0 auto; font-weight:800; white-space:nowrap; }
+  .rt-line .rt-bus{
+    flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis;
+    white-space:nowrap; color:rgba(255,255,255,.94); font-weight:600;
+  }
+  .rt-line .rt-pill{
+    flex:0 0 auto; padding:4px 9px; border-radius:999px; white-space:nowrap;
+    background:#fff; color:#1d4ed8; font-size:11.5px; font-weight:800;
+  }
+  .route-tab.galle .rt-pill{ color:#15803d; }
+  .rt-line.rt-none .rt-bus{ color:rgba(255,255,255,.82); font-style:italic; }
+  [data-theme="dark"] .rt-line{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); }
   .route-tab .rt-chevron{ font-size:20px; font-weight:800; color:rgba(255,255,255,.9); transition:transform .2s ease; }
   .route-tab.active .rt-chevron{ transform:rotate(90deg); }
   .hero-routes #routePanel{ padding:14px 8px 6px; border-top:1px solid rgba(255,255,255,.28); margin-top:4px; }
@@ -231,7 +248,8 @@
     .route-tab .rt-name{ font-size:15px; white-space:nowrap; }
     .route-tab .rt-sub{ font-size:10.5px; white-space:nowrap; }
     .route-tab .rt-side{ gap:4px; }
-    .route-tab .rt-next{ padding:5px 7px; font-size:10px; }
+    .rt-line{ gap:5px; padding:4px 5px 4px 7px; font-size:11px; }
+    .rt-line .rt-pill{ padding:3px 6px; font-size:10px; }
     .route-tab .rt-chevron{ font-size:16px; }
     .hero-routes #routePanel{ padding:12px 4px 4px; }
     .hero-routes .bus-card{ padding:13px 12px 13px 17px; }
@@ -782,7 +800,129 @@
       linear-gradient(115deg,#431407 0%,#831843 52%,#312e81 100%);
     box-shadow:0 18px 40px rgba(0,0,0,.55);
   }
-  </style>
+  
+  /* ---------- Live tracking + map (v4.0) ---------- */
+  .act-track{ background:#dcfce7; border-color:#86efac; color:#15803d; padding:0 9px; }
+  [data-theme="dark"] .act-track{ background:#052e16; border-color:#166534; color:#86efac; }
+  .act-track .live-dot{ width:7px; height:7px; flex:0 0 7px; }
+  @media (max-width:560px){
+    table.tt .act-track{ width:33px; padding:0; }
+    table.tt .act-track span{ display:none; }
+  }
+  .hero-track-btn{ margin-top:14px; display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px; border-radius:999px; font-size:13.5px; font-weight:900;
+    background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.5); color:#fff;
+    position:relative; z-index:2; }
+  .hero-track-btn svg{ width:17px; height:17px; }
+  .map-wrap{ position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(160deg,#e8f3e4,#e3eefb 55%,#fdf3e0); }
+  [data-theme="dark"] .map-wrap{ background:linear-gradient(160deg,#0d1b2e,#101830 60%,#1a1430); }
+  #busMap{ height:520px; width:100%; z-index:1; }
+  @media (max-width:560px){ #busMap{ height:62vh; min-height:420px; } }
+  .map-fallback-note{ padding:10px 14px; font-size:13px; font-weight:700; color:var(--muted); }
+  .map-legend{ display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:13px; font-weight:800; }
+  .map-legend .dot{ display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .legend-live{ background:#16a34a; box-shadow:0 0 0 4px rgba(22,163,74,.22); }
+  .legend-est{ background:#f59e0b; box-shadow:0 0 0 4px rgba(245,158,11,.22); }
+  .map-bus-list{ margin-top:14px; display:grid; gap:8px; }
+  .map-bus-row{ display:flex; align-items:center; gap:10px; text-align:left; width:100%;
+    padding:11px 13px; border-radius:13px; background:var(--input); border:1px solid var(--line); }
+  .map-bus-row .mb-dot{ width:13px; height:13px; border-radius:50%; flex:0 0 13px; }
+  .map-bus-row .mb-main{ flex:1; min-width:0; }
+  .map-bus-row .mb-name{ font-weight:900; font-size:14.5px; }
+  .map-bus-row .mb-sub{ font-size:12.5px; color:var(--muted); font-weight:700; margin-top:2px; line-height:1.45; }
+  .bus-marker{ display:flex; flex-direction:column; align-items:center; pointer-events:auto; }
+  .bus-marker .bm-pin{ width:34px; height:34px; border-radius:50% 50% 50% 4px; transform:rotate(-45deg);
+    display:flex; align-items:center; justify-content:center; border:2.5px solid #fff;
+    box-shadow:0 6px 16px rgba(0,0,0,.35); }
+  .bus-marker .bm-pin span{ transform:rotate(45deg); font-size:17px; line-height:1; }
+  .bus-marker.live .bm-pin{ background:#16a34a; animation:bmPulse 1.8s infinite; }
+  .bus-marker.est .bm-pin{ background:#f59e0b; }
+  @keyframes bmPulse{ 0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)} 70%{box-shadow:0 0 0 13px rgba(22,163,74,0)} 100%{box-shadow:0 0 0 0 rgba(22,163,74,0)} }
+  .bus-marker .bm-label{ margin-top:3px; max-width:118px; padding:2px 8px; border-radius:999px;
+    background:rgba(255,255,255,.94); color:#16203c; font-size:10.5px; font-weight:900;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 3px 10px rgba(0,0,0,.22); }
+  .town-marker{ display:flex; flex-direction:column; align-items:center; }
+  .town-marker .tm-dot{ width:11px; height:11px; border-radius:50%; background:#fff;
+    border:3px solid #2563eb; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .town-marker .tm-label{ margin-top:2px; padding:1px 7px; border-radius:999px;
+    background:rgba(22,32,60,.82); color:#fff; font-size:10px; font-weight:800; white-space:nowrap; }
+  .leaflet-container{ font-family:inherit; }
+  .sheet-backdrop{ position:fixed; inset:0; background:rgba(10,16,34,.55); z-index:70;
+    display:none; align-items:flex-end; justify-content:center; }
+  .sheet-backdrop.open{ display:flex; }
+  .sheet{ background:var(--card); color:var(--ink); width:100%; max-width:680px; max-height:88vh;
+    overflow-y:auto; border-radius:24px 24px 0 0; padding:20px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 50px rgba(0,0,0,.35); animation:sheetUp .28s ease both; }
+  @media (min-width:760px){ .sheet-backdrop{ align-items:center; padding:22px; }
+    .sheet{ border-radius:24px; } }
+  @keyframes sheetUp{ from{ transform:translateY(26px); opacity:.4; } to{ transform:none; opacity:1; } }
+  .sheet-head{ display:flex; align-items:flex-start; gap:12px; margin-bottom:6px; }
+  .sheet-head .section-title{ flex:1; margin-bottom:0; }
+  .sheet-close{ width:38px; height:38px; flex:0 0 38px; border-radius:50%; background:var(--chip);
+    border:1.5px solid var(--line); font-size:17px; font-weight:900; color:var(--muted); }
+  .track-status{ display:flex; gap:11px; align-items:flex-start; padding:14px; border-radius:15px;
+    margin:12px 0; font-size:14.5px; font-weight:700; line-height:1.55; }
+  .track-status.live{ background:var(--good-bg); color:var(--ink); border:1.5px solid #86efac; }
+  .track-status.est{ background:#fffbeb; border:1.5px solid #fcd34d; color:#78350f; }
+  [data-theme="dark"] .track-status.est{ background:#451a03; color:#fde68a; border-color:#92400e; }
+  .track-status .ts-dot{ width:13px; height:13px; border-radius:50%; flex:0 0 13px; margin-top:4px; }
+  .track-status.live .ts-dot{ background:#16a34a; box-shadow:0 0 0 5px rgba(22,163,74,.2); }
+  .track-status.est .ts-dot{ background:#f59e0b; box-shadow:0 0 0 5px rgba(245,158,11,.2); }
+  .stop-progress{ margin:16px 0 6px; }
+  .sp-row{ display:flex; gap:12px; position:relative; padding-bottom:16px; }
+  .sp-row:last-child{ padding-bottom:2px; }
+  .sp-row::before{ content:""; position:absolute; left:7px; top:18px; bottom:0; width:3px;
+    border-radius:3px; background:var(--line); }
+  .sp-row:last-child::before{ display:none; }
+  .sp-row.done::before{ background:#16a34a; }
+  .sp-dot{ width:17px; height:17px; flex:0 0 17px; border-radius:50%; background:var(--card);
+    border:3.5px solid var(--muted); position:relative; z-index:1; margin-top:1px; }
+  .sp-row.done .sp-dot{ border-color:#16a34a; background:#16a34a; }
+  .sp-row.current .sp-dot{ border-color:#16a34a; background:#fff; box-shadow:0 0 0 6px rgba(22,163,74,.22); }
+  .sp-row.est-current .sp-dot{ border-color:#f59e0b; box-shadow:0 0 0 6px rgba(245,158,11,.22); }
+  .sp-main{ flex:1; min-width:0; display:flex; justify-content:space-between; gap:10px; }
+  .sp-place{ font-weight:800; font-size:14.5px; overflow-wrap:anywhere; }
+  .sp-row.current .sp-place,.sp-row.est-current .sp-place{ font-weight:900; }
+  .sp-time{ font-weight:800; font-size:13.5px; color:var(--muted); white-space:nowrap; }
+  .sp-here{ display:inline-block; margin-left:7px; padding:1.5px 8px; border-radius:999px;
+    background:#16a34a; color:#fff; font-size:10.5px; font-weight:900; vertical-align:1px; }
+  .sp-here.est{ background:#f59e0b; }
+  .place-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+  .place-chip{ padding:11px 15px; border-radius:999px; background:var(--chip);
+    border:1.5px solid var(--line); font-size:14px; font-weight:800; }
+  .place-chip:active{ transform:scale(.96); }
+  .place-chip.selected{ background:#16a34a; border-color:#16a34a; color:#fff; }
+  .gps-box{ margin-top:16px; padding:15px; border-radius:15px; background:var(--input);
+    border:1.5px solid var(--line); }
+  .gps-box .panel-btn{ width:100%; }
+  .sharing-bar{ position:fixed; left:50%; transform:translateX(-50%);
+    bottom:calc(92px + env(safe-area-inset-bottom)); z-index:65; display:none;
+    align-items:center; gap:11px; max-width:calc(100% - 28px); padding:11px 13px 11px 17px;
+    border-radius:999px; background:#14532d; color:#fff; font-size:13.5px; font-weight:800;
+    box-shadow:0 16px 38px rgba(0,0,0,.35); }
+  .sharing-bar.show{ display:flex; }
+  .sharing-bar button{ padding:8px 14px; border-radius:999px; background:#dc2626; color:#fff;
+    font-size:13px; font-weight:900; white-space:nowrap; }
+  .tracker-status-tag{ display:inline-block; padding:3px 10px; border-radius:999px;
+    font-size:12px; font-weight:900; background:var(--chip); color:var(--muted); }
+  .tracker-status-tag.approved{ background:var(--good-bg); color:var(--good); }
+  .tracker-status-tag.pending{ background:#fef3c7; color:#92400e; }
+  [data-theme="dark"] .tracker-status-tag.pending{ background:#451a03; color:#fcd34d; }
+  .map-popup{ font-size:13.5px; line-height:1.55; font-weight:600; }
+  .map-popup b{ font-size:15px; }
+  .map-popup button{ margin-top:9px; padding:9px 15px; border-radius:999px; background:#16a34a;
+    color:#fff; font-weight:900; font-size:13px; }
+  .schematic-map{ width:100%; height:520px; display:block; }
+  @media (max-width:560px){ .schematic-map{ height:62vh; min-height:420px; } }
+  .schematic-map .sm-route{ fill:none; stroke-width:3.5; stroke-linecap:round; opacity:.75; }
+  .schematic-map .sm-town{ fill:#fff; stroke:#2563eb; stroke-width:3; }
+  .schematic-map .sm-town-label{ font-size:12px; font-weight:800; fill:var(--ink);
+    paint-order:stroke; stroke:var(--card); stroke-width:4px; }
+  .schematic-map .sm-bus{ cursor:pointer; }
+  .schematic-map .sm-bus-label{ font-size:11px; font-weight:900; fill:#16203c;
+    paint-order:stroke; stroke:rgba(255,255,255,.92); stroke-width:5px; }
+</style>
 <script>
 /* Time-of-day header + auto dark mode (local time):
    morning 05-11, day 11-16, evening 16-19, night 19-05.
@@ -957,8 +1097,8 @@
             <span class="rt-name" data-i18n="colomboRoute">Colombo route</span>
             <span class="rt-sub" data-i18n="colomboTabSub" style="display:block">Neluwa → Colombo buses</span>
           </span>
+          <span class="rt-lines" id="colomboTabLines"></span>
           <span class="rt-side">
-            <span class="rt-next" id="colomboTabNext"></span>
             <span class="rt-chevron" aria-hidden="true">›</span>
           </span>
         </button>
@@ -968,8 +1108,8 @@
             <span class="rt-name" data-i18n="galleRoute">Galle route</span>
             <span class="rt-sub" data-i18n="galleTabSub" style="display:block">Neluwa → Galle buses</span>
           </span>
+          <span class="rt-lines" id="galleTabLines"></span>
           <span class="rt-side">
-            <span class="rt-next" id="galleTabNext"></span>
             <span class="rt-chevron" aria-hidden="true">›</span>
           </span>
         </button>
@@ -1059,6 +1199,31 @@
     </section>
   </main>
 
+
+  <!-- ================= MAP (v4.0 live tracking) ================= -->
+  <main class="page" id="page-map">
+    <section class="card">
+      <div class="route-head">
+        <span class="route-dot" style="background:#16a34a"></span>
+        <h2 class="section-title" data-i18n="mapTitle">Live bus map</h2>
+      </div>
+      <p class="section-sub" data-i18n="mapSub">Buses on the road now. Green is a live report from someone in the bus; orange is estimated from the timetable.</p>
+      <div class="map-wrap" id="mapWrap">
+        <div id="busMap" aria-label="Bus map"></div>
+      </div>
+      <p class="map-fallback-note" id="mapFallbackNote" style="display:none"></p>
+      <div class="map-legend">
+        <span><span class="dot legend-live"></span><span data-i18n="legendLive">Live report</span></span>
+        <span><span class="dot legend-est"></span><span data-i18n="legendEst">Timetable estimate</span></span>
+      </div>
+      <div class="req-actions">
+        <button type="button" class="panel-btn primary" id="imInBusBtn" data-i18n="imInBus">🚌 I'm in this bus</button>
+      </div>
+      <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:4px" data-i18n="busesOnRoad">Buses on the road now</h3>
+      <div class="map-bus-list" id="mapBusList"></div>
+    </section>
+  </main>
+
   <!-- ================= ABOUT ================= -->
   <main class="page" id="page-about">
     <section class="card">
@@ -1106,7 +1271,7 @@
 
       <div class="about-footer">
         <p class="made" data-i18n="madeWith">Made with ❤️</p>
-        <p class="ver" data-i18n="version">Version 3.9.1</p>
+        <p class="ver" data-i18n="version">Version 4.0</p>
       </div>
 
       <p class="add-bus-link-wrap">
@@ -1146,6 +1311,27 @@
           <h3 class="section-title" style="font-size:15px;margin-top:20px;margin-bottom:8px" data-i18n="recentDecisions">Recent decisions</h3>
           <div class="req-list" id="adminHistoryList"></div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- Live tracking (v4.0): confirmed trackers report where a bus
+         is; everyone can watch on the Map tab. -->
+    <section class="card" id="trackingCard">
+      <h2 class="section-title" data-i18n="trackingTitle">Live bus tracking</h2>
+      <p class="section-sub" data-i18n="trackingSub">Confirmed trackers in a bus can tell everyone where it is now — tap a place as the bus arrives, or share live GPS for the trip. Watch buses on the Map tab.</p>
+      <div id="trackingAuthArea"></div>
+      <div class="req-actions">
+        <button type="button" class="panel-btn" id="requestTrackerBtn" data-i18n="requestTracker">Request to track buses</button>
+        <button type="button" class="panel-btn primary" id="imInBusBtn2" data-i18n="imInBus">🚌 I'm in this bus</button>
+      </div>
+      <div id="adminTrackersWrap" style="display:none">
+        <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:8px" data-i18n="trackerRequestsTitle">Tracker requests</h3>
+        <div class="req-list" id="trackerRequestsList"></div>
+        <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:8px" data-i18n="approvedTrackersTitle">Approved trackers</h3>
+        <div class="req-list" id="approvedTrackersList"></div>
+        <h3 class="section-title" style="font-size:16px;margin-top:22px;margin-bottom:8px" data-i18n="recentReportsTitle">Recent bus reports</h3>
+        <div class="req-list" id="recentReportsList"></div>
       </div>
     </section>
 
@@ -1350,6 +1536,58 @@
 
 </div>
 
+
+<div class="sheet-backdrop" id="trackSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="trackSheetTitle">
+  <div class="sheet" id="trackSheet">
+    <div class="sheet-head">
+      <h2 class="section-title" id="trackSheetTitle">Track</h2>
+      <button type="button" class="sheet-close" id="trackSheetClose" aria-label="Close">✕</button>
+    </div>
+    <div id="trackSheetBody"></div>
+    <div class="panel-actions">
+      <button type="button" class="panel-btn primary" id="trackImInBtn" data-i18n="imInBus">🚌 I'm in this bus</button>
+      <button type="button" class="panel-btn" id="trackSeeMapBtn" data-i18n="seeOnMap">See on map</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="reportSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="reportSheetTitle">
+  <div class="sheet" id="reportSheet">
+    <div class="sheet-head">
+      <h2 class="section-title" id="reportSheetTitle" data-i18n="imInBusTitle">I'm in this bus</h2>
+      <button type="button" class="sheet-close" id="reportSheetClose" aria-label="Close">✕</button>
+    </div>
+    <div id="reportGate"></div>
+    <div id="reportFormWrap" style="display:none">
+      <div class="field">
+        <label for="reportBusSelect" data-i18n="chooseBus">Choose your bus</label>
+        <div class="select-wrap"><select id="reportBusSelect"></select></div>
+      </div>
+      <span class="stops-label" data-i18n="tapArrivedPlace">Tap the place your bus has arrived at</span>
+      <div class="place-chips" id="reportPlaceChips"></div>
+      <div class="field" style="margin-top:12px">
+        <label for="reportCustomPlace" data-i18n="otherPlace">Another place (type it)</label>
+        <input type="text" id="reportCustomPlace" class="text-input" maxlength="40" autocomplete="off" list="placeSuggestions">
+      </div>
+      <button type="button" class="panel-btn primary" id="reportArrivedBtn" style="width:100%" data-i18n="busArrivedHere">✓ Bus arrived here</button>
+      <div class="gps-box">
+        <h3 class="section-title" style="font-size:15.5px" data-i18n="shareGpsTitle">Share live GPS location</h3>
+        <p class="section-sub" style="margin-bottom:12px" data-i18n="shareGpsNote">While this is on, your phone's location is shared publicly as the bus position, so everyone can watch the bus move on the map. It stops when you tap Stop, end the trip, or after 3 hours. Only the bus position is shared — nothing else.</p>
+        <button type="button" class="panel-btn primary" id="gpsToggleBtn" data-i18n="startGps">📍 Start sharing live location</button>
+        <p class="req-meta" id="gpsStatus" style="margin-top:10px"></p>
+      </div>
+      <p class="form-error" id="reportError" style="display:none"></p>
+      <p class="form-ok" id="reportOk" style="display:none"></p>
+    </div>
+  </div>
+</div>
+
+<div class="sharing-bar" id="sharingBar">
+  <span class="live-dot" aria-hidden="true"></span>
+  <span id="sharingBarText"></span>
+  <button type="button" id="sharingStopBtn" data-i18n="stopSharing">Stop</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tabbar" aria-label="Main">
@@ -1360,6 +1598,10 @@
   <button class="tab" id="tab-timetable" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
     <span data-i18n="timetable">Timetable</span>
+  </button>
+  <button class="tab" id="tab-map" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+    <span data-i18n="map">Map</span>
   </button>
   <button class="tab" id="tab-about" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg>
@@ -1416,7 +1658,11 @@ const VILLAGE_CITIES = ['Galle','Udugama','Dellawa'];
    timetable by themselves; busmatesBuses writes stay owner-only.
    v3.9.1 (2027-01-01): tidy bus-name cells — name + operator badge
    on one line area, then ONE compact row of equal-size SVG icon
-   buttons (edit pencil / delete trash / More chevron / request). */
+   buttons (edit pencil / delete trash / More chevron / request).
+   v4.0 (2027-01-01): live bus tracking + Map tab. Confirmed
+   trackers (super-admin approved) report "arrived at place" taps
+   and/or optional live GPS; Track button per bus; green live /
+   orange timetable-estimate markers. */
 const COLOMBO_BUSES = [
   { id:'builtin-colombo-madhuka', name:'Madhuka',    operator:'Private', returnTime:'08:50',
     stops:{ Morawaka:'01:30', Mathugama:'03:35', Colombo:'05:00' },
@@ -1513,6 +1759,8 @@ const I18N = {
     colomboTabSub:'Neluwa → Colombo buses',
     galleTabSub:'Neluwa → Galle buses',
     nextAt:'Next {time}', firstTomorrowAt:'Tomorrow {time}',
+    goingBus:'Going', returningBus:'Return',
+    returnNotListed:'Return times not listed yet',
     colomboPanelTitle:'Neluwa → Colombo',
     gallePanelTitle:'Neluwa → Galle',
     colomboPanelNote:'All Colombo-route buses from Neluwa, earliest first. Madhuka starts from Morawaka — its Neluwa time is not listed yet. The Neluwa-Kadawatha (A/C) bus shows its Kadawatha time; its Colombo arrival is not listed yet.',
@@ -1542,7 +1790,7 @@ const I18N = {
     how4:'Open the Timetable page to see every bus on both routes.',
     contactTitle:'Contact & support',
     contactText:'Found a wrong time, or a bus we are missing? Let us know and we will update the timetable. Safe travels!',
-    madeWith:'Made with ❤️', version:'Version 3.9.1',
+    madeWith:'Made with ❤️', version:'Version 4.0',
     liveTitle:'People using the app now',
     addBus:'Add bus', addBusTitle:'Add a bus',
     signInPrompt:'Sign in with Google to manage buses. Only the owner account can add, update or delete buses.',
@@ -1605,7 +1853,65 @@ const I18N = {
     requestedBy:'By {name} · {email}',
     signInToRequest:'Sign in with Gmail to request updates',
     updateFor:'Request update — {name}', newBusRequestTitle:'Request a new bus',
-    deleteFailed:'Could not delete. Check your connection and try again.'
+    deleteFailed:'Could not delete. Check your connection and try again.',
+    map:'Map', mapTitle:'Live bus map',
+    mapSub:'Buses on the road now. Green is a live report from someone in the bus; orange is estimated from the timetable.',
+    legendLive:'Live report', legendEst:'Timetable estimate',
+    imInBus:"🚌 I'm in this bus", imInBusTitle:"I'm in this bus",
+    busesOnRoad:'Buses on the road now', noBusesOnRoad:'No buses are on the road right now.',
+    trackingTitle:'Live bus tracking',
+    trackingSub:'Confirmed trackers in a bus can tell everyone where it is now — tap a place as the bus arrives, or share live GPS for the trip. Watch buses on the Map tab.',
+    requestTracker:'Request to track buses',
+    trackerRequestsTitle:'Tracker requests', approvedTrackersTitle:'Approved trackers',
+    recentReportsTitle:'Recent bus reports',
+    chooseBus:'Choose your bus', tapArrivedPlace:'Tap the place your bus has arrived at',
+    otherPlace:'Another place (type it)', busArrivedHere:'✓ Bus arrived here',
+    shareGpsTitle:'Share live GPS location',
+    shareGpsNote:'While this is on, your phone\'s location is shared publicly as the bus position, so everyone can watch the bus move on the map. It stops when you tap Stop, end the trip, or after 3 hours. Only the bus position is shared — nothing else.',
+    startGps:'📍 Start sharing live location', stopGps:'⏹ Stop sharing live location',
+    stopSharing:'Stop', gpsStopped:'Live GPS sharing stopped.', track:'Track', seeOnMap:'See on map',
+    justNow:'just now', minsAgo:'{m} min ago', hoursAgo:'{h}h ago', hoursMinsAgo:'{h}h {m}m ago',
+    reportedBy:'reported by {name}',
+    arrivedPlaceAgo:'Arrived {place} · {ago}',
+    liveGpsPlace:'Live GPS', liveGpsNow:'Live GPS position',
+    estimatedNear:'Estimated near {place}',
+    nextStopAt:'Next stop {place} at {time}',
+    notOnRoad:'This bus is not on the road right now',
+    liveNow:'Live now', estimatedPosition:'Estimated from timetable',
+    noLiveReport:'No live report yet.',
+    lastReportAgo:'Last report: {place} · {ago} · {name}',
+    nextTripFrom:'Next trip leaves {place} at {time}.',
+    noMoreTripsToday:'No more trips for this bus today.',
+    busHere:'Bus is here', estimatedHere:'Estimated here', estimatedShort:'(est.)',
+    trackerSignInPrompt:'Sign in with your Gmail, then request to become a confirmed tracker. Only confirmed trackers can report where a bus is.',
+    trackerPendingMsg:'Your tracker request is waiting for the admin to accept it.',
+    trackerRequestPrompt:'Only confirmed trackers can report where a bus is. Send a request and the admin will accept it.',
+    chooseBusFirst:'Please choose your bus first.',
+    tapPlaceFirst:'Tap the place your bus has arrived at, or type it.',
+    reportWait:'Please wait {s} seconds before the next report.',
+    reportSent:'Thank you! Everyone can now see the bus arrived at {place}.',
+    reportFailed:'Could not send the report. Check your connection and try again.',
+    gpsDenied:'Location permission was denied, so live GPS cannot start. You can still tap places as the bus arrives.',
+    gpsUnavailable:'GPS location is not available on this phone right now. You can still tap places as the bus arrives.',
+    gpsAutoStopped:'Live GPS sharing stopped after 3 hours.',
+    gpsStarted:'Live GPS sharing started. Everyone can watch this bus on the map.',
+    gpsSharingStatus:'Sharing live location for {name} · {n} updates sent',
+    sharingBarText:'Sharing live location · {name}',
+    alreadyTracker:'You are already a confirmed tracker.',
+    trackerRequestSent:'Tracker request sent. The admin will check it.',
+    trackerApprovedOk:'Tracker approved. They can now report bus locations.',
+    trackerRemovedOk:'Tracker removed.',
+    reportDeletedOk:'Report deleted.',
+    trackerAdminNote:'You are the super admin. Accept tracker requests below; only approved trackers can report bus locations.',
+    trackerApprovedTag:'Confirmed tracker', trackerPendingTag:'Request pending',
+    trackerNoneTag:'Not a tracker yet', trackerRequestTag:'Tracker request',
+    noTrackerRequests:'No tracker requests waiting. 🎉',
+    noApprovedTrackers:'No approved trackers yet.',
+    approvedOn:'Approved {date}',
+    removeTracker:'Remove tracker', removeTrackerConfirm:'Tap again to remove',
+    noReportsYet:'No bus reports yet.', manualTag:'Place tap',
+    deleteReport:'Delete report',
+    mapOfflineNote:'Map tiles could not load, so this is a simple route map. Bus positions still update.',
   },
   si: {
     subtitle:'නෙළුව බස් වේලාසටහන',
@@ -1641,6 +1947,8 @@ const I18N = {
     colomboTabSub:'නෙළුව → කොළඹ බස්',
     galleTabSub:'නෙළුව → ගාල්ල බස්',
     nextAt:'ඊළඟ {time}', firstTomorrowAt:'හෙට {time}',
+    goingBus:'යන බස්', returningBus:'එන බස්',
+    returnNotListed:'ආපසු එන වේලාවන් තවම සඳහන් නැත',
     colomboPanelTitle:'නෙළුව → කොළඹ',
     gallePanelTitle:'නෙළුව → ගාල්ල',
     colomboPanelNote:'නෙළුවෙන් කොළඹ මාර්ගයේ යන සියලුම බස්, මුල්ම වේලාවේ සිට. Madhuka බස් එක මොරවකින් ආරම්භ වේ — එහි නෙළුව වේලාව තවම සඳහන් නැත. Neluwa-Kadawatha (A/C) බස් එකේ කඩවත වේලාව පෙන්වයි; කොළඹට ළඟාවන වේලාව තවම සඳහන් නැත.',
@@ -1670,7 +1978,7 @@ const I18N = {
     how4:'මාර්ග දෙකේම සියලුම බස් බැලීමට වේලාසටහන පිටුව අරින්න.',
     contactTitle:'සම්බන්ධ වන්න',
     contactText:'වැරදි වේලාවක් හෝ අපට අඩු බස් එකක් දුටුවාද? අපට දන්වන්න, අපි වේලාසටහන යාවත්කාලීන කරන්නෙමු. සුබ ගමනක්!',
-    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.9.1',
+    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 4.0',
     liveTitle:'දැන් ඇප් එක භාවිතා කරන අය',
     addBus:'බස් එකක් එක් කරන්න', addBusTitle:'බස් එකක් එක් කරන්න',
     signInPrompt:'බස් එක් කිරීමට Google සමඟ ඇතුළු වන්න. බස් එක් කිරීමට හෝ මැකීමට හැක්කේ හිමිකරුගේ ගිණුමට පමණි.',
@@ -1733,7 +2041,65 @@ const I18N = {
     requestedBy:'{name} විසින් · {email}',
     signInToRequest:'යාවත්කාලීන ඉල්ලීමට Gmail එකෙන් ඇතුළු වන්න',
     updateFor:'යාවත්කාලීන ඉල්ලීම — {name}', newBusRequestTitle:'අලුත් බස් එකක් ඉල්ලන්න',
-    deleteFailed:'මැකීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.'
+    deleteFailed:'මැකීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    map:'සිතියම', mapTitle:'සජීවී බස් සිතියම',
+    mapSub:'දැන් මාර්ගයේ ඇති බස්. කොළ පාට යනු බස් එකේ සිටින අයෙකුගේ සජීවී වාර්තාවකි; තැඹිලි පාට වේලාසටහනෙන් ඇස්තමේන්තු කළ ස්ථානයකි.',
+    legendLive:'සජීවී වාර්තාව', legendEst:'වේලාසටහන් ඇස්තමේන්තුව',
+    imInBus:'🚌 මම මෙම බස් එකේ සිටිමි', imInBusTitle:'මම මෙම බස් එකේ සිටිමි',
+    busesOnRoad:'දැන් මාර්ගයේ ඇති බස්', noBusesOnRoad:'දැන් මාර්ගයේ බස් කිසිවක් නැත.',
+    trackingTitle:'සජීවී බස් ලුහුබැඳීම',
+    trackingSub:'තහවුරු කළ ලුහුබඳින්නන්ට බස් එක දැන් කොහෙදැයි සැමට කියන්න පුළුවන් — බස් එක පැමිණෙන ස්ථානය ඔබන්න, නැතහොත් ගමන සඳහා සජීවී GPS බෙදාගන්න. සිතියම ටැබ් එකෙන් බස් බලන්න.',
+    requestTracker:'බස් ලුහුබැඳීමට ඉල්ලන්න',
+    trackerRequestsTitle:'ලුහුබඳින්නා ඉල්ලීම්', approvedTrackersTitle:'අනුමත ලුහුබඳින්නන්',
+    recentReportsTitle:'මෑත බස් වාර්තා',
+    chooseBus:'ඔබේ බස් එක තෝරන්න', tapArrivedPlace:'ඔබේ බස් එක පැමිණි ස්ථානය ඔබන්න',
+    otherPlace:'වෙනත් ස්ථානයක් (ලියන්න)', busArrivedHere:'✓ බස් එක මෙතැනට පැමිණියා',
+    shareGpsTitle:'සජීවී GPS ස්ථානය බෙදාගන්න',
+    shareGpsNote:'මෙය ක්‍රියාත්මකව ඇති අතරතුර, ඔබේ දුරකථනයේ ස්ථානය බස් එකේ ස්ථානය ලෙස ප්‍රසිද්ධියේ බෙදාගැනේ, එවිට සැමට සිතියමේ බස් එක ගමන් කරන ආකාරය බැලිය හැක. ඔබ Stop එබූ විට, ගමන අවසන් කළ විට, හෝ පැය 3කට පසු එය නවතී. බෙදාගැනෙන්නේ බස් එකේ ස්ථානය පමණි — වෙන කිසිවක් නැත.',
+    startGps:'📍 සජීවී ස්ථානය බෙදාගැනීම අරඹන්න', stopGps:'⏹ සජීවී ස්ථානය බෙදාගැනීම නවත්වන්න',
+    stopSharing:'නවත්වන්න', gpsStopped:'සජීවී GPS බෙදාගැනීම නැවතුණි.', track:'ලුහුබඳින්න', seeOnMap:'සිතියමේ බලන්න',
+    justNow:'දැන්ම', minsAgo:'මිනිත්තු {m}කට පෙර', hoursAgo:'පැය {h}කට පෙර', hoursMinsAgo:'පැය {h} මිනිත්තු {m}කට පෙර',
+    reportedBy:'{name} විසින් වාර්තා කරන ලදී',
+    arrivedPlaceAgo:'{place} වෙත පැමිණියා · {ago}',
+    liveGpsPlace:'සජීවී GPS', liveGpsNow:'සජීවී GPS ස්ථානය',
+    estimatedNear:'{place} අසල යැයි ඇස්තමේන්තු කෙරේ',
+    nextStopAt:'ඊළඟ නැවතුම {place} වේලාව {time}',
+    notOnRoad:'මෙම බස් එක දැන් මාර්ගයේ නැත',
+    liveNow:'දැන් සජීවීව', estimatedPosition:'වේලාසටහනෙන් ඇස්තමේන්තු කළා',
+    noLiveReport:'තවම සජීවී වාර්තාවක් නැත.',
+    lastReportAgo:'අවසාන වාර්තාව: {place} · {ago} · {name}',
+    nextTripFrom:'ඊළඟ ගමන {place} සිට {time} ට පිටත් වේ.',
+    noMoreTripsToday:'අද මෙම බස් එකට තවත් ගමන් නැත.',
+    busHere:'බස් එක මෙතැන', estimatedHere:'මෙතැන යැයි ඇස්තමේන්තුයි', estimatedShort:'(ඇස්.)',
+    trackerSignInPrompt:'ඔබේ Gmail එකෙන් ඇතුළු වී, තහවුරු කළ ලුහුබඳින්නෙකු වීමට ඉල්ලන්න. බස් එක කොහෙදැයි වාර්තා කළ හැක්කේ තහවුරු කළ ලුහුබඳින්නන්ට පමණි.',
+    trackerPendingMsg:'ඔබේ ලුහුබඳින්නා ඉල්ලීම පරිපාලක පිළිගන්නා තෙක් බලා සිටී.',
+    trackerRequestPrompt:'බස් එක කොහෙදැයි වාර්තා කළ හැක්කේ තහවුරු කළ ලුහුබඳින්නන්ට පමණි. ඉල්ලීමක් එවන්න, පරිපාලක එය පිළිගනී.',
+    chooseBusFirst:'කරුණාකර පළමුව ඔබේ බස් එක තෝරන්න.',
+    tapPlaceFirst:'ඔබේ බස් එක පැමිණි ස්ථානය ඔබන්න, නැතහොත් එය ලියන්න.',
+    reportWait:'ඊළඟ වාර්තාවට පෙර තත්පර {s}ක් රැඳී සිටින්න.',
+    reportSent:'ස්තූතියි! බස් එක {place} වෙත පැමිණි බව දැන් සැමට පෙනේ.',
+    reportFailed:'වාර්තාව එවීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    gpsDenied:'ස්ථාන අවසරය ප්‍රතික්ෂේප කරන ලදී, එබැවින් සජීවී GPS ආරම්භ කළ නොහැක. බස් එක පැමිණෙන ස්ථාන තවමත් ඔබන්න පුළුවන්.',
+    gpsUnavailable:'මෙම දුරකථනයේ GPS ස්ථානය දැන් ලබාගත නොහැක. බස් එක පැමිණෙන ස්ථාන තවමත් ඔබන්න පුළුවන්.',
+    gpsAutoStopped:'පැය 3කට පසු සජීවී GPS බෙදාගැනීම නැවතුණි.',
+    gpsStarted:'සජීවී GPS බෙදාගැනීම ආරම්භ විය. සැමට මෙම බස් එක සිතියමේ බැලිය හැක.',
+    gpsSharingStatus:'{name} සඳහා සජීවී ස්ථානය බෙදාගැනේ · යාවත්කාලීන {n}ක් එවන ලදී',
+    sharingBarText:'සජීවී ස්ථානය බෙදාගැනේ · {name}',
+    alreadyTracker:'ඔබ දැනටමත් තහවුරු කළ ලුහුබඳින්නෙකි.',
+    trackerRequestSent:'ලුහුබඳින්නා ඉල්ලීම එවන ලදී. පරිපාලක එය පරීක්ෂා කරයි.',
+    trackerApprovedOk:'ලුහුබඳින්නා අනුමත කරන ලදී. දැන් ඔවුන්ට බස් ස්ථාන වාර්තා කළ හැක.',
+    trackerRemovedOk:'ලුහුබඳින්නා ඉවත් කරන ලදී.',
+    reportDeletedOk:'වාර්තාව මකා දමන ලදී.',
+    trackerAdminNote:'ඔබ ප්‍රධාන පරිපාලකයාය. පහත ලුහුබඳින්නා ඉල්ලීම් පිළිගන්න; බස් ස්ථාන වාර්තා කළ හැක්කේ අනුමත ලුහුබඳින්නන්ට පමණි.',
+    trackerApprovedTag:'තහවුරු කළ ලුහුබඳින්නා', trackerPendingTag:'ඉල්ලීම බලාපොරොත්තුවෙන්',
+    trackerNoneTag:'තවම ලුහුබඳින්නෙකු නොවේ', trackerRequestTag:'ලුහුබඳින්නා ඉල්ලීම',
+    noTrackerRequests:'බලාපොරොත්තු වන ලුහුබඳින්නා ඉල්ලීම් නැත. 🎉',
+    noApprovedTrackers:'තවම අනුමත ලුහුබඳින්නන් නැත.',
+    approvedOn:'{date} අනුමත කරන ලදී',
+    removeTracker:'ලුහුබඳින්නා ඉවත් කරන්න', removeTrackerConfirm:'ඉවත් කිරීමට නැවත ඔබන්න',
+    noReportsYet:'තවම බස් වාර්තා නැත.', manualTag:'ස්ථාන එබීම',
+    deleteReport:'වාර්තාව මකන්න',
+    mapOfflineNote:'සිතියම් කොටස් පූරණය කළ නොහැකි විය, එබැවින් මෙය සරල මාර්ග සිතියමකි. බස් ස්ථාන තවමත් යාවත්කාලීන වේ.',
   }
 };
 
@@ -1760,7 +2126,11 @@ function fmt12(hhmm){
   h = h % 12; if (h === 0) h = 12;
   return h + ':' + String(m).padStart(2,'0') + ' ' + period;
 }
-function nowMins(){ const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function nowMins(){
+  const d = (typeof testNowMs !== 'undefined' && testNowMs != null)
+    ? new Date(testNowMs) : new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
 function nowHHMM(){
   const d = new Date();
   return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
@@ -2012,12 +2382,12 @@ function neluwaDepartures(){
       : (b.stops.Colombo ? 'Colombo'
          : COLOMBO_ROUTE.filter(c => b.stops[c]).pop());
     if (!dest || dest === 'Neluwa') return;
-    list.push({ name:b.name, operator:b.operator, dep:b.stops.Neluwa,
+    list.push({ id:b.id, kind:'colombo', name:b.name, operator:b.operator, dep:b.stops.Neluwa,
                 arr:b.stops[dest] || null, to:dest });
   });
   VILLAGE_CITIES.forEach(city => {
     allVillageRoutes(city).forEach(b => list.push({
-      name: b.name || villageBusName(b.operator),
+      id: b.id, kind:'village', name: b.name || villageBusName(b.operator),
       operator: b.operator, dep: b.time, arr: null, to: city
     }));
   });
@@ -2055,7 +2425,10 @@ function renderHero(){
     '</div>' +
     '<div class="hero-meta">' + meta + '</div>' +
     (then ? '<div class="hero-then">' + t('thenNext', {
-        name: esc(then.name), city: cityName(then.to), time: fmt12(then.dep) }) + '</div>' : '');
+        name: esc(then.name), city: cityName(then.to), time: fmt12(then.dep) }) + '</div>' : '') +
+    (bus.id ? '<button type="button" class="hero-track-btn" data-track="' +
+      esc(bus.kind + ':' + bus.id) + '">' + ACT_ICONS.track +
+      '<span>' + t('track') + '</span></button>' : '');
 }
 
 /* ---------------- Results ---------------- */
@@ -2087,8 +2460,9 @@ function resultCard(item, isNext){
       (isNext ? '<span class="badge badge-next">★ ' + t('next') + '</span>' : '') + chip + '</div>' +
     '<div class="bus-times">' + times + '</div>' +
     (item.note ? '<p class="bus-note">ℹ️ ' + t(item.note) + '</p>' : '') +
-    (item.id && item.kind && requestActionBtn(item.kind, item.id)
-      ? '<div class="bus-actions">' + requestActionBtn(item.kind, item.id) + '</div>' : '') +
+    (item.id && item.kind
+      ? '<div class="bus-actions">' + trackActionBtn(item.kind, item.id) +
+        requestActionBtn(item.kind, item.id) + '</div>' : '') +
   '</article>';
 }
 
@@ -2152,6 +2526,7 @@ const ACT_ICONS = {
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
   chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>',
   request:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
   restore:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>'
 };
 function editActBtn(key){
@@ -2242,6 +2617,7 @@ function renderTimetable(){
       '<td class="bus-cell"><div class="bus-head"><span class="bus-title">' + esc(b.name) + '</span>' +
       operatorBadge(b.operator) + tag + '</div>' +
       '<div class="bus-actions">' + ownerActions('colombo', b.id) +
+      trackActionBtn('colombo', b.id, false, true) +
       requestActionBtn('colombo', b.id, false, true) +
       '<button type="button" class="act-btn act-more more-btn" data-more="' + esc(b.id) +
       '" aria-expanded="' + (open ? 'true' : 'false') +
@@ -2267,7 +2643,7 @@ function renderTimetable(){
       ? '<span class="rstops">' + COLOMBO_ROUTE.slice().reverse()
           .filter(c => b.returnStops[c])
           .map(c => cityName(c) + ' ' + fmt12(b.returnStops[c])).join(' · ') + '</span>' : '';
-    const retActions = ownerActions('colombo', b.id) + requestActionBtn('colombo', b.id, false, true);
+    const retActions = ownerActions('colombo', b.id) + trackActionBtn('colombo', b.id, false, true) + requestActionBtn('colombo', b.id, false, true);
     return '<div class="return-row' + (i === rNext ? ' is-next' : past ? ' past' : '') + '">' +
       '<div class="return-main"><div class="return-head"><span class="rname">' + esc(b.name) + '</span>' +
       operatorBadge(b.operator) + tag + '</div>' + rStops +
@@ -2295,7 +2671,7 @@ function renderTimetable(){
         (b.name ? esc(b.name) + ' ' : '') + fmt12(b.time) +
         (cs.length ? ' +' + cs.length : '') +
         '<span class="op ' + opCls + '">' + opLabel + '</span>' +
-        ownerActions('village', b.id, true) + requestActionBtn('village', b.id, true) + '</span>';
+        ownerActions('village', b.id, true) + trackActionBtn('village', b.id, true) + requestActionBtn('village', b.id, true) + '</span>';
     }).join('');
     return '<div class="village-group">' +
       '<div class="route-head"><span class="route-dot" style="background:' + DEST_STYLE[city].dot + '"></span>' +
@@ -2312,15 +2688,128 @@ function renderTimetable(){
    the active tab again closes it. Search + timetable unchanged. */
 let activeRouteTab = null; /* 'colombo' | 'galle' | null */
 
-function routeNextLabel(to){
-  const res = searchBuses('Neluwa', to, nowMins());
-  if (res.items.length) return t('nextAt', { time: fmt12(res.items[0].dep) });
-  if (res.firstTomorrow) return t('firstTomorrowAt', { time: fmt12(res.firstTomorrow) });
-  return '';
+/* Next going + next returning per hero route row (owner request
+   2027-01-01). Going = next departure from Neluwa. Returning =
+   next return-leg bus, referenced to its known stop closest to
+   Neluwa (Neluwa itself if listed, else Mathugama/Kadawatha/
+   Colombo/Morawaka, labelled with that place — a Neluwa return
+   time is never invented). Galle village buses have no built-in
+   return times; only return customStops added via edit/request
+   count, otherwise the row says return times are not listed yet.
+   Candidates come from merged data, so overrides/tombstones and
+   added buses are honoured. */
+function heroPlaceDisplay(place){
+  const p = String(place || '').trim();
+  for (const c of CITIES){
+    if (c.toLowerCase() === p.toLowerCase() || CITY_SI[c] === p) return cityName(c);
+  }
+  return p;
+}
+function heroCustomStop(b, dir, places){
+  const cs = Array.isArray(b.customStops) ? b.customStops : [];
+  for (const place of places){
+    const hit = cs.find(x => x.dir === dir &&
+      (x.place.trim().toLowerCase() === place.toLowerCase() || x.place.trim() === CITY_SI[place]));
+    if (hit) return { place, time: hit.time };
+  }
+  return null;
+}
+function heroNextCandidate(candidates){
+  if (!candidates.length) return null;
+  const sorted = [...candidates].sort((a,b) => toMin(a.time) - toMin(b.time));
+  const now = nowMins();
+  const hit = sorted.find(c => toMin(c.time) >= now);
+  return hit ? { ...hit, tomorrow:false } : { ...sorted[0], tomorrow:true };
+}
+function heroColomboGoing(){
+  const out = [];
+  allColomboBuses().forEach(b => {
+    if (!b.stops || !b.stops.Colombo) return; /* must actually go to Colombo */
+    let time = b.stops.Neluwa || null;
+    if (!time){
+      const cs = heroCustomStop(b, 'go', ['Neluwa']);
+      if (cs) time = cs.time;
+    }
+    if (time) out.push({ name:b.name, time, place:'Neluwa' });
+  });
+  return heroNextCandidate(out);
+}
+function heroColomboReturning(){
+  const out = [];
+  allColomboBuses().forEach(b => {
+    const rs = b.returnStops || {};
+    let ref = null;
+    const standard = [
+      ['Neluwa', rs.Neluwa], ['Mathugama', rs.Mathugama],
+      ['Kadawatha', rs.Kadawatha], ['Colombo', b.returnTime || rs.Colombo],
+      ['Morawaka', rs.Morawaka]
+    ];
+    for (const [place, time] of standard){
+      if (time){ ref = { place, time }; break; }
+      const cs = heroCustomStop(b, 'return', [place]);
+      if (cs){ ref = cs; break; }
+    }
+    if (!ref){
+      const cs = (Array.isArray(b.customStops) ? b.customStops : [])
+        .filter(x => x.dir === 'return')
+        .sort((a,c) => toMin(a.time) - toMin(c.time))[0];
+      if (cs) ref = { place: cs.place, time: cs.time };
+    }
+    if (ref) out.push({ name:b.name, time:ref.time, place:ref.place });
+  });
+  return heroNextCandidate(out);
+}
+function heroGalleGoing(){
+  return heroNextCandidate(allVillageRoutes('Galle').map(b => ({
+    name: b.name || villageBusName(b.operator), time: b.time, place:'Neluwa'
+  })));
+}
+function heroGalleReturning(){
+  const out = [];
+  allVillageRoutes('Galle').forEach(b => {
+    let ref = heroCustomStop(b, 'return', ['Neluwa']) ||
+              heroCustomStop(b, 'return', ['Galle']);
+    if (!ref){
+      const cs = (Array.isArray(b.customStops) ? b.customStops : [])
+        .filter(x => x.dir === 'return')
+        .sort((a,c) => toMin(a.time) - toMin(c.time))[0];
+      if (cs) ref = { place: cs.place, time: cs.time };
+    }
+    if (ref) out.push({ name: b.name || villageBusName(b.operator),
+                         time: ref.time, place: ref.place });
+  });
+  return heroNextCandidate(out);
+}
+function heroRouteLinesData(){
+  return {
+    colombo: { going: heroColomboGoing(), returning: heroColomboReturning() },
+    galle:   { going: heroGalleGoing(),   returning: heroGalleReturning() }
+  };
+}
+function heroDirLine(arrow, labelKey, cand, showPlace){
+  if (!cand){
+    return '<span class="rt-line rt-none"><span class="rt-arrow" aria-hidden="true">' +
+      arrow + '</span><span class="rt-dir">' + t(labelKey) + '</span>' +
+      '<span class="rt-bus">' + t('returnNotListed') + '</span></span>';
+  }
+  const pill = cand.tomorrow
+    ? t('firstTomorrowAt', { time: fmt12(cand.time) })
+    : t('nextAt', { time: fmt12(cand.time) });
+  const busText = esc(cand.name) +
+    (showPlace ? ' · ' + esc(heroPlaceDisplay(cand.place)) : '');
+  return '<span class="rt-line"><span class="rt-arrow" aria-hidden="true">' + arrow +
+    '</span><span class="rt-dir">' + t(labelKey) + '</span>' +
+    '<span class="rt-bus">' + busText + '</span>' +
+    '<span class="rt-pill">' + pill + '</span></span>';
 }
 function renderRouteTabs(){
-  $('colomboTabNext').textContent = routeNextLabel('Colombo');
-  $('galleTabNext').textContent = routeNextLabel('Galle');
+  const lines = heroRouteLinesData();
+  $('colomboTabLines').innerHTML =
+    heroDirLine('→', 'goingBus', lines.colombo.going, false) +
+    heroDirLine('←', 'returningBus', lines.colombo.returning, true);
+  $('galleTabLines').innerHTML =
+    heroDirLine('→', 'goingBus', lines.galle.going, false) +
+    heroDirLine('←', 'returningBus', lines.galle.returning, true);
   $('routeTabColombo').classList.toggle('active', activeRouteTab === 'colombo');
   $('routeTabGalle').classList.toggle('active', activeRouteTab === 'galle');
   $('routeTabColombo').setAttribute('aria-selected', activeRouteTab === 'colombo' ? 'true' : 'false');
@@ -2409,6 +2898,9 @@ function applyLanguage(){
   renderAddLabels();
   renderRequestLabels();
   renderRequestsUI();
+  if (typeof renderTrackingUI === 'function') renderTrackingUI();
+  if (typeof renderTrackSheet === 'function' && trackSheetBus) renderTrackSheet();
+  if ($('page-map').classList.contains('active') && typeof refreshMap === 'function') refreshMap();
   renderPanelAuth();
   updatePanelConnection();
   renderChips();
@@ -2426,6 +2918,7 @@ function applyTheme(){
   var bandMeta = { morning:'#db2777', day:'#eef6ff', evening:'#9a3412', night:'#0b1e33' };
   $('themeColorMeta').setAttribute('content', theme === 'dark' ? '#0c1120'
     : (bandMeta[document.documentElement.getAttribute('data-band')] || '#1d4ed8'));
+  if (typeof updateMapTheme === 'function') updateMapTheme();
 }
 /* Auto transition (05:00 / 19:00) while the app is open: head script
    has already set data-band/data-theme; sync variable + toggle icon. */
@@ -2436,11 +2929,12 @@ window.__onAutoThemeChange = function(newTheme){
 
 /* ---------------- Navigation ---------------- */
 function switchPage(name){
-  ['home','timetable','about'].forEach(p => {
+  ['home','timetable','map','about'].forEach(p => {
     $('page-' + p).classList.toggle('active', p === name);
     $('tab-' + p).classList.toggle('active', p === name);
   });
   if (name === 'timetable') renderTimetable();
+  if (name === 'map' && typeof openMapPage === 'function') openMapPage();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2472,6 +2966,9 @@ function refreshDynamic(){
                   lastSearch.from, lastSearch.to);
   }
   if ($('page-timetable').classList.contains('active')) renderTimetable();
+  if ($('page-map') && $('page-map').classList.contains('active') &&
+      typeof refreshMap === 'function') refreshMap();
+  if (typeof renderTrackSheet === 'function' && trackSheetBus) renderTrackSheet();
 }
 
 function initFirebase(){
@@ -2493,6 +2990,7 @@ function initFirebase(){
         const auth = firebase.auth();
         fbDb = db;
         fbAuth = auth;
+        if (typeof setupReportsListener === 'function') setupReportsListener(db);
 
         /* Presence + listeners are set up once and kept across
            anonymous <-> Google sign-in changes, so the live counter
@@ -2535,6 +3033,9 @@ function initFirebase(){
           authUser = user;
           renderPanelAuth();
           setupRequestListeners(db);
+          if (typeof setupTrackingListeners === 'function') setupTrackingListeners(db);
+          if (typeof renderReportGate === 'function' &&
+              $('reportSheetBackdrop').classList.contains('open')) renderReportGate();
           if (!user){
             /* Signed out: fall back to anonymous so the counter and
                shared buses keep working for every visitor. */
@@ -3222,12 +3723,14 @@ function renderRequestsUI(){
 
   /* Super-admin panel + pending badges */
   const pending = owner ? adminRequests.filter(r => r.status === 'pending') : [];
+  const pendingTotal = pending.length +
+    (typeof trackerPendingCount === 'function' ? trackerPendingCount() : 0);
   const decided = owner ? adminRequests.filter(r => r.status !== 'pending').slice(0, 20) : [];
   const badge = $('adminPendingBadge'), tabBadge = $('aboutTabBadge');
   [badge, tabBadge].forEach(el => {
     if (!el) return;
-    el.style.display = pending.length ? '' : 'none';
-    el.textContent = pending.length > 9 ? '9+' : String(pending.length);
+    el.style.display = pendingTotal ? '' : 'none';
+    el.textContent = pendingTotal > 9 ? '9+' : String(pendingTotal);
   });
   const adminWrap = $('adminRequestsWrap');
   if (owner){
@@ -3468,6 +3971,1101 @@ function decideRequest(id, approve){
     .catch(() => { showToast(t('decideFailed')); renderRequestsUI(); });
 }
 
+/* ============================================================
+   Live bus tracking + map (v4.0, 2027-01-01)
+   Confirmed trackers (approved by the super admin) report where
+   a bus is: manual "arrived at place" taps and/or optional live
+   GPS for the trip (choice 3 — both). Everyone can watch via
+   the Track button and the Map tab. With no fresh live report,
+   the position is estimated from the timetable and labelled as
+   an estimate. Reports: busmatesReports (public read, tracker/
+   owner create). Trackers: busmatesTrackers/<uid>. Tracker
+   requests: busmatesTrackerRequests. Rules enforce all of it.
+   Town coordinates: OpenStreetMap/Nominatim town nodes
+   (Mathugama: Old Mathugama Road area; Colombo: Pettah;
+   Dellawa: Dellawa Junction) — approximate, correctable.
+   ============================================================ */
+const CITY_COORDS = {
+  Morawaka:[6.2613,80.4917], Neluwa:[6.3773,80.3608],
+  Mathugama:[6.6894,80.0945], Kadawatha:[7.0021,79.9512],
+  Colombo:[6.9328,79.8549], Galle:[6.0328,80.2150],
+  Udugama:[6.2118,80.3389], Dellawa:[6.3207,80.4368]
+};
+const VILLAGE_TRAVEL_MINS = { Galle:100, Udugama:35, Dellawa:35 };
+const REPORT_FRESH_MS = 45 * 60 * 1000;      /* live overrides estimate */
+const REPORT_MAX_AGE_MS = 3 * 60 * 60 * 1000; /* older reports ignored */
+const GPS_AUTO_STOP_MS = 3 * 60 * 60 * 1000;
+
+let liveReports = [];          /* sanitised busmatesReports, newest first */
+let approvedTrackers = {};     /* uid -> {name, approvedAt, by} (owner view) */
+let myTrackerRecord = null;    /* own busmatesTrackers/<uid> record */
+let myTrackerRequests = [];    /* own tracker requests */
+let adminTrackerRequests = []; /* all tracker requests (owner) */
+let trackSheetBus = null;      /* {kind, id} while track sheet open */
+let reportSelection = null;    /* {kind, id, dir, busName} */
+let reportPlace = '';          /* selected arrived place */
+let gpsTrip = null;            /* {watchId, startedAt, lastWriteAt, lastLat, lastLng, writes} */
+let pendingTrackerRejectId = null;
+let pendingRemoveTrackerUid = null;
+let pendingDeleteReportId = null;
+let testNowMs = null;          /* verification clock override */
+
+function nowMs(){ return testNowMs != null ? testNowMs : Date.now(); }
+function isApprovedTracker(){
+  return isOwner(authUser) || !!myTrackerRecord;
+}
+function myTrackerStatus(){
+  if (isOwner(authUser)) return 'approved';
+  if (myTrackerRecord) return 'approved';
+  const mine = myTrackerRequests.slice().sort((a,b) => b.createdAt - a.createdAt)[0];
+  if (mine && mine.status === 'pending') return 'pending';
+  return 'none';
+}
+function trackerPendingCount(){
+  return isOwner(authUser)
+    ? adminTrackerRequests.filter(r => r.status === 'pending').length : 0;
+}
+function firstName(name){ return String(name || '').trim().split(/\s+/)[0] || ''; }
+function agoText(ts){
+  const mins = Math.max(0, Math.round((nowMs() - ts) / 60000));
+  if (mins < 1) return t('justNow');
+  if (mins < 60) return t('minsAgo', { m: mins });
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return m ? t('hoursMinsAgo', { h, m }) : t('hoursAgo', { h });
+}
+function placeDisplay(place){
+  const c = canonicalPlace(place || '');
+  return c ? cityName(c) : place;
+}
+function placeCoords(place){
+  const c = canonicalPlace(place || '');
+  return c ? CITY_COORDS[c] : null;
+}
+
+/* ---------- Sanitise tracking data from the database ---------- */
+function cleanReport(id, r){
+  if (!r || typeof r !== 'object') return null;
+  const uid = typeof r.uid === 'string' ? r.uid.slice(0, 128) : '';
+  const busId = typeof r.busId === 'string' ? r.busId.slice(0, 100) : '';
+  const busName = typeof r.busName === 'string' ? r.busName.trim().slice(0, 80) : '';
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 80) : '';
+  const place = typeof r.place === 'string' ? r.place.trim().slice(0, 40) : '';
+  if (!uid || !busId || !busName || !name) return null;
+  if (r.busKind !== 'colombo' && r.busKind !== 'village') return null;
+  if (r.dir !== 'go' && r.dir !== 'return') return null;
+  if (r.type !== 'manual' && r.type !== 'gps') return null;
+  if (typeof r.ts !== 'number' || !(r.ts > 0)) return null;
+  if (r.type === 'manual' && !place) return null;
+  let lat = null, lng = null, accuracy = null;
+  if (r.type === 'gps'){
+    if (typeof r.lat !== 'number' || typeof r.lng !== 'number') return null;
+    if (r.lat < -90 || r.lat > 90 || r.lng < -180 || r.lng > 180) return null;
+    lat = r.lat; lng = r.lng;
+    accuracy = typeof r.accuracy === 'number' && r.accuracy >= 0
+      ? Math.min(r.accuracy, 100000) : null;
+  }
+  return { id, uid, busId, busKind:r.busKind, busName, name, place,
+           dir:r.dir, type:r.type, ts:r.ts, lat, lng, accuracy };
+}
+function sanitizeReports(raw){
+  const out = [];
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const r = cleanReport(id, raw[id]);
+    if (r) out.push(r);
+  });
+  return out.sort((a,b) => b.ts - a.ts).slice(0, 500);
+}
+function cleanTrackerRequest(id, r){
+  if (!r || typeof r !== 'object') return null;
+  const uid = typeof r.uid === 'string' ? r.uid.slice(0, 128) : '';
+  const email = typeof r.email === 'string' ? r.email.trim().slice(0, 120) : '';
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 80) : '';
+  if (!uid || !email || !name) return null;
+  if (!['pending','approved','rejected'].includes(r.status)) return null;
+  if (typeof r.createdAt !== 'number' || !(r.createdAt > 0)) return null;
+  return { id, uid, email, name, status:r.status, createdAt:r.createdAt,
+           decidedAt: typeof r.decidedAt === 'number' ? r.decidedAt : null };
+}
+function sanitizeTrackerRequests(raw){
+  const out = [];
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const r = cleanTrackerRequest(id, raw[id]);
+    if (r) out.push(r);
+  });
+  return out.sort((a,b) => b.createdAt - a.createdAt).slice(0, 500);
+}
+function cleanTrackerRecord(r){
+  if (!r || typeof r !== 'object') return null;
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 80) : '';
+  if (!name || typeof r.approvedAt !== 'number') return null;
+  return { name, approvedAt:r.approvedAt,
+           by: typeof r.by === 'string' ? r.by.slice(0, 120) : '' };
+}
+
+/* ---------- Timetable estimation engine ----------
+   A leg is one direction of one bus: ordered stops with times.
+   Position at a minute is interpolated between the known stops
+   either side (straight line between town coordinates). Before
+   the first stop (within 30 min) the bus waits at that stop;
+   after the last (within 30 min) it rests there. */
+function legStop(place, time, estimated){
+  return { place, time, mins: toMin(time), coords: placeCoords(place),
+           estimated: !!estimated };
+}
+function busLegs(bus, kind){
+  const legs = [];
+  const custom = Array.isArray(bus.customStops) ? bus.customStops : [];
+  if (kind === 'colombo'){
+    const go = COLOMBO_ROUTE.filter(c => bus.stops && bus.stops[c])
+      .map(c => legStop(c, bus.stops[c]));
+    custom.filter(x => x.dir === 'go').forEach(x => go.push(legStop(x.place, x.time)));
+    go.sort((a,b) => a.mins - b.mins);
+    if (go.length) legs.push({ dir:'go', stops:go });
+    const ret = [];
+    if (bus.returnTime) ret.push(legStop('Colombo', bus.returnTime));
+    if (bus.returnStops) COLOMBO_ROUTE.slice().reverse().forEach(c => {
+      if (c !== 'Colombo' && bus.returnStops[c]) ret.push(legStop(c, bus.returnStops[c]));
+    });
+    custom.filter(x => x.dir === 'return').forEach(x => ret.push(legStop(x.place, x.time)));
+    ret.sort((a,b) => a.mins - b.mins);
+    if (ret.length) legs.push({ dir:'return', stops:ret });
+  } else {
+    const travel = VILLAGE_TRAVEL_MINS[bus.destination] || 60;
+    const arrMins = toMin(bus.time) + travel;
+    const arrTime = String(Math.floor(arrMins / 60) % 24).padStart(2,'0') + ':' +
+                    String(arrMins % 60).padStart(2,'0');
+    const go = [legStop('Neluwa', bus.time)];
+    custom.filter(x => x.dir === 'go').forEach(x => go.push(legStop(x.place, x.time)));
+    go.push(legStop(bus.destination, arrTime, true));
+    go.sort((a,b) => a.mins - b.mins);
+    legs.push({ dir:'go', stops:go, villageDepMins: toMin(bus.time) });
+    const ret = custom.filter(x => x.dir === 'return')
+      .map(x => legStop(x.place, x.time)).sort((a,b) => a.mins - b.mins);
+    if (ret.length) legs.push({ dir:'return', stops:ret });
+  }
+  return legs;
+}
+function legWindow(leg, kind){
+  const first = leg.stops[0], last = leg.stops[leg.stops.length - 1];
+  if (kind === 'village' && leg.dir === 'go')
+    return { start: leg.villageDepMins - 30, end: leg.villageDepMins + 60 };
+  return { start: first.mins - 30, end: last.mins + 30 };
+}
+function estimateLeg(leg, mins){
+  const stops = leg.stops;
+  const first = stops[0], last = stops[stops.length - 1];
+  const next = stops.find(s => s.mins > mins) || null;
+  const coordStops = stops.filter(s => s.coords);
+  let lat = null, lng = null, near = null;
+  if (coordStops.length){
+    if (mins <= coordStops[0].mins){
+      [lat, lng] = coordStops[0].coords; near = coordStops[0].place;
+    } else if (mins >= coordStops[coordStops.length - 1].mins){
+      const s = coordStops[coordStops.length - 1];
+      [lat, lng] = s.coords; near = s.place;
+    } else {
+      for (let i = 0; i < coordStops.length - 1; i++){
+        const a = coordStops[i], b = coordStops[i + 1];
+        if (mins >= a.mins && mins <= b.mins){
+          const f = b.mins === a.mins ? 0 : (mins - a.mins) / (b.mins - a.mins);
+          lat = a.coords[0] + (b.coords[0] - a.coords[0]) * f;
+          lng = a.coords[1] + (b.coords[1] - a.coords[1]) * f;
+          near = f < 0.5 ? a.place : b.place;
+          break;
+        }
+      }
+    }
+  }
+  if (!near){
+    const passed = stops.filter(s => s.mins <= mins).pop();
+    near = passed ? passed.place : first.place;
+  }
+  return { dir: leg.dir, leg, lat, lng, near,
+           next: next ? { place: next.place, time: next.time } : null,
+           state: mins < first.mins ? 'before' : mins > last.mins ? 'after' : 'onroad' };
+}
+/* Estimated position if the bus is on the road at `mins`, else null.
+   Also returns the relevant leg for the track panel either way. */
+function estimateBus(bus, kind, mins){
+  const legs = busLegs(bus, kind);
+  for (const leg of legs){
+    const w = legWindow(leg, kind);
+    if (mins >= w.start && mins <= w.end)
+      return { onRoad:true, ...estimateLeg(leg, mins) };
+  }
+  const upcoming = legs.filter(l => legWindow(l, kind).start > mins)
+    .sort((a,b) => legWindow(a, kind).start - legWindow(b, kind).start)[0];
+  const leg = upcoming || legs[legs.length - 1] || null;
+  return { onRoad:false, leg, dir: leg ? leg.dir : 'go',
+           nextLegStart: upcoming ? upcoming.stops[0] : null };
+}
+
+/* ---------- Live position (report beats estimate for 45 min) ---------- */
+function latestReportFor(busId, dir){
+  const cutoff = nowMs() - REPORT_MAX_AGE_MS;
+  return liveReports.find(r => r.busId === busId && r.ts >= cutoff &&
+                               (!dir || r.dir === dir)) || null;
+}
+function busDisplayName(bus, kind){
+  return bus.name || villageBusName(bus.operator);
+}
+function busPositionNow(bus, kind, mins){
+  mins = mins == null ? nowMins() : mins;
+  const est = estimateBus(bus, kind, mins);
+  const report = latestReportFor(bus.id);
+  const fresh = report && (nowMs() - report.ts) <= REPORT_FRESH_MS;
+  if (fresh){
+    let lat = null, lng = null;
+    if (report.type === 'gps'){ lat = report.lat; lng = report.lng; }
+    else {
+      const c = placeCoords(report.place);
+      if (c){ [lat, lng] = c; }
+      else if (est.onRoad){ lat = est.lat; lng = est.lng; }
+    }
+    const leg = busLegs(bus, kind).find(l => l.dir === report.dir) || est.leg;
+    const legEst = leg ? estimateLeg(leg, mins) : null;
+    /* Next stop after a manual report is the stop after the reported
+       place, even if the bus is ahead of the timetable. */
+    if (leg && report.type === 'manual'){
+      const idx = leg.stops.findIndex(s2 =>
+        canonicalPlace(s2.place) && canonicalPlace(s2.place) === canonicalPlace(report.place));
+      if (idx >= 0){
+        const nx = leg.stops[idx + 1] || null;
+        legEst.next = nx ? { place: nx.place, time: nx.time } : null;
+      }
+    }
+    return { live:true, onRoad:true, report, lat, lng, dir: report.dir, leg,
+             near: report.type === 'gps'
+               ? (report.place || t('liveGpsPlace')) : report.place,
+             next: legEst ? legEst.next : null, estimate: est };
+  }
+  if (est.onRoad)
+    return { live:false, onRoad:true, report, lat:est.lat, lng:est.lng,
+             dir:est.dir, leg:est.leg, near:est.near, next:est.next,
+             state:est.state, estimate:est };
+  return { live:false, onRoad:false, report, lat:null, lng:null,
+           dir:est.dir, leg:est.leg, near:null, next:null, estimate:est };
+}
+function mapBusesNow(mins){
+  mins = mins == null ? nowMins() : mins;
+  const out = [];
+  allColomboBuses().forEach(b => {
+    const pos = busPositionNow(b, 'colombo', mins);
+    if (pos.onRoad && pos.lat != null)
+      out.push({ bus:b, kind:'colombo', name:busDisplayName(b, 'colombo'), pos });
+  });
+  allVillageBuses().forEach(b => {
+    const pos = busPositionNow(b, 'village', mins);
+    if (pos.onRoad && pos.lat != null)
+      out.push({ bus:b, kind:'village', name:busDisplayName(b, 'village'), pos });
+  });
+  return out;
+}
+function positionSummaryText(pos){
+  if (pos.live){
+    const r = pos.report;
+    const where = r.type === 'gps'
+      ? t('liveGpsNow')
+      : t('arrivedPlaceAgo', { place: placeDisplay(r.place), ago: agoText(r.ts) });
+    return where + ' · ' + t('reportedBy', { name: firstName(r.name) });
+  }
+  if (pos.onRoad){
+    let s = t('estimatedNear', { place: placeDisplay(pos.near) });
+    if (pos.next) s += ' · ' + t('nextStopAt',
+      { place: placeDisplay(pos.next.place), time: fmt12(pos.next.time) });
+    return s;
+  }
+  return t('notOnRoad');
+}
+
+/* ---------- Track button + track sheet ---------- */
+function trackActionBtn(kind, id, compact, short){
+  const key = kind + ':' + id;
+  const label = t('track');
+  if (compact){
+    return '<button type="button" class="act-btn act-track chip-track-btn" data-track="' + esc(key) +
+      '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + ACT_ICONS.track + '</button>';
+  }
+  const live = latestReportFor(id);
+  const fresh = live && (nowMs() - live.ts) <= REPORT_FRESH_MS;
+  return '<button type="button" class="act-btn act-track track-btn" data-track="' + esc(key) +
+    '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+    (fresh ? '<span class="live-dot" aria-hidden="true"></span>' : ACT_ICONS.track) +
+    '<span>' + esc(label) + '</span></button>';
+}
+function stopProgressHtml(pos, bus, kind){
+  const leg = pos.leg;
+  if (!leg) return '';
+  const mins = nowMins();
+  const report = pos.report;
+  const livePlace = pos.live && report.type === 'manual'
+    ? canonicalPlace(report.place) : null;
+  let currentIdx = -1;
+  leg.stops.forEach((s, i) => {
+    if (livePlace && canonicalPlace(s.place) === livePlace) currentIdx = i;
+  });
+  if (currentIdx < 0 && pos.onRoad){
+    leg.stops.forEach((s, i) => { if (s.mins <= mins) currentIdx = i; });
+    if (currentIdx < 0) currentIdx = 0;
+  }
+  const rows = leg.stops.map((s, i) => {
+    const isCurrent = i === currentIdx && pos.onRoad;
+    const done = pos.onRoad && i < currentIdx;
+    const cls = isCurrent ? (pos.live ? 'current' : 'current est-current')
+              : done ? 'done' : '';
+    const here = isCurrent
+      ? '<span class="sp-here' + (pos.live ? '' : ' est') + '">' +
+        (pos.live ? t('busHere') : t('estimatedHere')) + '</span>' : '';
+    return '<div class="sp-row ' + cls + '"><span class="sp-dot"></span>' +
+      '<div class="sp-main"><span class="sp-place">' + esc(placeDisplay(s.place)) + here +
+      '</span><span class="sp-time">' + fmt12(s.time) +
+      (s.estimated ? ' ' + t('estimatedShort') : '') + '</span></div></div>';
+  }).join('');
+  const dirTitle = kind === 'colombo'
+    ? (leg.dir === 'go' ? t('goToColombo') : t('returnFromColomboDir'))
+    : t('toCity', { city: cityName(bus.destination) });
+  return '<h3 class="section-title" style="font-size:15.5px;margin-top:18px">' +
+    esc(dirTitle) + '</h3><div class="stop-progress">' + rows + '</div>';
+}
+function renderTrackSheet(){
+  if (!trackSheetBus) return;
+  const { kind, id } = trackSheetBus;
+  const bus = findManageable(kind, id);
+  const body = $('trackSheetBody');
+  if (!bus || bus.deleted){
+    $('trackSheetTitle').textContent = t('track');
+    body.innerHTML = '<p class="req-empty">' + t('busNotFound') + '</p>';
+    return;
+  }
+  const name = busDisplayName(bus, kind);
+  $('trackSheetTitle').textContent = '🚌 ' + name;
+  const pos = busPositionNow(bus, kind);
+  let status;
+  if (pos.live){
+    status = '<div class="track-status live"><span class="ts-dot"></span><div>' +
+      '<strong>' + t('liveNow') + '</strong><br>' + esc(positionSummaryText(pos)) +
+      (pos.next ? '<br>' + esc(t('nextStopAt',
+        { place: placeDisplay(pos.next.place), time: fmt12(pos.next.time) })) : '') +
+      '</div></div>';
+  } else if (pos.onRoad){
+    status = '<div class="track-status est"><span class="ts-dot"></span><div>' +
+      '<strong>' + t('estimatedPosition') + '</strong><br>' +
+      esc(t('noLiveReport')) + ' ' + esc(positionSummaryText(pos)) +
+      (pos.report ? '<br>' + esc(t('lastReportAgo',
+        { place: placeDisplay(pos.report.place || t('liveGpsPlace')),
+          ago: agoText(pos.report.ts), name: firstName(pos.report.name) })) : '') +
+      '</div></div>';
+  } else {
+    const nextStart = pos.estimate && pos.estimate.nextLegStart;
+    status = '<div class="track-status est"><span class="ts-dot"></span><div>' +
+      '<strong>' + t('notOnRoad') + '</strong><br>' +
+      esc(nextStart
+        ? t('nextTripFrom', { place: placeDisplay(nextStart.place),
+                              time: fmt12(nextStart.time) })
+        : t('noMoreTripsToday')) +
+      (pos.report ? '<br>' + esc(t('lastReportAgo',
+        { place: placeDisplay(pos.report.place || t('liveGpsPlace')),
+          ago: agoText(pos.report.ts), name: firstName(pos.report.name) })) : '') +
+      '</div></div>';
+  }
+  body.innerHTML = status + stopProgressHtml(pos, bus, kind);
+}
+function openTrackSheet(kind, id){
+  trackSheetBus = { kind, id };
+  renderTrackSheet();
+  $('trackSheetBackdrop').classList.add('open');
+}
+function closeTrackSheet(){
+  trackSheetBus = null;
+  $('trackSheetBackdrop').classList.remove('open');
+}
+
+/* ---------- "I'm in this bus" report flow ---------- */
+function reportBusOptions(){
+  const opts = [];
+  allColomboBuses().forEach(b => {
+    const legs = busLegs(b, 'colombo');
+    legs.forEach(leg => {
+      const first = leg.stops[0], last = leg.stops[leg.stops.length - 1];
+      const label = b.name + ' · ' + placeDisplay(first.place) + ' → ' +
+        placeDisplay(last.place) + ' (' + fmt12(first.time) + ')';
+      opts.push({ value:['colombo', b.id, leg.dir].map(encodeURIComponent).join('|'),
+                  label, kind:'colombo', id:b.id, dir:leg.dir, busName:b.name });
+    });
+  });
+  allVillageBuses().forEach(b => {
+    const label = cityName('Neluwa') + ' → ' + cityName(b.destination) + ' · ' +
+      fmt12(b.time) + (b.name ? ' · ' + b.name : ' · ' + villageBusName(b.operator));
+    opts.push({ value:['village', b.id, 'go'].map(encodeURIComponent).join('|'),
+                label, kind:'village', id:b.id, dir:'go',
+                busName: busDisplayName(b, 'village') });
+  });
+  return opts;
+}
+function parseReportSelection(value){
+  const parts = String(value || '').split('|').map(decodeURIComponent);
+  if (parts.length !== 3) return null;
+  const bus = findManageable(parts[0], parts[1]);
+  if (!bus || bus.deleted) return null;
+  return { kind:parts[0], id:parts[1], dir:parts[2], bus,
+           busName: busDisplayName(bus, parts[0]) };
+}
+function renderReportPlaceChips(){
+  const wrap = $('reportPlaceChips');
+  if (!reportSelection){ wrap.innerHTML = ''; return; }
+  const leg = busLegs(reportSelection.bus, reportSelection.kind)
+    .find(l => l.dir === reportSelection.dir);
+  const places = [];
+  const seen = new Set();
+  const add = p => { const k = p.toLowerCase(); if (!seen.has(k)){ seen.add(k); places.push(p); } };
+  if (leg) leg.stops.forEach(s => add(s.place));
+  if (reportSelection.kind === 'colombo')
+    (reportSelection.dir === 'go' ? COLOMBO_ROUTE : COLOMBO_ROUTE.slice().reverse())
+      .forEach(add);
+  wrap.innerHTML = places.map(p =>
+    '<button type="button" class="place-chip' +
+    (reportPlace === p ? ' selected' : '') + '" data-place="' + esc(p) + '">' +
+    esc(placeDisplay(p)) + '</button>').join('');
+}
+function renderReportGate(){
+  const gate = $('reportGate'), form = $('reportFormWrap');
+  const signed = isSignedInUser(authUser);
+  const status = myTrackerStatus();
+  if (isApprovedTracker()){
+    gate.innerHTML = '';
+    form.style.display = 'block';
+    return;
+  }
+  form.style.display = 'none';
+  let msg, btn = '';
+  if (!signed){
+    msg = t('trackerSignInPrompt');
+    btn = '<button type="button" class="panel-btn primary" id="reportSignInBtn">' +
+      t('signInGoogle') + '</button>';
+  } else if (status === 'pending'){
+    msg = t('trackerPendingMsg');
+  } else {
+    msg = t('trackerRequestPrompt');
+    btn = '<button type="button" class="panel-btn primary" id="reportRequestTrackerBtn">' +
+      t('requestTracker') + '</button>';
+  }
+  gate.innerHTML = '<p class="section-sub">' + esc(msg) + '</p>' +
+    (btn ? '<div class="panel-actions">' + btn + '</div>' : '');
+  const sb = $('reportSignInBtn');
+  if (sb) sb.addEventListener('click', doSignIn);
+  const rb = $('reportRequestTrackerBtn');
+  if (rb) rb.addEventListener('click', submitTrackerRequest);
+}
+function openReportSheet(prefill){
+  const sel = $('reportBusSelect');
+  const opts = reportBusOptions();
+  sel.innerHTML = opts.map(o =>
+    '<option value="' + esc(o.value) + '">' + esc(o.label) + '</option>').join('');
+  let chosen = null;
+  if (prefill){
+    chosen = opts.find(o => o.kind === prefill.kind && o.id === prefill.id &&
+                            (!prefill.dir || o.dir === prefill.dir)) || null;
+  }
+  if (!chosen && gpsTrip && reportSelection)
+    chosen = opts.find(o => o.kind === reportSelection.kind &&
+                            o.id === reportSelection.id && o.dir === reportSelection.dir);
+  if (chosen) sel.value = chosen.value;
+  reportSelection = parseReportSelection(sel.value);
+  reportPlace = '';
+  $('reportCustomPlace').value = '';
+  $('reportError').style.display = 'none';
+  $('reportOk').style.display = 'none';
+  renderReportGate();
+  renderReportPlaceChips();
+  renderGpsUi();
+  $('reportSheetBackdrop').classList.add('open');
+}
+function closeReportSheet(){
+  $('reportSheetBackdrop').classList.remove('open');
+}
+function showReportError(msg){
+  const e = $('reportError');
+  e.textContent = msg; e.style.display = 'block';
+  $('reportOk').style.display = 'none';
+}
+function showReportOk(msg){
+  const e = $('reportOk');
+  e.textContent = msg; e.style.display = 'block';
+  $('reportError').style.display = 'none';
+}
+function submitManualReport(){
+  if (!isApprovedTracker()){ renderReportGate(); return; }
+  if (!reportSelection){ showReportError(t('chooseBusFirst')); return; }
+  if (!fbDb){ showReportError(t('offlineMsg')); return; }
+  const place = ($('reportCustomPlace').value.trim() || reportPlace).slice(0, 40);
+  if (!place){ showReportError(t('tapPlaceFirst')); return; }
+  if (hasBadWords(place)){ showReportError(t('requestBadWords')); return; }
+  const now = Date.now();
+  let last = 0;
+  try { last = +localStorage.getItem('busMatesLastReportAt') || 0; } catch (e) {}
+  if (now - last < 20000){
+    showReportError(t('reportWait', { s: Math.ceil((20000 - (now - last)) / 1000) }));
+    return;
+  }
+  const record = {
+    busId: reportSelection.id, busKind: reportSelection.kind,
+    busName: reportSelection.busName.slice(0, 80), place,
+    dir: reportSelection.dir, uid: authUser.uid,
+    name: (authUser.displayName || authUser.email.split('@')[0]).slice(0, 80),
+    ts: now, type: 'manual'
+  };
+  const btn = $('reportArrivedBtn');
+  btn.disabled = true;
+  fbDb.ref('busmatesReports').push(record).then(() => {
+    try { localStorage.setItem('busMatesLastReportAt', String(Date.now())); } catch (e) {}
+    const local = cleanReport('local-' + now, record);
+    if (local){
+      liveReports = [local].concat(liveReports.filter(r => r.id !== local.id));
+      onReportsChanged();
+    }
+    showReportOk(t('reportSent', { place: placeDisplay(place) }));
+    showToast(t('reportSent', { place: placeDisplay(place) }));
+  }).catch(() => showReportError(t('reportFailed')))
+    .then(() => { btn.disabled = false; });
+}
+
+/* ---------- Live GPS sharing (trip) ---------- */
+function haversineM(lat1, lng1, lat2, lng2){
+  const R = 6371000, rad = d => d * Math.PI / 180;
+  const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
+  const a = Math.sin(dLat/2)**2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function writeGpsReport(lat, lng, accuracy){
+  if (!reportSelection || !fbDb || !isApprovedTracker()) return Promise.resolve(false);
+  const record = {
+    busId: reportSelection.id, busKind: reportSelection.kind,
+    busName: reportSelection.busName.slice(0, 80),
+    place: reportPlace.slice(0, 40), dir: reportSelection.dir,
+    uid: authUser.uid,
+    name: (authUser.displayName || authUser.email.split('@')[0]).slice(0, 80),
+    ts: Date.now(), type: 'gps',
+    lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6,
+    accuracy: Math.round(Math.min(accuracy || 0, 100000))
+  };
+  return fbDb.ref('busmatesReports').push(record).then(() => {
+    const local = cleanReport('local-gps-' + record.ts, record);
+    if (local){
+      liveReports = [local].concat(liveReports.filter(r => r.id !== local.id));
+      onReportsChanged();
+    }
+    return true;
+  }).catch(() => false);
+}
+function onGpsPosition(pos){
+  if (!gpsTrip) return;
+  if (Date.now() - gpsTrip.startedAt > GPS_AUTO_STOP_MS){
+    stopGpsSharing(t('gpsAutoStopped'));
+    return;
+  }
+  const { latitude, longitude, accuracy } = pos.coords;
+  const now = Date.now();
+  const elapsed = now - gpsTrip.lastWriteAt;
+  const moved = gpsTrip.lastLat == null ? Infinity
+    : haversineM(gpsTrip.lastLat, gpsTrip.lastLng, latitude, longitude);
+  /* Throttle: first fix immediately; then at most one write per
+     15 s, and only if the bus moved 100 m or a minute passed. */
+  if (gpsTrip.writes > 0 && !(elapsed >= 15000 && (moved >= 100 || elapsed >= 60000)))
+    return;
+  gpsTrip.lastWriteAt = now;
+  gpsTrip.lastLat = latitude;
+  gpsTrip.lastLng = longitude;
+  gpsTrip.writes++;
+  writeGpsReport(latitude, longitude, accuracy);
+  renderGpsUi();
+}
+function onGpsError(err){
+  const msg = err && err.code === 1 ? t('gpsDenied') : t('gpsUnavailable');
+  stopGpsSharing(msg, true);
+}
+function startGpsSharing(){
+  if (!isApprovedTracker()){ renderReportGate(); return; }
+  if (!reportSelection){ showReportError(t('chooseBusFirst')); return; }
+  if (!navigator.geolocation){ showReportError(t('gpsUnavailable')); return; }
+  gpsTrip = { watchId:null, startedAt:Date.now(), lastWriteAt:0,
+              lastLat:null, lastLng:null, writes:0,
+              busName: reportSelection.busName };
+  gpsTrip.watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError,
+    { enableHighAccuracy:true, maximumAge:10000, timeout:30000 });
+  gpsTrip.autoTimer = setInterval(() => {
+    if (gpsTrip && Date.now() - gpsTrip.startedAt > GPS_AUTO_STOP_MS)
+      stopGpsSharing(t('gpsAutoStopped'));
+  }, 60000);
+  renderGpsUi();
+  showReportOk(t('gpsStarted'));
+}
+function stopGpsSharing(msg, isError){
+  if (gpsTrip){
+    if (gpsTrip.watchId != null && navigator.geolocation)
+      navigator.geolocation.clearWatch(gpsTrip.watchId);
+    clearInterval(gpsTrip.autoTimer);
+    gpsTrip = null;
+  }
+  renderGpsUi();
+  if (msg){
+    if (isError) showReportError(msg); else showToast(msg);
+  }
+}
+function renderGpsUi(){
+  const btn = $('gpsToggleBtn'), status = $('gpsStatus'), bar = $('sharingBar');
+  if (btn){
+    btn.textContent = gpsTrip ? t('stopGps') : t('startGps');
+    btn.classList.toggle('primary', !gpsTrip);
+  }
+  if (status){
+    status.textContent = gpsTrip
+      ? t('gpsSharingStatus', { name: gpsTrip.busName, n: gpsTrip.writes })
+      : '';
+  }
+  if (bar){
+    bar.classList.toggle('show', !!gpsTrip);
+    if (gpsTrip) $('sharingBarText').textContent =
+      t('sharingBarText', { name: gpsTrip.busName });
+  }
+}
+
+/* ---------- Tracker requests + super-admin decisions ---------- */
+function submitTrackerRequest(){
+  if (!isSignedInUser(authUser)){ doSignIn(); return; }
+  if (isOwner(authUser) || myTrackerRecord){ showToast(t('alreadyTracker')); return; }
+  if (myTrackerStatus() === 'pending'){ showToast(t('trackerPendingMsg')); return; }
+  if (!fbDb){ showToast(t('offlineMsg')); return; }
+  const now = Date.now();
+  let last = 0;
+  try { last = +localStorage.getItem('busMatesLastTrackerReqAt') || 0; } catch (e) {}
+  if (now - last < 30000){
+    showToast(t('requestWait', { s: Math.ceil((30000 - (now - last)) / 1000) }));
+    return;
+  }
+  const record = {
+    uid: authUser.uid, email: authUser.email,
+    name: (authUser.displayName || authUser.email.split('@')[0]).slice(0, 80),
+    status: 'pending', createdAt: now
+  };
+  fbDb.ref('busmatesTrackerRequests').push(record).then(() => {
+    try { localStorage.setItem('busMatesLastTrackerReqAt', String(Date.now())); } catch (e) {}
+    const local = cleanTrackerRequest('local-' + now, record);
+    if (local) myTrackerRequests = [local].concat(myTrackerRequests);
+    renderTrackingUI();
+    renderReportGate();
+    showToast(t('trackerRequestSent'));
+  }).catch(() => showToast(t('requestFailed')));
+}
+function decideTrackerRequest(id, approve){
+  if (!isOwner(authUser) || !fbDb) return;
+  const req = adminTrackerRequests.find(r => r.id === id);
+  if (!req || req.status !== 'pending') return;
+  if (!approve && pendingTrackerRejectId !== id){
+    pendingTrackerRejectId = id;
+    renderTrackingUI();
+    setTimeout(() => { pendingTrackerRejectId = null; renderTrackingUI(); }, 3500);
+    return;
+  }
+  pendingTrackerRejectId = null;
+  const mark = status => fbDb.ref('busmatesTrackerRequests/' + id).update({
+    status, decidedAt: Date.now(), decidedBy: authUser.email
+  });
+  const done = status => {
+    req.status = status;
+    req.decidedAt = Date.now();
+    renderTrackingUI();
+    renderRequestsUI(); /* refresh badge */
+    showToast(status === 'approved' ? t('trackerApprovedOk') : t('rejectedOk'));
+  };
+  if (!approve){
+    mark('rejected').then(() => done('rejected'))
+      .catch(() => showToast(t('decideFailed')));
+    return;
+  }
+  fbDb.ref('busmatesTrackers/' + req.uid).set({
+    name: req.name.slice(0, 80), approvedAt: Date.now(), by: authUser.email
+  }).then(() => mark('approved'))
+    .then(() => {
+      approvedTrackers[req.uid] = { name:req.name, approvedAt:Date.now(), by:authUser.email };
+      done('approved');
+    })
+    .catch(() => showToast(t('decideFailed')));
+}
+function removeTracker(uid){
+  if (!isOwner(authUser) || !fbDb) return;
+  if (pendingRemoveTrackerUid !== uid){
+    pendingRemoveTrackerUid = uid;
+    renderTrackingUI();
+    setTimeout(() => { pendingRemoveTrackerUid = null; renderTrackingUI(); }, 3500);
+    return;
+  }
+  pendingRemoveTrackerUid = null;
+  fbDb.ref('busmatesTrackers/' + uid).remove().then(() => {
+    delete approvedTrackers[uid];
+    renderTrackingUI();
+    showToast(t('trackerRemovedOk'));
+  }).catch(() => showToast(t('decideFailed')));
+}
+function deleteReport(id){
+  if (!isOwner(authUser) || !fbDb) return;
+  if (pendingDeleteReportId !== id){
+    pendingDeleteReportId = id;
+    renderTrackingUI();
+    setTimeout(() => { pendingDeleteReportId = null; renderTrackingUI(); }, 3500);
+    return;
+  }
+  pendingDeleteReportId = null;
+  fbDb.ref('busmatesReports/' + id).remove().then(() => {
+    liveReports = liveReports.filter(r => r.id !== id);
+    onReportsChanged();
+    renderTrackingUI();
+    showToast(t('reportDeletedOk'));
+  }).catch(() => showToast(t('decideFailed')));
+}
+
+function renderTrackingUI(){
+  const area = $('trackingAuthArea');
+  if (!area) return;
+  const owner = isOwner(authUser);
+  const signed = isSignedInUser(authUser);
+  const status = myTrackerStatus();
+  if (owner){
+    area.innerHTML = '<p class="section-sub" style="margin:0">' +
+      esc(t('trackerAdminNote')) + '</p>';
+  } else if (signed){
+    const tag = status === 'approved'
+      ? '<span class="tracker-status-tag approved">✓ ' + t('trackerApprovedTag') + '</span>'
+      : status === 'pending'
+        ? '<span class="tracker-status-tag pending">' + t('trackerPendingTag') + '</span>'
+        : '<span class="tracker-status-tag">' + t('trackerNoneTag') + '</span>';
+    area.innerHTML = '<div class="signed-in-row" style="margin:0"><span>' +
+      esc(t('signedInAs', { email: authUser.email })) + '</span>' + tag + '</div>';
+  } else {
+    area.innerHTML = '<p class="section-sub" style="margin:0">' +
+      esc(t('trackerSignInPrompt')) + '</p>';
+  }
+  const reqBtn = $('requestTrackerBtn');
+  if (reqBtn) reqBtn.style.display = (owner || status !== 'none') ? 'none' : '';
+
+  const adminWrap = $('adminTrackersWrap');
+  if (!adminWrap) return;
+  if (!owner){
+    adminWrap.style.display = 'none';
+    return;
+  }
+  adminWrap.style.display = 'block';
+  const pending = adminTrackerRequests.filter(r => r.status === 'pending');
+  $('trackerRequestsList').innerHTML = pending.length
+    ? pending.map(r => {
+        const confirming = pendingTrackerRejectId === r.id;
+        return '<div class="req-row"><div class="req-row-top">' +
+          '<span class="req-bus">' + esc(r.name) + '</span>' +
+          '<span class="status-tag">' + t('trackerRequestTag') + '</span>' +
+          requestStatusTag(r.status) + '</div>' +
+          '<div class="req-meta">' + esc(r.email) + ' · ' +
+          esc(requestDateText(r.createdAt)) + '</div>' +
+          '<div class="req-decide">' +
+          '<button type="button" class="accept-btn" data-tracker-accept="' + esc(r.id) +
+          '">✓ ' + t('accept') + '</button>' +
+          '<button type="button" class="reject-btn' + (confirming ? ' confirm' : '') +
+          '" data-tracker-reject="' + esc(r.id) + '">' +
+          (confirming ? t('rejectConfirm') : '✕ ' + t('reject')) + '</button>' +
+          '</div></div>';
+      }).join('')
+    : '<p class="req-empty">' + t('noTrackerRequests') + '</p>';
+  const trackerUids = Object.keys(approvedTrackers);
+  $('approvedTrackersList').innerHTML = trackerUids.length
+    ? trackerUids.map(uid => {
+        const tr = approvedTrackers[uid];
+        const confirming = pendingRemoveTrackerUid === uid;
+        return '<div class="req-row"><div class="req-row-top">' +
+          '<span class="req-bus">' + esc(tr.name) + '</span>' +
+          '<span class="tracker-status-tag approved">✓ ' + t('trackerApprovedTag') +
+          '</span></div>' +
+          '<div class="req-meta">' + esc(t('approvedOn',
+            { date: requestDateText(tr.approvedAt) })) + '</div>' +
+          '<div class="req-decide"><button type="button" class="reject-btn' +
+          (confirming ? ' confirm' : '') + '" data-tracker-remove="' + esc(uid) + '">' +
+          (confirming ? t('removeTrackerConfirm') : t('removeTracker')) +
+          '</button></div></div>';
+      }).join('')
+    : '<p class="req-empty">' + t('noApprovedTrackers') + '</p>';
+  const recent = liveReports.slice(0, 20);
+  $('recentReportsList').innerHTML = recent.length
+    ? recent.map(r => {
+        const confirming = pendingDeleteReportId === r.id;
+        const where = r.type === 'gps' ? t('liveGpsPlace') : placeDisplay(r.place);
+        return '<div class="req-row"><div class="req-row-top">' +
+          '<span class="req-bus">' + esc(r.busName) + '</span>' +
+          '<span class="status-tag">' + esc(r.type === 'gps' ? 'GPS' : t('manualTag')) +
+          '</span></div>' +
+          '<div class="req-meta">' + esc(where) + ' · ' + esc(agoText(r.ts)) +
+          ' · ' + esc(t('reportedBy', { name: r.name })) + '</div>' +
+          '<div class="req-decide"><button type="button" class="reject-btn' +
+          (confirming ? ' confirm' : '') + '" data-report-delete="' + esc(r.id) + '">' +
+          (confirming ? t('deleteConfirm') : t('deleteReport')) +
+          '</button></div></div>';
+      }).join('')
+    : '<p class="req-empty">' + t('noReportsYet') + '</p>';
+}
+
+/* ---------- Tracking listeners ---------- */
+let reportsListening = false;
+function onReportsChanged(){
+  if (trackSheetBus) renderTrackSheet();
+  if ($('page-map') && $('page-map').classList.contains('active')) refreshMap();
+  renderTrackingUI();
+}
+function setupReportsListener(db){
+  if (reportsListening || !db) return;
+  reportsListening = true;
+  try {
+    db.ref('busmatesReports').orderByChild('ts').limitToLast(200)
+      .on('value', snap => {
+        liveReports = sanitizeReports(snap.val());
+        onReportsChanged();
+        refreshDynamic();
+      }, () => { reportsListening = false; });
+  } catch (e) { reportsListening = false; }
+}
+let trackingListenerRefs = [];
+function detachTrackingListeners(){
+  trackingListenerRefs.forEach(ref => { try { ref.off(); } catch (e) {} });
+  trackingListenerRefs = [];
+}
+function setupTrackingListeners(db){
+  detachTrackingListeners();
+  myTrackerRecord = null;
+  myTrackerRequests = [];
+  adminTrackerRequests = [];
+  approvedTrackers = {};
+  if (!db || !isSignedInUser(authUser)){ renderTrackingUI(); return; }
+  try {
+    if (isOwner(authUser)){
+      const r1 = db.ref('busmatesTrackerRequests');
+      trackingListenerRefs.push(r1);
+      r1.on('value', snap => {
+        adminTrackerRequests = sanitizeTrackerRequests(snap.val());
+        renderTrackingUI();
+        renderRequestsUI();
+      }, () => { adminTrackerRequests = []; renderTrackingUI(); });
+      const r2 = db.ref('busmatesTrackers');
+      trackingListenerRefs.push(r2);
+      r2.on('value', snap => {
+        const raw = snap.val() || {};
+        approvedTrackers = {};
+        Object.keys(raw).forEach(uid => {
+          const rec = cleanTrackerRecord(raw[uid]);
+          if (rec) approvedTrackers[uid] = rec;
+        });
+        renderTrackingUI();
+      }, () => { approvedTrackers = {}; renderTrackingUI(); });
+    } else {
+      const r1 = db.ref('busmatesTrackers/' + authUser.uid);
+      trackingListenerRefs.push(r1);
+      r1.on('value', snap => {
+        myTrackerRecord = cleanTrackerRecord(snap.val());
+        renderTrackingUI();
+        renderReportGate();
+      }, () => { myTrackerRecord = null; renderTrackingUI(); });
+      const r2 = db.ref('busmatesTrackerRequests')
+        .orderByChild('uid').equalTo(authUser.uid);
+      trackingListenerRefs.push(r2);
+      r2.on('value', snap => {
+        myTrackerRequests = sanitizeTrackerRequests(snap.val());
+        renderTrackingUI();
+        renderReportGate();
+      }, () => { myTrackerRequests = []; renderTrackingUI(); });
+    }
+  } catch (e) { /* offline: tracking panels stay empty */ }
+  renderTrackingUI();
+}
+
+/* ---------- Map tab (Leaflet + OpenStreetMap, schematic fallback) ---------- */
+let leafletMap = null;
+let leafletBusLayer = null;
+let leafletTileLayer = null;
+let leafletLoading = null;
+let mapFallback = false;
+const MAP_ROUTES = [
+  { cities:['Morawaka','Neluwa','Mathugama','Kadawatha','Colombo'], color:'#2563eb' },
+  { cities:['Neluwa','Udugama','Galle'], color:'#16a34a' },
+  { cities:['Neluwa','Dellawa'], color:'#db2777' }
+];
+function tileUrlForTheme(){
+  return theme === 'dark'
+    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+    : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+}
+function tileAttribution(){
+  return theme === 'dark'
+    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+}
+function loadLeaflet(){
+  if (typeof L !== 'undefined') return Promise.resolve(true);
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise(resolve => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    const timer = setTimeout(() => resolve(typeof L !== 'undefined'), 9000);
+    s.onload = () => { clearTimeout(timer); resolve(typeof L !== 'undefined'); };
+    s.onerror = () => { clearTimeout(timer); resolve(false); };
+    document.head.appendChild(s);
+  });
+  return leafletLoading;
+}
+function busMarkerHtml(item){
+  return '<div class="bus-marker ' + (item.pos.live ? 'live' : 'est') + '">' +
+    '<div class="bm-pin"><span>🚌</span></div>' +
+    '<div class="bm-label">' + esc(item.name) + '</div></div>';
+}
+function mapPopupHtml(item){
+  const pos = item.pos;
+  return '<div class="map-popup"><b>🚌 ' + esc(item.name) + '</b><br>' +
+    (pos.live ? '🟢 ' + t('liveNow') : '🟠 ' + t('estimatedPosition')) + '<br>' +
+    esc(positionSummaryText(pos)) +
+    (pos.next ? '<br>' + esc(t('nextStopAt',
+      { place: placeDisplay(pos.next.place), time: fmt12(pos.next.time) })) : '') +
+    '<br><button type="button" data-track-open="' +
+    esc(item.kind + ':' + item.bus.id) + '">' + t('track') + '</button></div>';
+}
+function renderMapBusList(items){
+  const wrap = $('mapBusList');
+  if (!wrap) return;
+  wrap.innerHTML = items.length
+    ? items.map(item =>
+        '<button type="button" class="map-bus-row" data-track-open="' +
+        esc(item.kind + ':' + item.bus.id) + '">' +
+        '<span class="mb-dot" style="background:' +
+        (item.pos.live ? '#16a34a' : '#f59e0b') + '"></span>' +
+        '<span class="mb-main"><span class="mb-name">' + esc(item.name) + '</span>' +
+        '<span class="mb-sub" style="display:block">' +
+        esc(positionSummaryText(item.pos)) + '</span></span>' +
+        '<span aria-hidden="true">›</span></button>').join('')
+    : '<p class="req-empty">' + t('noBusesOnRoad') + '</p>';
+}
+function initLeafletMap(){
+  if (leafletMap || typeof L === 'undefined') return;
+  leafletMap = L.map('busMap', { scrollWheelZoom:true });
+  leafletTileLayer = L.tileLayer(tileUrlForTheme(),
+    { maxZoom:18, attribution: tileAttribution() }).addTo(leafletMap);
+  MAP_ROUTES.forEach(route => {
+    L.polyline(route.cities.map(c => CITY_COORDS[c]),
+      { color: route.color, weight:4, opacity:.75, dashArray:'1 0' }).addTo(leafletMap);
+  });
+  CITIES.forEach(city => {
+    L.marker(CITY_COORDS[city], {
+      interactive:false,
+      icon: L.divIcon({ className:'', iconSize:[90,34], iconAnchor:[45,8],
+        html:'<div class="town-marker"><span class="tm-dot"></span>' +
+             '<span class="tm-label">' + esc(cityName(city)) + '</span></div>' })
+    }).addTo(leafletMap);
+  });
+  leafletBusLayer = L.layerGroup().addTo(leafletMap);
+  const bounds = L.latLngBounds(CITIES.map(c => CITY_COORDS[c]));
+  leafletMap.fitBounds(bounds.pad(0.08));
+}
+function refreshLeafletMarkers(items){
+  if (!leafletMap || !leafletBusLayer) return;
+  leafletBusLayer.clearLayers();
+  items.forEach(item => {
+    const marker = L.marker([item.pos.lat, item.pos.lng], {
+      icon: L.divIcon({ className:'', iconSize:[120,58], iconAnchor:[60,40],
+                        html: busMarkerHtml(item) }),
+      zIndexOffset: item.pos.live ? 1000 : 500
+    });
+    marker.bindPopup(mapPopupHtml(item));
+    marker.addTo(leafletBusLayer);
+  });
+}
+/* Offline schematic: same routes/towns/buses projected to SVG when
+   Leaflet or tiles cannot load. Markers stay tappable. */
+function renderSchematicMap(items){
+  const el = $('busMap');
+  const W = 400, H = 520;
+  const latMin = 5.90, latMax = 7.12, lngMin = 79.70, lngMax = 80.70;
+  const px = c => [ (c[1] - lngMin) / (lngMax - lngMin) * W,
+                    (latMax - c[0]) / (latMax - latMin) * H ];
+  let svg = '<svg class="schematic-map" viewBox="0 0 ' + W + ' ' + H +
+    '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(t('mapTitle')) + '">';
+  MAP_ROUTES.forEach(route => {
+    const pts = route.cities.map(c => px(CITY_COORDS[c]).join(',')).join(' ');
+    svg += '<polyline class="sm-route" stroke="' + route.color +
+      '" points="' + pts + '"/>';
+  });
+  CITIES.forEach(city => {
+    const [x, y] = px(CITY_COORDS[city]);
+    const anchorEnd = x > W - 95;
+    svg += '<circle class="sm-town" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+      '" r="6"/><text class="sm-town-label" x="' + (anchorEnd ? x - 10 : x + 10).toFixed(1) +
+      '" y="' + (y + 4).toFixed(1) + '"' +
+      (anchorEnd ? ' text-anchor="end"' : '') + '>' + esc(cityName(city)) + '</text>';
+  });
+  const seenAt = {};
+  items.forEach(item => {
+    let [x, y] = px([item.pos.lat, item.pos.lng]);
+    /* Jitter buses sharing a spot so markers/labels stay readable */
+    const key = Math.round(x / 26) + ':' + Math.round(y / 26);
+    const n = seenAt[key] = (seenAt[key] || 0) + 1;
+    if (n > 1){ x += ((n - 1) % 3 - 1) * 17; y += Math.floor((n - 1) / 3) * 19 - 8; }
+    x = Math.max(20, Math.min(W - 20, x));
+    const fill = item.pos.live ? '#16a34a' : '#f59e0b';
+    svg += '<g class="sm-bus' + (item.pos.live ? ' live' : ' est') +
+      '" data-track-open="' + esc(item.kind + ':' + item.bus.id) + '">' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15" fill="' +
+      fill + '" stroke="#fff" stroke-width="3"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) +
+      '" text-anchor="middle" font-size="15">🚌</text>' +
+      (item.name === villageBusName('CTB') || item.name === villageBusName('Private')
+        ? '' /* generic village labels would clutter the schematic */
+        : '<text class="sm-bus-label" x="' + x.toFixed(1) + '" y="' + (y + 30).toFixed(1) +
+          '" text-anchor="middle">' + esc(item.name) + '</text>') + '</g>';
+  });
+  svg += '</svg>';
+  el.innerHTML = svg;
+}
+function refreshMap(){
+  const items = mapBusesNow();
+  renderMapBusList(items);
+  if (mapFallback){ renderSchematicMap(items); return; }
+  if (leafletMap){
+    refreshLeafletMarkers(items);
+    setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 60);
+  }
+}
+function openMapPage(){
+  renderMapBusList(mapBusesNow());
+  loadLeaflet().then(ok => {
+    if (ok){
+      mapFallback = false;
+      $('mapFallbackNote').style.display = 'none';
+      if (!leafletMap) $('busMap').innerHTML = '';
+      initLeafletMap();
+    } else {
+      mapFallback = true;
+      const note = $('mapFallbackNote');
+      note.textContent = t('mapOfflineNote');
+      note.style.display = 'block';
+    }
+    refreshMap();
+  });
+}
+function updateMapTheme(){
+  if (leafletMap && leafletTileLayer && typeof L !== 'undefined'){
+    leafletMap.removeLayer(leafletTileLayer);
+    leafletTileLayer = L.tileLayer(tileUrlForTheme(),
+      { maxZoom:18, attribution: tileAttribution() }).addTo(leafletMap);
+  }
+}
+
 /* Local test hook: lets verification inject sample added-bus records
    and simulate auth states without network. Affects only this page's
    rendering; real writes are still enforced by database rules. */
@@ -3506,6 +5104,8 @@ window.BusMatesTest = {
     }
     renderPanelAuth();
     refreshDynamic();
+    if (typeof renderTrackingUI === 'function') renderTrackingUI();
+    if (typeof renderReportGate === 'function') renderReportGate();
   },
   setRequests: function(raw, scope){
     const list = sanitizeRequests(raw);
@@ -3515,6 +5115,43 @@ window.BusMatesTest = {
   getRequests: function(){ return { mine: myRequests, admin: adminRequests }; },
   resetRequestCooldown: function(){
     try { localStorage.removeItem('busMatesLastRequestAt'); } catch (e) {}
+  },
+  setReports: function(raw){ liveReports = sanitizeReports(raw); onReportsChanged(); },
+  getReports: function(){ return liveReports; },
+  setTrackers: function(raw){
+    approvedTrackers = {};
+    Object.keys(raw || {}).forEach(uid => {
+      const rec = cleanTrackerRecord(raw[uid]);
+      if (rec) approvedTrackers[uid] = rec;
+    });
+    renderTrackingUI();
+  },
+  setMyTracker: function(rec){ myTrackerRecord = cleanTrackerRecord(rec); renderTrackingUI(); },
+  setTrackerRequests: function(raw, scope){
+    const list = sanitizeTrackerRequests(raw);
+    if (scope === 'mine') myTrackerRequests = list; else adminTrackerRequests = list;
+    renderTrackingUI();
+    renderRequestsUI();
+  },
+  setTestNow: function(ms){ testNowMs = ms; },
+  heroRouteLines: function(){ return heroRouteLinesData(); },
+  estimateAt: function(kind, id, mins){
+    const bus = findManageable(kind, id);
+    return bus ? estimateBus(bus, kind, mins) : null;
+  },
+  positionAt: function(kind, id, mins){
+    const bus = findManageable(kind, id);
+    return bus ? busPositionNow(bus, kind, mins) : null;
+  },
+  mapBusesAt: function(mins){
+    return mapBusesNow(mins).map(x => ({ name:x.name, kind:x.kind, id:x.bus.id,
+      live:x.pos.live, lat:x.pos.lat, lng:x.pos.lng, near:x.pos.near }));
+  },
+  gpsState: function(){
+    return gpsTrip ? { writes:gpsTrip.writes, busName:gpsTrip.busName } : null;
+  },
+  resetReportCooldown: function(){
+    try { localStorage.removeItem('busMatesLastReportAt'); } catch (e) {}
   }
 };
 
@@ -3538,6 +5175,7 @@ function init(){
   $('tab-home').addEventListener('click', () => switchPage('home'));
   $('tab-timetable').addEventListener('click', () => switchPage('timetable'));
   $('tab-about').addEventListener('click', () => switchPage('about'));
+  $('tab-map').addEventListener('click', () => switchPage('map'));
 
   $('langToggle').addEventListener('click', () => {
     lang = lang === 'en' ? 'si' : 'en';
@@ -3653,6 +5291,54 @@ function init(){
   });
   fillSelect($('reqDestination'), VILLAGE_CITIES, 'Galle');
   renderRequestsUI();
+
+  /* Live tracking + map (v4.0) */
+  renderTrackingUI();
+  $('requestTrackerBtn').addEventListener('click', submitTrackerRequest);
+  $('imInBusBtn').addEventListener('click', () => openReportSheet());
+  $('imInBusBtn2').addEventListener('click', () => openReportSheet());
+  $('trackSheetClose').addEventListener('click', closeTrackSheet);
+  $('trackSheetBackdrop').addEventListener('click', e => {
+    if (e.target === $('trackSheetBackdrop')) closeTrackSheet();
+  });
+  $('trackImInBtn').addEventListener('click', () => {
+    const prefill = trackSheetBus;
+    closeTrackSheet();
+    openReportSheet(prefill);
+  });
+  $('trackSeeMapBtn').addEventListener('click', () => {
+    closeTrackSheet();
+    switchPage('map');
+  });
+  $('reportSheetClose').addEventListener('click', closeReportSheet);
+  $('reportSheetBackdrop').addEventListener('click', e => {
+    if (e.target === $('reportSheetBackdrop')) closeReportSheet();
+  });
+  $('reportBusSelect').addEventListener('change', () => {
+    reportSelection = parseReportSelection($('reportBusSelect').value);
+    reportPlace = '';
+    $('reportCustomPlace').value = '';
+    renderReportPlaceChips();
+    if (gpsTrip && reportSelection) gpsTrip.busName = reportSelection.busName;
+    renderGpsUi();
+  });
+  $('reportPlaceChips').addEventListener('click', e => {
+    const chip = e.target.closest('[data-place]');
+    if (!chip) return;
+    reportPlace = chip.getAttribute('data-place');
+    $('reportCustomPlace').value = '';
+    renderReportPlaceChips();
+  });
+  $('reportArrivedBtn').addEventListener('click', submitManualReport);
+  $('gpsToggleBtn').addEventListener('click', () => {
+    if (gpsTrip) stopGpsSharing(t('gpsStopped'));
+    else startGpsSharing();
+  });
+  $('sharingStopBtn').addEventListener('click', () => stopGpsSharing(t('gpsStopped')));
+  setInterval(() => {
+    if ($('page-map').classList.contains('active')) refreshMap();
+    if (trackSheetBus) renderTrackSheet();
+  }, 30000);
   $('manageFilter').addEventListener('change', renderManageList);
   document.addEventListener('click', e => {
     const moreBtn = e.target.closest('[data-more]');
@@ -3680,6 +5366,28 @@ function init(){
       openRequestUpdate(key.slice(0, sep), key.slice(sep + 1));
       return;
     }
+    const trackBtn = e.target.closest('[data-track]');
+    if (trackBtn){
+      const key = trackBtn.getAttribute('data-track');
+      const sep = key.indexOf(':');
+      openTrackSheet(key.slice(0, sep), key.slice(sep + 1));
+      return;
+    }
+    const trackOpen = e.target.closest('[data-track-open]');
+    if (trackOpen){
+      const key = trackOpen.getAttribute('data-track-open');
+      const sep = key.indexOf(':');
+      openTrackSheet(key.slice(0, sep), key.slice(sep + 1));
+      return;
+    }
+    const tAcc = e.target.closest('[data-tracker-accept]');
+    if (tAcc){ decideTrackerRequest(tAcc.getAttribute('data-tracker-accept'), true); return; }
+    const tRej = e.target.closest('[data-tracker-reject]');
+    if (tRej){ decideTrackerRequest(tRej.getAttribute('data-tracker-reject'), false); return; }
+    const tRem = e.target.closest('[data-tracker-remove]');
+    if (tRem){ removeTracker(tRem.getAttribute('data-tracker-remove')); return; }
+    const rDel = e.target.closest('[data-report-delete]');
+    if (rDel){ deleteReport(rDel.getAttribute('data-report-delete')); return; }
     const accBtn = e.target.closest('[data-accept]');
     if (accBtn){ decideRequest(accBtn.getAttribute('data-accept'), true); return; }
     const rejBtn = e.target.closest('[data-reject]');
