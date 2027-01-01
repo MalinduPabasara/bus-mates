@@ -182,6 +182,76 @@
   }
   .search-btn:active{ transform:scale(.98); box-shadow:0 6px 16px rgba(37,99,235,.3); }
 
+  /* ---------- Home routes: inside hero card (v3.5) ----------
+     Owner request 2026-12-29: Colombo + Galle route rows belong in
+     the marked NEXT BUS hero card; the separate white card is gone. */
+  .hero-routes{
+    position:relative; z-index:1; margin-top:16px; padding:6px;
+    background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.30);
+    border-radius:18px;
+  }
+  .route-tab{
+    width:100%; display:flex; align-items:center; gap:14px; text-align:left;
+    color:#fff; background:transparent; border-radius:14px; padding:13px 12px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .route-tab:active{ transform:scale(.99); }
+  .route-tab + .route-tab{ border-top:1px solid rgba(255,255,255,.25); border-radius:0 0 14px 14px; }
+  .route-tab.active{ background:rgba(255,255,255,.20); }
+  .route-tab .rt-icon{
+    flex:0 0 48px; width:48px; height:48px; border-radius:15px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:23px; line-height:1; color:#fff;
+    border:1px solid rgba(255,255,255,.40); box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .route-tab.colombo .rt-icon{ background:linear-gradient(125deg,#1e40af 0%,var(--colombo) 60%,#0ea5e9 120%); }
+  .route-tab.galle .rt-icon{ background:linear-gradient(125deg,#166534 0%,var(--galle) 60%,#4ade80 125%); }
+  .route-tab .rt-main{ flex:1 1 auto; min-width:0; }
+  .route-tab .rt-name{ font-size:18px; font-weight:800; line-height:1.15; }
+  .route-tab .rt-sub{ font-size:12.5px; font-weight:600; color:rgba(255,255,255,.88); margin-top:3px; line-height:1.4; }
+  .route-tab .rt-side{ flex:0 0 auto; display:flex; align-items:center; gap:8px; }
+  .route-tab .rt-next{
+    display:inline-block; padding:6px 12px; border-radius:999px; white-space:nowrap;
+    background:#fff; color:#1d4ed8; font-size:12.5px; font-weight:800;
+  }
+  .route-tab.galle .rt-next{ color:#15803d; }
+  .route-tab .rt-chevron{ font-size:20px; font-weight:800; color:rgba(255,255,255,.9); transition:transform .2s ease; }
+  .route-tab.active .rt-chevron{ transform:rotate(90deg); }
+  .hero-routes #routePanel{ padding:14px 8px 6px; border-top:1px solid rgba(255,255,255,.28); margin-top:4px; }
+  .hero-routes .route-panel-title{ color:#fff; }
+  .hero-routes .route-panel-sub{ color:rgba(255,255,255,.88); }
+  .hero-routes .route-note{ color:rgba(255,255,255,.94); }
+  .hero-routes .bus-card{ color:var(--ink); }
+  .hero-routes .bus-card{ padding:15px 15px 15px 20px; }
+  @media (max-width:430px){
+    .hero{ padding:20px 16px; }
+    .hero-routes{ padding:5px; }
+    .route-tab{ gap:9px; padding:11px 8px; }
+    .route-tab .rt-icon{ flex-basis:40px; width:40px; height:40px; font-size:19px; border-radius:13px; }
+    .route-tab .rt-name{ font-size:15px; white-space:nowrap; }
+    .route-tab .rt-sub{ font-size:10.5px; white-space:nowrap; }
+    .route-tab .rt-side{ gap:4px; }
+    .route-tab .rt-next{ padding:5px 7px; font-size:10px; }
+    .route-tab .rt-chevron{ font-size:16px; }
+    .hero-routes #routePanel{ padding:12px 4px 4px; }
+    .hero-routes .bus-card{ padding:13px 12px 13px 17px; }
+    .hero-routes .bus-times{ gap:8px; }
+    .hero-routes .time-block .t{ font-size:19.5px; }
+    .hero-routes .journey{ min-width:42px; }
+  }
+  .route-panel-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:4px 2px 12px; }
+  .route-panel-title{ font-size:18px; font-weight:800; }
+  .route-panel-sub{ font-size:13px; font-weight:700; color:var(--muted); white-space:nowrap; }
+  .route-note{ font-size:13.5px; color:var(--muted); line-height:1.55; margin:2px 2px 12px; }
+  .village-links{ display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
+  .village-link{
+    padding:10px 16px; border-radius:999px; font-size:14px; font-weight:800;
+    background:var(--chip); border:1.5px solid var(--line); color:var(--ink);
+    display:flex; align-items:center; gap:7px; transition:transform .15s ease;
+  }
+  .village-link:active{ transform:scale(.96); }
+  .village-link .dot{ width:9px; height:9px; border-radius:50%; flex:0 0 9px; }
+
   /* ---------- Results ---------- */
   .results-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:4px 2px 12px; }
   .results-title{ font-size:18px; font-weight:800; }
@@ -199,6 +269,29 @@
   .badge{ font-size:11.5px; font-weight:800; letter-spacing:.5px; padding:3.5px 9px; border-radius:999px; text-transform:uppercase; }
   .badge-ctb{ background:var(--ctb-bg); color:var(--ctb); }
   .badge-priv{ background:var(--priv-bg); color:var(--priv); }
+  .badge-unknown{ background:#e2e8f0; color:#475569; }
+  .badge-ac{ background:#cffafe; color:#155e75; }
+  [data-theme="dark"] .badge-ac{ background:#164e63; color:#a5f3fc; }
+  [data-theme="dark"] .badge-unknown{ background:#334155; color:#cbd5e1; }
+  .owner-actions{ display:inline-flex; gap:6px; margin-left:8px; vertical-align:middle; }
+  .edit-btn,.restore-btn{ font-size:12px; font-weight:800; white-space:nowrap; color:var(--brand2); background:var(--chip); border:1.5px solid var(--line); padding:6px 11px; border-radius:999px; }
+  [data-theme="dark"] .edit-btn,[data-theme="dark"] .restore-btn{ color:#93c5fd; }
+  .owner-actions .delete-btn{ padding:6px 11px; font-size:12px; }
+  .chip-actions{ display:inline-flex; gap:4px; }
+  .chip-actions button{ font-size:12px; font-weight:800; width:26px; height:26px; border-radius:50%; background:var(--chip); color:var(--ink); border:1.5px solid var(--line); line-height:1; }
+  .chip-actions button.confirm{ background:#dc2626; color:#fff; width:auto; padding:0 9px; border-radius:999px; }
+  .manage-filter{ margin-bottom:12px; }
+  .manage-row{ flex-wrap:wrap; }
+  .status-tag{ font-size:10.5px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; padding:2px 7px; border-radius:999px; background:var(--chip); color:var(--muted); }
+  .status-tag.deleted{ background:var(--ctb-bg); color:#dc2626; }
+  [data-theme="dark"] .status-tag.deleted{ color:#fca5a5; }
+  [data-theme="dark"] .text-input,[data-theme="dark"] .time-input,[data-theme="dark"] select{ color-scheme:dark; }
+  [data-theme="dark"]{ color-scheme:dark; }
+  [data-theme="dark"] select option{ background:#151d33; color:#edf1fa; }
+  [data-theme="dark"] .hero-routes .bus-card{ background:var(--card); color:var(--ink); }
+  [data-theme="dark"] .hero-routes .village-link{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.35); color:#fff; }
+  [data-theme="dark"] .time-chip.is-next .chip-actions button{ background:rgba(255,255,255,.22); color:#fff; border-color:rgba(255,255,255,.4); }
+  [data-theme="dark"] table.tt tr.is-next td{ background:var(--good-bg); }
   .badge-next{ background:var(--good-bg); color:var(--good); }
   .count-chip{ margin-left:auto; font-size:13px; font-weight:800; color:var(--good); background:var(--good-bg); padding:5px 11px; border-radius:999px; white-space:nowrap; }
   .count-chip.departed{ color:var(--muted); background:var(--chip); }
@@ -253,6 +346,8 @@
   .return-row.past{ opacity:.55; }
   .return-row .rname{ font-weight:800; font-size:15px; }
   .return-row .rtime{ margin-left:auto; font-size:16.5px; font-weight:800; }
+  .return-row{ flex-wrap:wrap; }
+  .return-row .rstops{ font-size:12.5px; color:var(--muted); font-weight:600; }
   .village-group{ margin-bottom:20px; }
   .village-group:last-child{ margin-bottom:2px; }
   .time-grid{ display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
@@ -402,7 +497,44 @@
 
   <!-- ================= HOME ================= -->
   <main class="page active" id="page-home">
-    <section class="card hero" id="heroCard" aria-live="polite"></section>
+    <section class="card hero" id="heroCard">
+      <div id="heroTop" aria-live="polite"></div>
+
+      <div class="hero-routes" id="heroRoutes">
+      <div role="tablist" aria-label="Routes">
+        <button class="route-tab colombo" id="routeTabColombo" type="button" role="tab" aria-selected="false" aria-controls="routePanel">
+          <span class="rt-icon" aria-hidden="true">🏙️</span>
+          <span class="rt-main">
+            <span class="rt-name" data-i18n="colomboRoute">Colombo route</span>
+            <span class="rt-sub" data-i18n="colomboTabSub" style="display:block">Neluwa → Colombo buses</span>
+          </span>
+          <span class="rt-side">
+            <span class="rt-next" id="colomboTabNext"></span>
+            <span class="rt-chevron" aria-hidden="true">›</span>
+          </span>
+        </button>
+        <button class="route-tab galle" id="routeTabGalle" type="button" role="tab" aria-selected="false" aria-controls="routePanel">
+          <span class="rt-icon" aria-hidden="true">🌴</span>
+          <span class="rt-main">
+            <span class="rt-name" data-i18n="galleRoute">Galle route</span>
+            <span class="rt-sub" data-i18n="galleTabSub" style="display:block">Neluwa → Galle buses</span>
+          </span>
+          <span class="rt-side">
+            <span class="rt-next" id="galleTabNext"></span>
+            <span class="rt-chevron" aria-hidden="true">›</span>
+          </span>
+        </button>
+      </div>
+
+      <section id="routePanel" style="display:none">
+        <div class="route-panel-head">
+          <h2 class="route-panel-title" id="routePanelTitle"></h2>
+          <span class="route-panel-sub" id="routePanelSub"></span>
+        </div>
+        <div id="routePanelBody"></div>
+      </section>
+      </div>
+    </section>
 
     <section class="card">
       <h2 class="section-title" data-i18n="findBus">Find your bus</h2>
@@ -460,7 +592,7 @@
         </div>
       </div>
       <h3 class="section-title" style="font-size:16px;margin-top:24px" data-i18n="returnTitle">Return buses from Colombo</h3>
-      <p class="section-sub" data-i18n="returnSub">Departure time from Colombo. Stop times on the way back are not listed.</p>
+      <p class="section-sub" data-i18n="returnSub">Departure from Colombo, with Mathugama / Morawaka times where listed.</p>
       <div class="return-list" id="returnList"></div>
     </section>
 
@@ -491,7 +623,7 @@
       <div class="about-item">
         <h3>🗺️ <span data-i18n="routesTitle">Routes we cover</span></h3>
         <ul>
-          <li><strong data-i18n="colomboRoute">Colombo route</strong> — <span data-i18n="colomboRouteSub">Morawaka ↔ Colombo via Neluwa &amp; Mathugama</span>. <span data-i18n="colomboRouteNote">7 named buses with times at every stop, plus return departures from Colombo.</span></li>
+          <li><strong data-i18n="colomboRoute">Colombo route</strong> — <span data-i18n="colomboRouteSub">Morawaka ↔ Colombo via Neluwa &amp; Mathugama</span>. <span data-i18n="colomboRouteNote">8 named buses on the Colombo route, plus the Neluwa-Kadawatha (A/C) bus and return departures from Colombo.</span></li>
           <li><strong data-i18n="villageTitle">Village routes from Neluwa</strong> — <span data-i18n="villageNote">buses from Neluwa to Galle, Udugama, and Dellawa throughout the day.</span></li>
         </ul>
       </div>
@@ -525,7 +657,7 @@
 
       <div class="about-footer">
         <p class="made" data-i18n="madeWith">Made with ❤️</p>
-        <p class="ver" data-i18n="version">Version 3.1</p>
+        <p class="ver" data-i18n="version">Version 3.7</p>
       </div>
 
       <p class="add-bus-link-wrap">
@@ -543,7 +675,7 @@
 
     <!-- Add bus panel (owner only, Google sign-in) -->
     <section class="card add-panel" id="addPanel" style="display:none">
-      <h2 class="section-title" style="margin-bottom:12px" data-i18n="addBusTitle">Add a bus</h2>
+      <h2 class="section-title" id="panelTitle" style="margin-bottom:12px" data-i18n="addBusTitle">Add a bus</h2>
       <div class="panel-note" id="panelOffline" style="display:none"></div>
 
       <div id="signInGate">
@@ -574,6 +706,7 @@
         </div>
 
         <div id="colomboFields">
+          <p class="panel-note" data-i18n="optionalPlaces">All places are optional — fill only the times you know. A bus name and at least one time are needed.</p>
           <div class="field">
             <label for="abName" data-i18n="busName">Bus name</label>
             <input type="text" id="abName" class="text-input" maxlength="40" autocomplete="off">
@@ -584,6 +717,8 @@
               <select id="abOperator">
                 <option value="Private" data-i18n="private">Private</option>
                 <option value="CTB">CTB</option>
+                <option value="A/C">A/C</option>
+                <option value="Unknown" data-i18n="operatorNotListed">Operator not listed</option>
               </select>
             </div>
           </div>
@@ -600,16 +735,40 @@
             <input type="time" id="abMathugama" class="time-input">
           </div>
           <div class="field">
-            <label for="abColombo" id="lblStopColombo">Colombo</label>
+            <label for="abKadawatha" id="lblStopKadawatha">Kadawatha (optional)</label>
+            <input type="time" id="abKadawatha" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abColombo" id="lblStopColombo">Colombo (optional)</label>
             <input type="time" id="abColombo" class="time-input">
           </div>
           <div class="field">
             <label for="abReturn" id="lblReturn">Return from Colombo (optional)</label>
             <input type="time" id="abReturn" class="time-input">
           </div>
+          <div class="field">
+            <label for="abRetKadawatha" id="lblRetKadawatha">Return Kadawatha (optional)</label>
+            <input type="time" id="abRetKadawatha" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abRetNeluwa" id="lblRetNeluwa">Return Neluwa (optional)</label>
+            <input type="time" id="abRetNeluwa" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abRetMathugama" id="lblRetMathugama">Return Mathugama (optional)</label>
+            <input type="time" id="abRetMathugama" class="time-input">
+          </div>
+          <div class="field">
+            <label for="abRetMorawaka" id="lblRetMorawaka">Return Morawaka (optional)</label>
+            <input type="time" id="abRetMorawaka" class="time-input">
+          </div>
         </div>
 
         <div id="villageFields" style="display:none">
+          <div class="field">
+            <label for="abVillageName" id="lblVillageName">Bus name (optional)</label>
+            <input type="text" id="abVillageName" class="text-input" maxlength="40" autocomplete="off">
+          </div>
           <div class="field">
             <label for="abDestination" data-i18n="destination">Destination</label>
             <div class="select-wrap"><select id="abDestination"></select></div>
@@ -624,6 +783,8 @@
               <select id="abVillageOperator">
                 <option value="Private" data-i18n="private">Private</option>
                 <option value="CTB">CTB</option>
+                <option value="A/C">A/C</option>
+                <option value="Unknown" data-i18n="operatorNotListed">Operator not listed</option>
               </select>
             </div>
           </div>
@@ -633,10 +794,21 @@
         <p class="form-ok" id="addOk" style="display:none"></p>
         <div class="panel-actions">
           <button class="panel-btn primary" id="addSubmitBtn" type="button" data-i18n="addBus">Add bus</button>
+          <button class="panel-btn" id="cancelEditBtn" type="button" style="display:none" data-i18n="cancelEdit">Cancel edit</button>
           <button class="panel-btn" id="panelClose2" type="button" data-i18n="close">Close</button>
         </div>
 
-        <h3 class="section-title" style="font-size:16px;margin-top:26px;margin-bottom:10px" data-i18n="addedBusesTitle">Added buses</h3>
+        <h3 class="section-title" style="font-size:16px;margin-top:26px;margin-bottom:10px" data-i18n="manageBusesTitle">Manage all buses</h3>
+        <div class="field manage-filter">
+          <div class="select-wrap"><select id="manageFilter">
+            <option value="all" data-i18n="filterAll">All buses</option>
+            <option value="colombo" data-i18n="colomboRoute">Colombo route</option>
+            <option value="Galle">Galle</option>
+            <option value="Udugama">Udugama</option>
+            <option value="Dellawa">Dellawa</option>
+            <option value="changed" data-i18n="filterChanged">Edited / deleted</option>
+          </select></div>
+        </div>
         <div id="manageList"></div>
       </div>
     </section>
@@ -668,31 +840,57 @@
    and return journeys only have a Colombo departure time.
    ============================================================ */
 
-const CITIES = ['Morawaka','Neluwa','Mathugama','Colombo','Galle','Udugama','Dellawa'];
+const CITIES = ['Morawaka','Neluwa','Mathugama','Kadawatha','Colombo','Galle','Udugama','Dellawa'];
 const CITY_SI = {
-  Morawaka:'මොරවක', Neluwa:'නෙළුව', Mathugama:'මතුගම', Colombo:'කොළඹ',
+  Morawaka:'මොරවක', Neluwa:'නෙළුව', Mathugama:'මතුගම', Kadawatha:'කඩවත', Colombo:'කොළඹ',
   Galle:'ගාල්ල', Udugama:'උඩුගම', Dellawa:'දෙල්ලව'
 };
-const COLOMBO_ROUTE = ['Morawaka','Neluwa','Mathugama','Colombo'];
+const COLOMBO_ROUTE = ['Morawaka','Neluwa','Mathugama','Kadawatha','Colombo'];
 const GALLE_ROUTE   = ['Dellawa','Neluwa','Udugama','Galle'];
 const VILLAGE_CITIES = ['Galle','Udugama','Dellawa'];
 
 /* Colombo route buses: per-stop times + return departure from Colombo */
+/* v3.2 (2026-12-29): Morawaka 42 Colombo timetable image supplied by owner.
+   Madhuka / SLTB Matugama / Malith added (no Neluwa time in image — not invented,
+   shown as — and excluded from Neluwa departures).
+   v3.3 (2026-12-29): owner supplied Neluwa times — SLTB Matugama 2:45 AM,
+   Malith 3:45 AM. Madhuka Neluwa still not listed. Home gained Colombo /
+   Galle route tabs. Owner confirmed Ruhunu + CTB 130 were duplicates of
+   Madhuka / SLTB Matugama and asked to remove them (8 Colombo buses). Jayasinghe + Nelum Kumari
+   reconciled to image times, existing Neluwa times kept. returnStops =
+   return-leg Mathugama/Morawaka times from the image where listed.
+   NOTE: image prints Malith return Mathugama as 5.55 A.M. — treated as typo
+   for 5:55 PM (17:55), flagged to owner for confirmation.
+   v3.6 (2026-12-29): owner added Kadawatha bus — Neluwa 7:05 AM,
+   Mathugama 8:30 AM, Kadawatha 9:30 AM. Colombo arrival, return times
+   and Morawaka start were NOT given — not invented.
+   v3.7 (2026-12-29): renamed Neluwa-Kadawatha (A/C), operator A/C.
+   Owner edit/delete for ALL buses via Firebase override/tombstone
+   records; add form: every place optional. */
 const COLOMBO_BUSES = [
-  { name:'Ruhunu',     operator:'Private', returnTime:'08:55',
-    stops:{ Morawaka:'01:30', Neluwa:'02:15', Mathugama:'03:30', Colombo:'05:15' } },
-  { name:'CTB 130',    operator:'CTB',     returnTime:'14:35',
-    stops:{ Morawaka:'02:00', Neluwa:'02:45', Mathugama:'04:00', Colombo:'05:30' } },
-  { name:'Maharagama', operator:'Private', returnTime:'13:45',
-    stops:{ Neluwa:'03:00', Mathugama:'04:20', Colombo:'06:30' } },
-  { name:'Gamage',     operator:'Private', returnTime:'15:30',
+  { id:'builtin-colombo-madhuka', name:'Madhuka',    operator:'Private', returnTime:'08:50',
+    stops:{ Morawaka:'01:30', Mathugama:'03:35', Colombo:'05:00' },
+    returnStops:{ Mathugama:'11:10', Morawaka:'13:50' } },
+  { id:'builtin-colombo-sltb-matugama', name:'SLTB Matugama', operator:'CTB',  returnTime:'14:30',
+    stops:{ Morawaka:'02:00', Neluwa:'02:45', Mathugama:'04:00', Colombo:'05:10' },
+    returnStops:{ Mathugama:'17:10', Morawaka:'19:40' } },
+  { id:'builtin-colombo-gamage', name:'Gamage',     operator:'Private', returnTime:'15:30',
     stops:{ Morawaka:'02:45', Neluwa:'03:45', Mathugama:'05:05', Colombo:'06:45' } },
-  { name:'Jayasinghe', operator:'Private', returnTime:'14:00',
-    stops:{ Morawaka:'03:40', Neluwa:'04:45', Mathugama:'06:35', Colombo:'08:15' } },
-  { name:'Nelum',      operator:'Private', returnTime:'11:00',
-    stops:{ Morawaka:'05:00', Neluwa:'06:00', Mathugama:'08:30', Colombo:'10:50' } },
-  { name:'Opatha',     operator:'Private', returnTime:'14:25',
-    stops:{ Neluwa:'07:00', Mathugama:'09:25', Colombo:'11:30' } }
+  { id:'builtin-colombo-maharagama', name:'Maharagama', operator:'Private', returnTime:'13:45',
+    stops:{ Neluwa:'03:00', Mathugama:'04:20', Colombo:'06:30' } },
+  { id:'builtin-colombo-malith', name:'Malith',     operator:'Private', returnTime:'15:25',
+    stops:{ Morawaka:'03:00', Neluwa:'03:45', Mathugama:'05:20', Colombo:'06:50' },
+    returnStops:{ Mathugama:'17:55', Morawaka:'20:20' } },
+  { id:'builtin-colombo-jayasinghe', name:'Jayasinghe', operator:'Private', returnTime:'13:50',
+    stops:{ Morawaka:'04:00', Neluwa:'04:45', Mathugama:'06:30', Colombo:'08:30' },
+    returnStops:{ Mathugama:'16:10', Morawaka:'18:50' } },
+  { id:'builtin-colombo-nelum-kumari', name:'Nelum Kumari', operator:'Private', returnTime:'11:30',
+    stops:{ Morawaka:'05:05', Neluwa:'06:00', Mathugama:'08:30', Colombo:'10:45' },
+    returnStops:{ Mathugama:'14:00', Morawaka:'16:50' } },
+  { id:'builtin-colombo-opatha', name:'Opatha',     operator:'Private', returnTime:'14:25',
+    stops:{ Neluwa:'07:00', Mathugama:'09:25', Colombo:'11:30' } },
+  { id:'builtin-colombo-neluwa-kadawatha-ac', name:'Neluwa-Kadawatha (A/C)', operator:'A/C', destination:'Kadawatha',
+    stops:{ Neluwa:'07:05', Mathugama:'08:30', Kadawatha:'09:30' } }
 ];
 
 /* Village departures FROM Neluwa only (op: CTB or P = Private) */
@@ -720,6 +918,7 @@ const VILLAGE_ROUTES = {
 
 /* Destination accent colours (hero gradient pairs + stripe) */
 const DEST_STYLE = {
+  Kadawatha:{ stripe:'#7c3aed',          grad:'linear-gradient(125deg,#5b21b6 0%,#7c3aed 55%,#c084fc 120%)', dot:'#7c3aed' },
   Colombo:  { stripe:'var(--colombo)',  grad:'linear-gradient(125deg,#1e40af 0%,#2563eb 55%,#0ea5e9 115%)', dot:'#2563eb' },
   Galle:    { stripe:'var(--galle)',    grad:'linear-gradient(125deg,#166534 0%,#16a34a 55%,#4ade80 120%)', dot:'#16a34a' },
   Udugama:  { stripe:'var(--udugama)',  grad:'linear-gradient(125deg,#9a3412 0%,#ea580c 55%,#fbbf24 125%)', dot:'#ea580c' },
@@ -751,16 +950,27 @@ const I18N = {
     villageEmptyText:'Village bus times are listed from Neluwa only. We do not have times for buses coming into Neluwa yet.',
     showFromNeluwa:'Show buses from Neluwa to {city}',
     returnEmptyTitle:'Return times are limited',
-    returnEmptyText:'For return journeys we only have the departure time from Colombo. Stop times on the way back are not listed yet.',
+    returnEmptyText:'For some return journeys we only have the departure time from Colombo. A Neluwa stop time on the way back is not listed yet.',
     seeColomboDeps:'See departures from Colombo',
     next:'Next', departed:'Departed',
     private:'Private', ctbBus:'CTB bus', privateBus:'Private bus',
+    operatorNotListed:'Operator not listed',
     arrivalNotListed:'Arrival time not listed',
     durationH:'{h}h {m}m', durationM:'{m}m',
     colomboRoute:'Colombo route',
     colomboRouteSub:'Morawaka ↔ Colombo via Neluwa & Mathugama',
+    galleRoute:'Galle route',
+    colomboTabSub:'Neluwa → Colombo buses',
+    galleTabSub:'Neluwa → Galle buses',
+    nextAt:'Next {time}', firstTomorrowAt:'Tomorrow {time}',
+    colomboPanelTitle:'Neluwa → Colombo',
+    gallePanelTitle:'Neluwa → Galle',
+    colomboPanelNote:'All Colombo-route buses from Neluwa, earliest first. Madhuka starts from Morawaka — its Neluwa time is not listed yet. The Neluwa-Kadawatha (A/C) bus shows its Kadawatha time; its Colombo arrival is not listed yet.',
+    kadawathaNote:'Kadawatha 9:30 AM · Colombo arrival and return not listed yet',
+    gallePanelNote:'All Galle buses from Neluwa, earliest first.',
+    alsoVillage:'Also from Neluwa:',
     returnTitle:'Return buses from Colombo',
-    returnSub:'Departure time from Colombo. Stop times on the way back are not listed.',
+    returnSub:'Departure from Colombo, with Mathugama / Morawaka times where listed.',
     villageTitle:'Village routes from Neluwa',
     villageSub:'Departure times from Neluwa. The next bus is highlighted.',
     toCity:'To {city}', fromNeluwa:'from Neluwa', busCol:'Bus',
@@ -769,7 +979,7 @@ const I18N = {
     missionTitle:'Our mission',
     missionText:'Bus Mates helps people in and around Neluwa plan their bus journeys with confidence. All the bus times for our area are in one place — simple, clear, and always with you.',
     routesTitle:'Routes we cover',
-    colomboRouteNote:'7 named buses with times at every stop, plus return departures from Colombo.',
+    colomboRouteNote:'8 named buses on the Colombo route, plus the Neluwa-Kadawatha (A/C) bus and return departures from Colombo.',
     villageNote:'buses from Neluwa to Galle, Udugama, and Dellawa throughout the day.',
     featuresTitle:'Features',
     featNext:'Next bus countdown', featSearch:'Smart bus search',
@@ -782,13 +992,13 @@ const I18N = {
     how4:'Open the Timetable page to see every bus on both routes.',
     contactTitle:'Contact & support',
     contactText:'Found a wrong time, or a bus we are missing? Let us know and we will update the timetable. Safe travels!',
-    madeWith:'Made with ❤️', version:'Version 3.1',
+    madeWith:'Made with ❤️', version:'Version 3.7',
     liveTitle:'People using the app now',
     addBus:'Add bus', addBusTitle:'Add a bus',
-    signInPrompt:'Sign in with Google to add buses. Only the owner account can add or delete buses.',
+    signInPrompt:'Sign in with Google to manage buses. Only the owner account can add, update or delete buses.',
     signInGoogle:'Sign in with Google',
     signedInAs:'Signed in as {email}', signOut:'Sign out',
-    notOwner:'This account can\'t add buses. Only the owner account can add or delete buses.',
+    notOwner:'This account can\'t manage buses. Only the owner account can add, update or delete buses.',
     signInFailed:'Sign-in did not complete. Please try again.',
     close:'Close',
     connecting:'Connecting…',
@@ -801,6 +1011,13 @@ const I18N = {
     errName:'Please enter a bus name.',
     errTime:'Please enter a valid time for {field}.',
     errOrder:'Stop times must be in order along the route.',
+    optionalPlaces:'All places are optional — fill only the times you know. A bus name and at least one time are needed.',
+    edit:'Edit', updateBus:'Update bus', updateBusTitle:'Update bus', cancelEdit:'Cancel edit',
+    manageBusesTitle:'Manage all buses', filterAll:'All buses', filterChanged:'Edited / deleted',
+    editedTag:'Edited', deletedTag:'Deleted', addedTag:'Added', restore:'Restore',
+    updatedOk:'Bus updated. It now appears for everyone.', updateFailed:'Could not update. Check your connection and try again.',
+    restoredOk:'Bus restored to the original timetable.', restoreFailed:'Could not restore. Check your connection and try again.',
+    errOneTime:'Please enter at least one time.',
     addedBusesTitle:'Added buses', noAddedBuses:'No buses added yet.',
     delete:'Delete', deleteConfirm:'Tap again to delete',
     deletedOk:'Bus deleted.',
@@ -827,16 +1044,27 @@ const I18N = {
     villageEmptyText:'ගම්මාන බස් වේලාවන් ඇත්තේ නෙළුවෙන් පිටත්වන බස් සඳහා පමණි. නෙළුවට එන බස් වේලාවන් තවම අප සතුව නැත.',
     showFromNeluwa:'නෙළුවෙන් {city} දක්වා බස් පෙන්වන්න',
     returnEmptyTitle:'ආපසු එන බස් වේලාවන් සීමිතයි',
-    returnEmptyText:'ආපසු ගමන් සඳහා අප සතුව ඇත්තේ කොළඹින් පිටත්වන වේලාව පමණි. අතරමැදි නැවතුම්වල වේලාවන් තවම සඳහන් නැත.',
+    returnEmptyText:'සමහර ආපසු ගමන් සඳහා අප සතුව ඇත්තේ කොළඹින් පිටත්වන වේලාව පමණි. ආපසු එන විට නෙළුව නැවතුම් වේලාව තවම සඳහන් නැත.',
     seeColomboDeps:'කොළඹින් පිටත්වන බස් බලන්න',
     next:'ඊළඟ', departed:'පිටත් වී ඇත',
     private:'පෞද්ගලික', ctbBus:'CTB බස් එක', privateBus:'පෞද්ගලික බස් එක',
+    operatorNotListed:'බස් වර්ගය සඳහන් නැත',
     arrivalNotListed:'ළඟාවන වේලාව සඳහන් නැත',
     durationH:'පැය {h} විනාඩි {m}', durationM:'විනාඩි {m}',
     colomboRoute:'කොළඹ මාර්ගය',
     colomboRouteSub:'මොරවක ↔ කොළඹ, නෙළුව සහ මතුගම හරහා',
+    galleRoute:'ගාල්ල මාර්ගය',
+    colomboTabSub:'නෙළුව → කොළඹ බස්',
+    galleTabSub:'නෙළුව → ගාල්ල බස්',
+    nextAt:'ඊළඟ {time}', firstTomorrowAt:'හෙට {time}',
+    colomboPanelTitle:'නෙළුව → කොළඹ',
+    gallePanelTitle:'නෙළුව → ගාල්ල',
+    colomboPanelNote:'නෙළුවෙන් කොළඹ මාර්ගයේ යන සියලුම බස්, මුල්ම වේලාවේ සිට. Madhuka බස් එක මොරවකින් ආරම්භ වේ — එහි නෙළුව වේලාව තවම සඳහන් නැත. Neluwa-Kadawatha (A/C) බස් එකේ කඩවත වේලාව පෙන්වයි; කොළඹට ළඟාවන වේලාව තවම සඳහන් නැත.',
+    kadawathaNote:'කඩවත පෙ.ව. 9:30 · කොළඹට ළඟාවීම සහ ආපසු ගමන තවම සඳහන් නැත',
+    gallePanelNote:'නෙළුවෙන් ගාල්ල යන සියලුම බස්, මුල්ම වේලාවේ සිට.',
+    alsoVillage:'නෙළුවෙන් තවත්:',
     returnTitle:'කොළඹින් ආපසු එන බස්',
-    returnSub:'කොළඹින් පිටත්වන වේලාව. ආපසු එන අතරමැදි නැවතුම් වේලාවන් සඳහන් නැත.',
+    returnSub:'කොළඹින් පිටත්වන වේලාව, සඳහන් ඇති තැන්වල මතුගම / මොරවක වේලාවන් සමඟ.',
     villageTitle:'නෙළුවෙන් ගම්මාන මාර්ග',
     villageSub:'නෙළුවෙන් පිටත්වන වේලාවන්. ඊළඟ බස් එක ඉස්මතු කර ඇත.',
     toCity:'{city} දක්වා', fromNeluwa:'නෙළුවෙන්', busCol:'බස් එක',
@@ -845,7 +1073,7 @@ const I18N = {
     missionTitle:'අපගේ අරමුණ',
     missionText:'බස් මේට්ස් නෙළුව සහ අවට ජනතාවට තම බස් ගමන් විශ්වාසයෙන් සැලසුම් කිරීමට උදව් කරයි. අප ප්‍රදේශයේ සියලුම බස් වේලාවන් එකම තැනක — සරලව, පැහැදිලිව, සැමවිටම ඔබ සමඟ.',
     routesTitle:'අප ආවරණය කරන මාර්ග',
-    colomboRouteNote:'නැවතුම් සියල්ලේම වේලාවන් සහිත නම් කළ බස් 7 ක් සහ කොළඹින් ආපසු පිටත්වීම්.',
+    colomboRouteNote:'කොළඹ මාර්ගයේ නම් කළ බස් 8 ක්, කඩවත–කොළඹ බස් එකක් සහ කොළඹින් ආපසු පිටත්වීම්.',
     villageNote:'නෙළුවෙන් ගාල්ල, උඩුගම සහ දෙල්ලව දක්වා දවස පුරා බස්.',
     featuresTitle:'විශේෂාංග',
     featNext:'ඊළඟ බස් එකට ඉතිරි වේලාව', featSearch:'පහසු බස් සෙවීම',
@@ -858,7 +1086,7 @@ const I18N = {
     how4:'මාර්ග දෙකේම සියලුම බස් බැලීමට වේලාසටහන පිටුව අරින්න.',
     contactTitle:'සම්බන්ධ වන්න',
     contactText:'වැරදි වේලාවක් හෝ අපට අඩු බස් එකක් දුටුවාද? අපට දන්වන්න, අපි වේලාසටහන යාවත්කාලීන කරන්නෙමු. සුබ ගමනක්!',
-    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.1',
+    madeWith:'❤️ ආදරයෙන් නිපදවන ලදී', version:'අනුවාදය 3.7',
     liveTitle:'දැන් ඇප් එක භාවිතා කරන අය',
     addBus:'බස් එකක් එක් කරන්න', addBusTitle:'බස් එකක් එක් කරන්න',
     signInPrompt:'බස් එක් කිරීමට Google සමඟ ඇතුළු වන්න. බස් එක් කිරීමට හෝ මැකීමට හැක්කේ හිමිකරුගේ ගිණුමට පමණි.',
@@ -877,6 +1105,13 @@ const I18N = {
     errName:'කරුණාකර බස් එකේ නම ඇතුළත් කරන්න.',
     errTime:'{field} සඳහා නිවැරදි වේලාවක් ඇතුළත් කරන්න.',
     errOrder:'නැවතුම් වේලාවන් මාර්ගය ඔස්සේ පිළිවෙළට තිබිය යුතුය.',
+    optionalPlaces:'සියලුම ස්ථාන අත්‍යවශ්‍ය නොවේ — ඔබ දන්නා වේලාවන් පමණක් පුරවන්න. බස් නමක් සහ අවම වශයෙන් එක් වේලාවක් අවශ්‍යයි.',
+    edit:'සංස්කරණය', updateBus:'බස් එක යාවත්කාලීන කරන්න', updateBusTitle:'බස් එක යාවත්කාලීන කරන්න', cancelEdit:'සංස්කරණය අවලංගු කරන්න',
+    manageBusesTitle:'සියලුම බස් කළමනාකරණය', filterAll:'සියලුම බස්', filterChanged:'සංස්කරණය කළ / මැකූ',
+    editedTag:'සංස්කරණය කළා', deletedTag:'මැකුවා', addedTag:'එක් කළා', restore:'ආපසු ගන්න',
+    updatedOk:'බස් එක යාවත්කාලීන කරන ලදී. දැන් එය සියලු දෙනාටම පෙනේ.', updateFailed:'යාවත්කාලීන කිරීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    restoredOk:'බස් එක මුල් වේලාසටහනට ආපසු ගන්නා ලදී.', restoreFailed:'ආපසු ගැනීමට නොහැකි විය. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
+    errOneTime:'කරුණාකර අවම වශයෙන් එක් වේලාවක් ඇතුළත් කරන්න.',
     addedBusesTitle:'එක් කළ බස්', noAddedBuses:'තවම බස් එක් කර නැත.',
     delete:'මකන්න', deleteConfirm:'මැකීමට නැවත ඔබන්න',
     deletedOk:'බස් එක මකා දමන ලදී.',
@@ -924,9 +1159,10 @@ function durationText(mins){
                  : t('durationH', { h, m });
 }
 function operatorBadge(op){
-  return op === 'CTB'
-    ? '<span class="badge badge-ctb">CTB</span>'
-    : '<span class="badge badge-priv">' + t('private') + '</span>';
+  if (op === 'CTB') return '<span class="badge badge-ctb">CTB</span>';
+  if (op === 'Private') return '<span class="badge badge-priv">' + t('private') + '</span>';
+  if (op === 'A/C') return '<span class="badge badge-ac">A/C</span>';
+  return '<span class="badge badge-unknown">' + t('operatorNotListed') + '</span>';
 }
 function villageBusName(op){ return op === 'CTB' ? t('ctbBus') : t('privateBus'); }
 /* Escape text before it goes into innerHTML. Built-in names are safe,
@@ -941,52 +1177,131 @@ function esc(s){
    Records live under busmatesBuses in the Realtime Database and are
    merged with the built-in timetable for every visitor. Anything
    malformed coming back from the database is dropped here. */
-let addedBuses = [];
+let addedBuses = []; /* all shared records: added, overrides, tombstones */
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 function validTimeStr(s){ return typeof s === 'string' && TIME_RE.test(s); }
-
+const OPERATORS = ['CTB','Private','A/C','Unknown'];
+function cleanOperator(v){ return OPERATORS.includes(v) ? v : null; }
+function cleanStops(src, route){
+  if (!src || typeof src !== 'object') return null;
+  const stops = {};
+  let ok = true;
+  route.forEach(c => {
+    if (src[c] != null && src[c] !== ''){
+      if (validTimeStr(src[c])) stops[c] = src[c]; else ok = false;
+    }
+  });
+  return ok ? stops : null;
+}
+function cleanColomboFields(r){
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
+  const operator = cleanOperator(r.operator);
+  const stops = cleanStops(r.stops, COLOMBO_ROUTE);
+  if (!name || !operator || !stops || !Object.keys(stops).length) return null;
+  let ret = null;
+  if (r.returnTime != null && r.returnTime !== ''){
+    if (!validTimeStr(r.returnTime)) return null;
+    ret = r.returnTime;
+  }
+  const returnStops = cleanStops(r.returnStops, COLOMBO_ROUTE);
+  if (returnStops === null && r.returnStops != null) return null;
+  const destination = COLOMBO_ROUTE.includes(r.destination) ? r.destination : null;
+  return { name, operator, stops, returnTime: ret,
+           returnStops: returnStops && Object.keys(returnStops).length ? returnStops : null,
+           destination };
+}
+function cleanVillageFields(r){
+  const operator = cleanOperator(r.operator);
+  if (!operator || !VILLAGE_CITIES.includes(r.destination) || !validTimeStr(r.time)) return null;
+  const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
+  return { name, operator, destination: r.destination, time: r.time };
+}
 function sanitizeAdded(raw){
   const out = [];
   if (!raw || typeof raw !== 'object') return out;
   Object.keys(raw).forEach(id => {
     const r = raw[id];
     if (!r || typeof r !== 'object') return;
-    const operator = r.operator === 'CTB' ? 'CTB'
-                   : r.operator === 'Private' ? 'Private' : null;
-    if (!operator) return;
     if (r.type === 'colombo'){
-      const name = typeof r.name === 'string' ? r.name.trim().slice(0, 40) : '';
-      const src = (r.stops && typeof r.stops === 'object') ? r.stops : {};
-      const stops = {};
-      let ok = !!name;
-      COLOMBO_ROUTE.forEach(c => {
-        if (src[c] != null && src[c] !== ''){
-          if (validTimeStr(src[c])) stops[c] = src[c]; else ok = false;
-        }
-      });
-      if (!stops.Neluwa || !stops.Mathugama || !stops.Colombo) ok = false;
-      let ret = null;
-      if (r.returnTime != null && r.returnTime !== ''){
-        if (validTimeStr(r.returnTime)) ret = r.returnTime; else ok = false;
-      }
-      if (ok) out.push({ id, type:'colombo', name, operator, stops, returnTime: ret });
+      const f = cleanColomboFields(r);
+      if (f) out.push({ id, type:'colombo', ...f });
     } else if (r.type === 'village'){
-      if (!VILLAGE_CITIES.includes(r.destination)) return;
-      if (!validTimeStr(r.time)) return;
-      out.push({ id, type:'village', destination:r.destination, time:r.time, operator });
+      const f = cleanVillageFields(r);
+      if (f) out.push({ id, type:'village', ...f });
+    } else if (r.type === 'override' && typeof r.target === 'string' && r.target.length <= 80){
+      const f = r.kind === 'colombo' ? cleanColomboFields(r)
+              : r.kind === 'village' ? cleanVillageFields(r) : null;
+      if (f) out.push({ id, type:'override', kind:r.kind, target:r.target, ...f });
+    } else if (r.type === 'tombstone' && typeof r.target === 'string' && r.target.length <= 80
+               && (r.kind === 'colombo' || r.kind === 'village')){
+      out.push({ id, type:'tombstone', kind:r.kind, target:r.target });
     }
   });
-  return out.slice(0, 500);
+  return out.slice(0, 1000);
 }
-
+function overrideMap(){
+  const m = {};
+  addedBuses.filter(b => b.type === 'override').forEach(b => { m[b.target] = b; });
+  return m;
+}
+function tombstoneSet(){
+  const set = new Set();
+  addedBuses.filter(b => b.type === 'tombstone').forEach(b => set.add(b.target));
+  return set;
+}
+function builtinVillageBuses(){
+  const out = [];
+  VILLAGE_CITIES.forEach(city => {
+    VILLAGE_ROUTES[city].forEach(([time, op], i) => out.push({
+      id:'builtin-village-' + city.toLowerCase() + '-' + (i + 1),
+      name:'', destination:city, time, operator: op === 'CTB' ? 'CTB' : 'Private'
+    }));
+  });
+  return out;
+}
+function mergeBuiltin(kind, base, ovr, dead){
+  if (dead.has(base.id)) return null;
+  const o = ovr[base.id];
+  if (!o) return { ...base, kind, builtin:true, edited:false };
+  const { id, type, target, ...fields } = o;
+  return { ...base, ...fields, id:base.id, kind, builtin:true, edited:true, recordId:o.id };
+}
 function allColomboBuses(){
-  return COLOMBO_BUSES.concat(addedBuses.filter(b => b.type === 'colombo'));
+  const ovr = overrideMap(), dead = tombstoneSet();
+  const built = COLOMBO_BUSES.map(b => mergeBuiltin('colombo', b, ovr, dead)).filter(Boolean);
+  const added = addedBuses.filter(b => b.type === 'colombo')
+    .map(b => ({ ...b, kind:'colombo', builtin:false, edited:false }));
+  return built.concat(added);
+}
+function allVillageBuses(){
+  const ovr = overrideMap(), dead = tombstoneSet();
+  const built = builtinVillageBuses()
+    .map(b => mergeBuiltin('village', b, ovr, dead)).filter(Boolean);
+  const added = addedBuses.filter(b => b.type === 'village')
+    .map(b => ({ ...b, kind:'village', builtin:false, edited:false }));
+  return built.concat(added);
 }
 function allVillageRoutes(city){
-  const extra = addedBuses
-    .filter(b => b.type === 'village' && b.destination === city)
-    .map(b => [b.time, b.operator === 'CTB' ? 'CTB' : 'P']);
-  return VILLAGE_ROUTES[city].concat(extra);
+  return allVillageBuses().filter(b => b.destination === city);
+}
+/* Every bus incl. deleted built-ins, for the manage panel */
+function manageableBuses(){
+  const ovr = overrideMap(), dead = tombstoneSet();
+  const list = [];
+  COLOMBO_BUSES.forEach(b => {
+    const merged = mergeBuiltin('colombo', b, ovr, dead);
+    list.push(merged || { ...b, kind:'colombo', builtin:true, edited:!!ovr[b.id], deleted:true });
+  });
+  builtinVillageBuses().forEach(b => {
+    const merged = mergeBuiltin('village', b, ovr, dead);
+    list.push(merged || { ...b, kind:'village', builtin:true, edited:!!ovr[b.id], deleted:true });
+  });
+  addedBuses.filter(b => b.type === 'colombo' || b.type === 'village')
+    .forEach(b => list.push({ ...b, kind:b.type, builtin:false, edited:false }));
+  return list;
+}
+function findManageable(kind, id){
+  return manageableBuses().find(b => b.kind === kind && b.id === id) || null;
 }
 
 /* ---------------- Route logic ---------------- */
@@ -1010,23 +1325,28 @@ function searchBuses(from, to, timeMins){
       return { kind:'results', items: all.filter(i => toMin(i.dep) >= timeMins),
                firstTomorrow: all.length ? all[0].dep : null };
     }
-    /* backward */
-    if (from === 'Colombo'){ /* return departures; intermediate stop times unknown */
-      const all = allColomboBuses()
-        .filter(b => b.returnTime)
-        .map(b => ({ name:b.name, operator:b.operator, dep:b.returnTime, arr:null, from, to, note:'arrivalNotListed' }))
-        .sort((a,b) => toMin(a.dep) - toMin(b.dep));
-      return { kind:'results', items: all.filter(i => toMin(i.dep) >= timeMins),
-               firstTomorrow: all.length ? all[0].dep : null };
-    }
+    /* backward: return leg from returnTime + returnStops where listed.
+       Nothing is invented for stops without a listed return time. */
+    const all = allColomboBuses().map(b => {
+      const ret = {};
+      if (b.returnTime) ret.Colombo = b.returnTime;
+      if (b.returnStops) Object.assign(ret, b.returnStops);
+      if (!ret[from]) return null;
+      const arr = ret[to] || null;
+      return { name:b.name, operator:b.operator, dep:ret[from], arr, from, to,
+               note: arr ? null : 'arrivalNotListed' };
+    }).filter(Boolean).sort((a,b) => toMin(a.dep) - toMin(b.dep));
+    if (all.length) return { kind:'results',
+      items: all.filter(i => toMin(i.dep) >= timeMins),
+      firstTomorrow: all[0].dep };
     return { kind:'return-empty', items:[], flipTo: to };
   }
 
   if (from === 'Neluwa' && VILLAGE_CITIES.includes(to)){
     const all = allVillageRoutes(to)
-      .map(([time, op]) => ({ name: villageBusName(op === 'P' ? 'Private' : 'CTB'),
-                              operator: op === 'P' ? 'Private' : 'CTB',
-                              dep: time, arr: null, from, to, note: null }))
+      .map(b => ({ name: b.name || villageBusName(b.operator),
+                    operator: b.operator,
+                    dep: b.time, arr: null, from, to, note: null }))
       .sort((a,b) => toMin(a.dep) - toMin(b.dep));
     return { kind:'results', items: all.filter(i => toMin(i.dep) >= timeMins),
              firstTomorrow: all.length ? all[0].dep : null };
@@ -1040,13 +1360,18 @@ function searchBuses(from, to, timeMins){
 /* All departures from Neluwa today, sorted (for the hero) */
 function neluwaDepartures(){
   const list = [];
-  allColomboBuses().forEach(b => list.push({
-    name:b.name, operator:b.operator, dep:b.stops.Neluwa, arr:b.stops.Colombo, to:'Colombo'
-  }));
+  allColomboBuses().filter(b => b.stops.Neluwa).forEach(b => {
+    const dest = (b.destination && b.stops[b.destination]) ? b.destination
+      : (b.stops.Colombo ? 'Colombo'
+         : COLOMBO_ROUTE.filter(c => b.stops[c]).pop());
+    if (!dest || dest === 'Neluwa') return;
+    list.push({ name:b.name, operator:b.operator, dep:b.stops.Neluwa,
+                arr:b.stops[dest] || null, to:dest });
+  });
   VILLAGE_CITIES.forEach(city => {
-    allVillageRoutes(city).forEach(([time, op]) => list.push({
-      name: villageBusName(op === 'P' ? 'Private' : 'CTB'),
-      operator: op === 'P' ? 'Private' : 'CTB', dep: time, arr: null, to: city
+    allVillageRoutes(city).forEach(b => list.push({
+      name: b.name || villageBusName(b.operator),
+      operator: b.operator, dep: b.time, arr: null, to: city
     }));
   });
   return list.sort((a,b) => toMin(a.dep) - toMin(b.dep));
@@ -1074,7 +1399,7 @@ function renderHero(){
   if (bus.arr) meta += '<span>🏁 ' + t('arrivesAt', { city: cityName(bus.to), time: fmt12(bus.arr) }) + '</span>';
   if (tomorrowMode) meta += '<span>🌙 ' + t('noMoreToday') + '</span>';
 
-  hero.innerHTML =
+  $('heroTop').innerHTML =
     '<div class="hero-label"><span class="live-dot"></span>' + label + '</div>' +
     '<div class="hero-main">' +
       '<div><div class="hero-name">' + esc(bus.name) + '</div>' +
@@ -1171,6 +1496,25 @@ function doSearch(scroll){
   if (scroll) $('resultsSection').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
+/* Owner edit/delete controls (visible only to signed-in owner) */
+let pendingDeleteKey = null;
+let pendingDeleteTimer2 = null;
+function ownerActions(kind, id, compact){
+  if (typeof isOwner !== 'function' || !isOwner(authUser)) return '';
+  const key = kind + ':' + id;
+  const confirming = pendingDeleteKey === key;
+  if (compact){
+    return '<span class="chip-actions">' +
+      '<button type="button" data-edit="' + esc(key) + '" aria-label="' + t('edit') + '">✎</button>' +
+      '<button type="button" class="' + (confirming ? 'confirm' : '') + '" data-delbus="' + esc(key) +
+      '" aria-label="' + t('delete') + '">' + (confirming ? t('deleteConfirm') : '×') + '</button></span>';
+  }
+  return '<span class="owner-actions">' +
+    '<button type="button" class="edit-btn" data-edit="' + esc(key) + '">✎ ' + t('edit') + '</button>' +
+    '<button type="button" class="delete-btn' + (confirming ? ' confirm' : '') +
+    '" data-delbus="' + esc(key) + '">' + (confirming ? t('deleteConfirm') : t('delete')) + '</button></span>';
+}
+
 /* ---------------- Timetable ---------------- */
 function renderTimetable(){
   const now = nowMins();
@@ -1179,16 +1523,17 @@ function renderTimetable(){
   $('colomboHead').innerHTML =
     '<th>' + t('busCol') + '</th>' +
     COLOMBO_ROUTE.map(c => '<th>' + cityName(c) + '</th>').join('');
-  const buses = [...allColomboBuses()].sort((a,b) => toMin(a.stops.Neluwa) - toMin(b.stops.Neluwa));
-  let nextIdx = buses.findIndex(b => toMin(b.stops.Neluwa) >= now);
+  const firstStop = b => COLOMBO_ROUTE.map(c => b.stops[c]).find(Boolean) || '23:59';
+  const buses = [...allColomboBuses()].sort((a,b) => toMin(firstStop(a)) - toMin(firstStop(b)));
+  let nextIdx = buses.findIndex(b => b.stops.Neluwa && toMin(b.stops.Neluwa) >= now);
   const colomboTomorrow = nextIdx === -1;
-  if (colomboTomorrow) nextIdx = 0;
+  if (colomboTomorrow) nextIdx = buses.findIndex(b => b.stops.Neluwa);
   $('colomboBody').innerHTML = buses.map((b, i) => {
-    const past = !colomboTomorrow && toMin(b.stops.Neluwa) < now;
+    const past = !colomboTomorrow && b.stops.Neluwa && toMin(b.stops.Neluwa) < now;
     const tag = i === nextIdx
       ? '<span class="next-tag">' + t('next') + (colomboTomorrow ? ' · ' + t('tomorrow') : '') + '</span>' : '';
     return '<tr class="' + (i === nextIdx ? 'is-next' : past ? 'past' : '') + '">' +
-      '<td class="bus-cell">' + esc(b.name) + tag + '<br>' + operatorBadge(b.operator) + '</td>' +
+      '<td class="bus-cell">' + esc(b.name) + tag + '<br>' + operatorBadge(b.operator) + ownerActions('colombo', b.id) + '</td>' +
       COLOMBO_ROUTE.map(c => '<td>' + (b.stops[c] ? fmt12(b.stops[c]) : '—') + '</td>').join('') +
     '</tr>';
   }).join('');
@@ -1203,23 +1548,34 @@ function renderTimetable(){
     const past = !returnTomorrow && toMin(b.returnTime) < now;
     const tag = i === rNext
       ? '<span class="next-tag">' + t('next') + (returnTomorrow ? ' · ' + t('tomorrow') : '') + '</span>' : '';
+    const rStops = b.returnStops
+      ? '<span class="rstops">' + COLOMBO_ROUTE.slice().reverse()
+          .filter(c => b.returnStops[c])
+          .map(c => cityName(c) + ' ' + fmt12(b.returnStops[c])).join(' · ') + '</span>' : '';
     return '<div class="return-row' + (i === rNext ? ' is-next' : past ? ' past' : '') + '">' +
-      '<span class="rname">' + esc(b.name) + '</span>' + operatorBadge(b.operator) + tag +
+      '<span class="rname">' + esc(b.name) + '</span>' + operatorBadge(b.operator) + tag + rStops +
+      ownerActions('colombo', b.id) +
       '<span class="rtime">' + fmt12(b.returnTime) + '</span></div>';
   }).join('');
 
   /* Village groups */
   $('villageGroups').innerHTML = VILLAGE_CITIES.map(city => {
-    const rows = [...allVillageRoutes(city)].sort((a,b) => toMin(a[0]) - toMin(b[0]));
-    let nIdx = rows.findIndex(([time]) => toMin(time) >= now);
+    const rows = [...allVillageRoutes(city)].sort((a,b) => toMin(a.time) - toMin(b.time));
+    let nIdx = rows.findIndex(b => toMin(b.time) >= now);
     const tomorrowMode = nIdx === -1;
     if (tomorrowMode) nIdx = 0;
-    const chips = rows.map(([time, op], i) => {
-      const past = !tomorrowMode && toMin(time) < now;
-      const opLabel = op === 'CTB' ? 'CTB' : t('private');
-      const opCls = op === 'CTB' ? 'badge-ctb' : 'badge-priv';
+    const chips = rows.map((b, i) => {
+      const past = !tomorrowMode && toMin(b.time) < now;
+      const opLabel = b.operator === 'CTB' ? 'CTB'
+                    : b.operator === 'A/C' ? 'A/C'
+                    : b.operator === 'Private' ? t('private') : t('operatorNotListed');
+      const opCls = b.operator === 'CTB' ? 'badge-ctb'
+                  : b.operator === 'A/C' ? 'badge-ac'
+                  : b.operator === 'Private' ? 'badge-priv' : 'badge-unknown';
       return '<span class="time-chip' + (i === nIdx ? ' is-next' : past ? ' past' : '') + '">' +
-        fmt12(time) + '<span class="op ' + opCls + '">' + opLabel + '</span></span>';
+        (b.name ? esc(b.name) + ' ' : '') + fmt12(b.time) +
+        '<span class="op ' + opCls + '">' + opLabel + '</span>' +
+        ownerActions('village', b.id, true) + '</span>';
     }).join('');
     return '<div class="village-group">' +
       '<div class="route-head"><span class="route-dot" style="background:' + DEST_STYLE[city].dot + '"></span>' +
@@ -1227,6 +1583,69 @@ function renderTimetable(){
       ' <span style="color:var(--muted);font-weight:700;font-size:13.5px">· ' + t('fromNeluwa') + '</span></h3></div>' +
       '<div class="time-grid">' + chips + '</div></div>';
   }).join('');
+}
+
+/* ---------------- Home routes in hero card (v3.5) ----------------
+   Colombo + Galle route rows inside the NEXT BUS hero card, owner
+   request 2026-12-29 (marked screenshot); no separate route card.
+   Tapping a tab opens its full Neluwa departure list below; tapping
+   the active tab again closes it. Search + timetable unchanged. */
+let activeRouteTab = null; /* 'colombo' | 'galle' | null */
+
+function routeNextLabel(to){
+  const res = searchBuses('Neluwa', to, nowMins());
+  if (res.items.length) return t('nextAt', { time: fmt12(res.items[0].dep) });
+  if (res.firstTomorrow) return t('firstTomorrowAt', { time: fmt12(res.firstTomorrow) });
+  return '';
+}
+function renderRouteTabs(){
+  $('colomboTabNext').textContent = routeNextLabel('Colombo');
+  $('galleTabNext').textContent = routeNextLabel('Galle');
+  $('routeTabColombo').classList.toggle('active', activeRouteTab === 'colombo');
+  $('routeTabGalle').classList.toggle('active', activeRouteTab === 'galle');
+  $('routeTabColombo').setAttribute('aria-selected', activeRouteTab === 'colombo' ? 'true' : 'false');
+  $('routeTabGalle').setAttribute('aria-selected', activeRouteTab === 'galle' ? 'true' : 'false');
+
+  const panel = $('routePanel');
+  if (!activeRouteTab){ panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  const to = activeRouteTab === 'colombo' ? 'Colombo' : 'Galle';
+  const res = searchBuses('Neluwa', to, 0); /* full day list, earliest first */
+  if (activeRouteTab === 'colombo'){
+    /* Neluwa-Kadawatha (A/C) bus: Colombo arrival not listed, so it cannot
+       appear in Neluwa→Colombo search; show it here with its Kadawatha
+       time, merged in departure order. */
+    const kd = searchBuses('Neluwa', 'Kadawatha', 0).items
+      .map(i => ({ ...i, note:'kadawathaNote' }));
+    res.items = res.items.concat(kd).sort((a,b) => toMin(a.dep) - toMin(b.dep));
+  }
+  $('routePanelTitle').textContent =
+    t(activeRouteTab === 'colombo' ? 'colomboPanelTitle' : 'gallePanelTitle');
+  $('routePanelSub').textContent =
+    res.items.length === 1 ? t('busCount1') : t('busesCount', { n: res.items.length });
+  const now = nowMins();
+  let nextMarked = false;
+  let html = '<p class="route-note">' +
+    t(activeRouteTab === 'colombo' ? 'colomboPanelNote' : 'gallePanelNote') + '</p>';
+  if (activeRouteTab === 'galle'){
+    html += '<div class="village-links"><span class="route-note" style="margin:0;align-self:center">' +
+      t('alsoVillage') + '</span>' +
+      ['Udugama','Dellawa'].map(city =>
+        '<button class="village-link" type="button" data-village="' + city + '">' +
+        '<span class="dot" style="background:' + DEST_STYLE[city].dot + '"></span>' +
+        cityName('Neluwa') + ' → ' + cityName(city) + '</button>').join('') + '</div>';
+  }
+  html += res.items.map(item => {
+    const isNext = !nextMarked && toMin(item.dep) >= now;
+    if (isNext) nextMarked = true;
+    return resultCard(item, isNext);
+  }).join('');
+  $('routePanelBody').innerHTML = html;
+}
+function toggleRouteTab(which){
+  activeRouteTab = activeRouteTab === which ? null : which;
+  renderRouteTabs();
+  if (activeRouteTab) $('routePanel').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
 /* ---------------- Selects & chips ---------------- */
@@ -1243,7 +1662,7 @@ function refreshToOptions(keepTo){
 }
 function renderChips(){
   const routes = [
-    ['Neluwa','Colombo'], ['Neluwa','Galle'], ['Neluwa','Udugama'],
+    ['Neluwa','Colombo'], ['Neluwa','Kadawatha'], ['Neluwa','Galle'], ['Neluwa','Udugama'],
     ['Neluwa','Dellawa'], ['Colombo','Neluwa']
   ];
   $('quickChips').innerHTML = routes.map(([f, to]) =>
@@ -1271,6 +1690,7 @@ function applyLanguage(){
   updatePanelConnection();
   renderChips();
   renderHero();
+  renderRouteTabs();
   if (lastSearch && $('resultsSection').style.display !== 'none'){
     renderResults(searchBuses(lastSearch.from, lastSearch.to, lastSearch.timeMins),
                   lastSearch.from, lastSearch.to);
@@ -1315,6 +1735,7 @@ let authUser = null;   /* current Firebase user, or null while signed out */
 
 function refreshDynamic(){
   renderHero();
+  renderRouteTabs();
   if (lastSearch && $('resultsSection').style.display !== 'none'){
     renderResults(searchBuses(lastSearch.from, lastSearch.to, lastSearch.timeMins),
                   lastSearch.from, lastSearch.to);
@@ -1419,8 +1840,6 @@ function initFirebase(){
    verified account, so reading this file gives nobody access. */
 const OWNER_EMAIL = 'alllecture2022@gmail.com';
 let addType = 'colombo';
-let pendingDeleteId = null;
-let pendingDeleteTimer = null;
 
 function updatePanelConnection(){
   const note = $('panelOffline');
@@ -1433,12 +1852,22 @@ function updatePanelConnection(){
     note.textContent = fbSettled ? t('offlineMsg') : t('connecting');
   }
 }
+let editingBus = null; /* {kind, id, builtin} while updating */
 function renderAddLabels(){
-  $('lblStopMorawaka').textContent = cityName('Morawaka') + ' (' + t('optional') + ')';
-  $('lblStopNeluwa').textContent = cityName('Neluwa');
-  $('lblStopMathugama').textContent = cityName('Mathugama');
-  $('lblStopColombo').textContent = cityName('Colombo');
-  $('lblReturn').textContent = t('returnFromColombo') + ' (' + t('optional') + ')';
+  const opt = ' (' + t('optional') + ')';
+  $('lblStopMorawaka').textContent = cityName('Morawaka') + opt;
+  $('lblStopNeluwa').textContent = cityName('Neluwa') + opt;
+  $('lblStopMathugama').textContent = cityName('Mathugama') + opt;
+  $('lblStopKadawatha').textContent = cityName('Kadawatha') + opt;
+  $('lblStopColombo').textContent = cityName('Colombo') + opt;
+  $('lblReturn').textContent = t('returnFromColombo') + opt;
+  $('lblRetKadawatha').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Kadawatha') + opt;
+  $('lblRetNeluwa').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Neluwa') + opt;
+  $('lblRetMathugama').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Mathugama') + opt;
+  $('lblRetMorawaka').textContent = t('returnFromColombo').split(' ')[0] + ' ' + cityName('Morawaka') + opt;
+  $('lblVillageName').textContent = t('busName') + opt;
+  $('panelTitle').textContent = editingBus ? t('updateBusTitle') : t('addBusTitle');
+  $('addSubmitBtn').textContent = editingBus ? t('updateBus') : t('addBus');
 }
 function isOwner(u){
   return !!u && !u.isAnonymous && u.email === OWNER_EMAIL && u.emailVerified === true;
@@ -1453,16 +1882,20 @@ function renderPanelAuth(){
     $('signedInAs').textContent = t('signedInAs', { email: authUser.email });
     renderManageList();
   } else if (authUser && !authUser.isAnonymous){
+    if ($('manageList')) $('manageList').innerHTML = '';
     gate.style.display = 'none';
     form.style.display = 'none';
     notOwner.style.display = 'block';
     $('notOwnerText').textContent =
       t('signedInAs', { email: authUser.email || '' }) + ' ' + t('notOwner');
   } else {
+    if ($('manageList')) $('manageList').innerHTML = '';
     gate.style.display = 'block';
     notOwner.style.display = 'none';
     form.style.display = 'none';
   }
+  /* Owner controls in timetable appear/disappear with sign-in */
+  if (typeof renderTimetable === 'function' && $('colomboBody')) renderTimetable();
 }
 function showSignInError(msg){
   const e = $('signInError');
@@ -1482,12 +1915,9 @@ function doSignIn(){
     if (code === 'auth/popup-blocked' ||
         code === 'auth/operation-not-supported-in-this-environment' ||
         code === 'auth/web-storage-unsupported'){
-      /* Mobile browsers often block popups: fall back to redirect.
-         getRedirectResult() in initFirebase completes it on return. */
       fbAuth.signInWithRedirect(provider).catch(() => showSignInError(t('signInFailed')));
     } else if (code === 'auth/popup-closed-by-user' ||
                code === 'auth/cancelled-popup-request'){
-      /* The user closed the popup themselves: stay quiet. */
     } else {
       showSignInError(t('signInFailed'));
     }
@@ -1496,8 +1926,6 @@ function doSignIn(){
 function doSignOut(){
   if (fbAuth){
     fbAuth.signOut().catch(() => {});
-    /* onAuthStateChanged re-renders the panel and restores the
-       anonymous session behind the live counter. */
   } else {
     authUser = null;
     renderPanelAuth();
@@ -1529,100 +1957,219 @@ function showAddOk(msg){
   e.style.display = 'block';
   $('addError').style.display = 'none';
 }
-function submitAddBus(){
-  let record = null;
-  if (addType === 'colombo'){
-    const name = $('abName').value.trim();
-    if (!name){ showAddError(t('errName')); return; }
-    const stops = {};
-    const fields = [
-      ['Morawaka', 'abMorawaka', false],
-      ['Neluwa', 'abNeluwa', true],
-      ['Mathugama', 'abMathugama', true],
-      ['Colombo', 'abColombo', true]
-    ];
-    for (const [city, id, required] of fields){
-      const v = $(id).value;
-      if (!v){
-        if (required){ showAddError(t('errTime', { field: cityName(city) })); return; }
-        continue;
-      }
-      if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return; }
-      stops[city] = v;
-    }
-    const ordered = COLOMBO_ROUTE.filter(c => stops[c]).map(c => toMin(stops[c]));
-    for (let i = 1; i < ordered.length; i++){
-      if (ordered[i] <= ordered[i - 1]){ showAddError(t('errOrder')); return; }
-    }
-    record = { type:'colombo', name:name.slice(0, 40),
-               operator:$('abOperator').value, stops, createdAt:Date.now() };
-    const ret = $('abReturn').value;
-    if (ret){
-      if (!validTimeStr(ret)){ showAddError(t('errTime', { field: t('returnFromColombo') })); return; }
-      record.returnTime = ret;
-    }
+const FORM_IDS = ['abName','abMorawaka','abNeluwa','abMathugama','abKadawatha','abColombo',
+  'abReturn','abRetKadawatha','abRetNeluwa','abRetMathugama','abRetMorawaka',
+  'abVillageName','abVillageTime'];
+function clearForm(){ FORM_IDS.forEach(id => { $(id).value = ''; }); }
+function cancelEdit(){
+  editingBus = null;
+  clearForm();
+  $('cancelEditBtn').style.display = 'none';
+  renderAddLabels();
+}
+function startEdit(kind, id){
+  if (!isOwner(authUser)) return;
+  const b = findManageable(kind, id);
+  if (!b || b.deleted) return;
+  editingBus = { kind, id, builtin: !!b.builtin };
+  setAddType(kind);
+  clearForm();
+  if (kind === 'colombo'){
+    $('abName').value = b.name || '';
+    $('abOperator').value = b.operator;
+    COLOMBO_ROUTE.forEach(c => { $('ab' + c).value = b.stops[c] || ''; });
+    $('abReturn').value = b.returnTime || '';
+    const rs = b.returnStops || {};
+    $('abRetKadawatha').value = rs.Kadawatha || '';
+    $('abRetNeluwa').value = rs.Neluwa || '';
+    $('abRetMathugama').value = rs.Mathugama || '';
+    $('abRetMorawaka').value = rs.Morawaka || '';
   } else {
-    const time = $('abVillageTime').value;
-    if (!validTimeStr(time)){ showAddError(t('errTime', { field: t('departureTime') })); return; }
-    record = { type:'village', destination:$('abDestination').value, time,
-               operator:$('abVillageOperator').value, createdAt:Date.now() };
+    $('abVillageName').value = b.name || '';
+    $('abDestination').value = b.destination;
+    $('abVillageTime').value = b.time || '';
+    $('abVillageOperator').value = b.operator;
   }
+  $('cancelEditBtn').style.display = 'block';
+  renderAddLabels();
+  switchPage('about');
+  openAddPanel();
+}
+function readColomboForm(){
+  const name = $('abName').value.trim();
+  if (!name){ showAddError(t('errName')); return null; }
+  const stops = {};
+  for (const city of COLOMBO_ROUTE){
+    const v = $('ab' + city).value;
+    if (!v) continue;
+    if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return null; }
+    stops[city] = v;
+  }
+  const returnStops = {};
+  const retFields = [['Kadawatha','abRetKadawatha'],['Neluwa','abRetNeluwa'],
+                     ['Mathugama','abRetMathugama'],['Morawaka','abRetMorawaka']];
+  for (const [city, id] of retFields){
+    const v = $(id).value;
+    if (!v) continue;
+    if (!validTimeStr(v)){ showAddError(t('errTime', { field: cityName(city) })); return null; }
+    returnStops[city] = v;
+  }
+  let returnTime = null;
+  const ret = $('abReturn').value;
+  if (ret){
+    if (!validTimeStr(ret)){ showAddError(t('errTime', { field: t('returnFromColombo') })); return null; }
+    returnTime = ret;
+  }
+  if (!Object.keys(stops).length && !returnTime && !Object.keys(returnStops).length){
+    showAddError(t('errOneTime')); return null;
+  }
+  const ordered = COLOMBO_ROUTE.filter(c => stops[c]).map(c => toMin(stops[c]));
+  for (let i = 1; i < ordered.length; i++){
+    if (ordered[i] <= ordered[i - 1]){ showAddError(t('errOrder')); return null; }
+  }
+  const retOrdered = [];
+  if (returnTime) retOrdered.push(toMin(returnTime));
+  COLOMBO_ROUTE.slice().reverse().forEach(c => {
+    if (returnStops[c]) retOrdered.push(toMin(returnStops[c]));
+  });
+  for (let i = 1; i < retOrdered.length; i++){
+    if (retOrdered[i] <= retOrdered[i - 1]){ showAddError(t('errOrder')); return null; }
+  }
+  const filled = COLOMBO_ROUTE.filter(c => stops[c]);
+  const fields = { name: name.slice(0, 40), operator: $('abOperator').value, stops };
+  if (filled.length) fields.destination = filled[filled.length - 1];
+  if (returnTime) fields.returnTime = returnTime;
+  if (Object.keys(returnStops).length) fields.returnStops = returnStops;
+  return fields;
+}
+function readVillageForm(){
+  const time = $('abVillageTime').value;
+  if (!validTimeStr(time)){ showAddError(t('errTime', { field: t('departureTime') })); return null; }
+  const fields = { destination: $('abDestination').value, time,
+                   operator: $('abVillageOperator').value };
+  const name = $('abVillageName').value.trim();
+  if (name) fields.name = name.slice(0, 40);
+  return fields;
+}
+function submitAddBus(){
+  const fields = addType === 'colombo' ? readColomboForm() : readVillageForm();
+  if (!fields) return;
   if (!isOwner(authUser)){ showAddError(t('notOwner')); return; }
-  if (!fbReady || !fbDb){ showAddError(t('offlineMsg')); return; }
+  if (!fbDb){ showAddError(t('offlineMsg')); return; }
   const btn = $('addSubmitBtn');
   btn.disabled = true;
-  fbDb.ref('busmatesBuses').push(record).then(() => {
-    showAddOk(t('addedOk'));
-    ['abName','abMorawaka','abNeluwa','abMathugama','abColombo','abReturn','abVillageTime']
-      .forEach(id => { $(id).value = ''; });
+  let op, okMsg;
+  if (editingBus && editingBus.builtin){
+    op = fbDb.ref('busmatesBuses/ovr-' + editingBus.id)
+      .set({ type:'override', kind:editingBus.kind, target:editingBus.id, ...fields, createdAt:Date.now() });
+    okMsg = t('updatedOk');
+  } else if (editingBus){
+    op = fbDb.ref('busmatesBuses/' + editingBus.id)
+      .set({ type:editingBus.kind, ...fields, createdAt:Date.now() });
+    okMsg = t('updatedOk');
+  } else {
+    op = fbDb.ref('busmatesBuses')
+      .push({ type:addType, ...fields, createdAt:Date.now() });
+    okMsg = t('addedOk');
+  }
+  op.then(() => {
+    showAddOk(okMsg);
+    cancelEdit();
   }).catch(() => {
-    showAddError(t('addFailed'));
+    showAddError(editingBus ? t('updateFailed') : t('addFailed'));
   }).then(() => { btn.disabled = false; });
+}
+function manageSummary(b){
+  if (b.kind === 'colombo'){
+    const filled = COLOMBO_ROUTE.filter(c => b.stops[c]);
+    const route = filled.length
+      ? cityName(filled[0]) + ' ' + fmt12(b.stops[filled[0]]) +
+        (filled.length > 1 ? ' → ' + cityName(filled[filled.length - 1]) + ' ' +
+          fmt12(b.stops[filled[filled.length - 1]]) : '')
+      : (b.returnTime ? cityName('Colombo') + ' ' + fmt12(b.returnTime) : '');
+    return esc(b.name) + (route ? ' · ' + route : '');
+  }
+  return (b.name ? esc(b.name) + ' · ' : '') + cityName('Neluwa') + ' → ' +
+         cityName(b.destination) + ' · ' + fmt12(b.time);
 }
 function renderManageList(){
   const wrap = $('manageList');
   if (!wrap) return;
-  if (!addedBuses.length){
+  const filter = $('manageFilter') ? $('manageFilter').value : 'all';
+  let list = manageableBuses();
+  if (filter === 'colombo') list = list.filter(b => b.kind === 'colombo');
+  else if (VILLAGE_CITIES.includes(filter)) list = list.filter(b => b.kind === 'village' && b.destination === filter);
+  else if (filter === 'changed') list = list.filter(b => b.edited || b.deleted || !b.builtin);
+  if (!list.length){
     wrap.innerHTML = '<p class="section-sub" style="margin:0">' + t('noAddedBuses') + '</p>';
     return;
   }
-  wrap.innerHTML = addedBuses.map(b => {
-    const summary = b.type === 'colombo'
-      ? esc(b.name) + ' · ' + cityName('Neluwa') + ' ' + fmt12(b.stops.Neluwa) +
-        ' → ' + cityName('Colombo') + ' ' + fmt12(b.stops.Colombo)
-      : cityName('Neluwa') + ' → ' + cityName(b.destination) + ' · ' + fmt12(b.time);
-    const confirming = pendingDeleteId === b.id;
-    return '<div class="manage-row"><span class="manage-summary">' + summary + '</span>' +
-      operatorBadge(b.operator) +
-      '<button type="button" class="delete-btn' + (confirming ? ' confirm' : '') +
-      '" data-del="' + esc(b.id) + '">' +
-      (confirming ? t('deleteConfirm') : t('delete')) + '</button></div>';
+  wrap.innerHTML = list.map(b => {
+    const key = b.kind + ':' + b.id;
+    const confirming = pendingDeleteKey === key;
+    const tag = b.deleted ? '<span class="status-tag deleted">' + t('deletedTag') + '</span>'
+              : b.edited ? '<span class="status-tag">' + t('editedTag') + '</span>'
+              : !b.builtin ? '<span class="status-tag">' + t('addedTag') + '</span>' : '';
+    let actions = '';
+    if (b.deleted || b.edited){
+      actions += '<button type="button" class="restore-btn" data-restore="' + esc(key) + '">' +
+                 t('restore') + '</button>';
+    }
+    if (!b.deleted){
+      actions += '<button type="button" class="edit-btn" data-edit="' + esc(key) + '">✎ ' + t('edit') + '</button>' +
+        '<button type="button" class="delete-btn' + (confirming ? ' confirm' : '') +
+        '" data-delbus="' + esc(key) + '">' + (confirming ? t('deleteConfirm') : t('delete')) + '</button>';
+    }
+    return '<div class="manage-row"><span class="manage-summary">' + manageSummary(b) + '</span>' +
+      operatorBadge(b.operator) + tag + actions + '</div>';
   }).join('');
 }
-function handleDeleteClick(btn){
-  const id = btn.getAttribute('data-del');
-  if (pendingDeleteId !== id){
-    pendingDeleteId = id;
-    renderManageList();
-    clearTimeout(pendingDeleteTimer);
-    pendingDeleteTimer = setTimeout(() => {
-      pendingDeleteId = null;
-      renderManageList();
+function refreshAfterWrite(){
+  renderManageList();
+  refreshDynamic();
+}
+function handleDeleteBus(key){
+  if (pendingDeleteKey !== key){
+    pendingDeleteKey = key;
+    refreshAfterWrite();
+    clearTimeout(pendingDeleteTimer2);
+    pendingDeleteTimer2 = setTimeout(() => {
+      pendingDeleteKey = null;
+      refreshAfterWrite();
     }, 3500);
     return;
   }
-  clearTimeout(pendingDeleteTimer);
-  pendingDeleteId = null;
-  if (!isOwner(authUser) || !fbReady || !fbDb){
+  clearTimeout(pendingDeleteTimer2);
+  pendingDeleteKey = null;
+  const sep = key.indexOf(':');
+  const kind = key.slice(0, sep), id = key.slice(sep + 1);
+  const b = findManageable(kind, id);
+  if (!b || !isOwner(authUser) || !fbDb){
     showAddError(t('deleteFailed'));
-    renderManageList();
+    refreshAfterWrite();
     return;
   }
-  fbDb.ref('busmatesBuses/' + id).remove().then(() => {
-    showAddOk(t('deletedOk'));
-  }).catch(() => {
-    showAddError(t('deleteFailed'));
-  });
+  const op = b.builtin
+    ? fbDb.ref('busmatesBuses/del-' + id)
+        .set({ type:'tombstone', kind, target:id, createdAt:Date.now() })
+    : fbDb.ref('busmatesBuses/' + id).remove();
+  op.then(() => { showAddOk(t('deletedOk')); })
+    .catch(() => { showAddError(t('deleteFailed')); })
+    .then(refreshAfterWrite);
+}
+function handleRestoreBus(key){
+  const sep = key.indexOf(':');
+  const kind = key.slice(0, sep), id = key.slice(sep + 1);
+  const b = findManageable(kind, id);
+  if (!b || !isOwner(authUser) || !fbDb){
+    showAddError(t('restoreFailed'));
+    return;
+  }
+  const path = b.deleted ? 'busmatesBuses/del-' + id : 'busmatesBuses/ovr-' + id;
+  fbDb.ref(path).remove()
+    .then(() => { showAddOk(t('restoredOk')); })
+    .catch(() => { showAddError(t('restoreFailed')); })
+    .then(refreshAfterWrite);
 }
 
 /* Local test hook: lets verification inject sample added-bus records
@@ -1635,6 +2182,19 @@ window.BusMatesTest = {
     renderManageList();
   },
   getAddedBuses: function(){ return addedBuses; },
+  getColomboBuses: function(){ return allColomboBuses(); },
+  getVillageBuses: function(){ return allVillageBuses(); },
+  getManageable: function(){ return manageableBuses(); },
+  setMockDb: function(record){
+    fbDb = { ref: function(path){
+      return {
+        set: function(v){ record.push({ op:'set', path, value:v }); return Promise.resolve(); },
+        push: function(v){ record.push({ op:'push', path, value:v }); return Promise.resolve(); },
+        remove: function(){ record.push({ op:'remove', path }); return Promise.resolve(); }
+      };
+    } };
+    fbReady = true;
+  },
   setAuthState: function(state){
     if (state === 'owner'){
       authUser = { email: OWNER_EMAIL, emailVerified: true, isAnonymous: false };
@@ -1646,6 +2206,7 @@ window.BusMatesTest = {
       authUser = null;
     }
     renderPanelAuth();
+    refreshDynamic();
   }
 };
 
@@ -1693,6 +2254,17 @@ function init(){
   $('nowBtn').addEventListener('click', () => { $('departureTime').value = nowHHMM(); });
   $('searchBtn').addEventListener('click', () => doSearch(true));
 
+  $('routeTabColombo').addEventListener('click', () => toggleRouteTab('colombo'));
+  $('routeTabGalle').addEventListener('click', () => toggleRouteTab('galle'));
+  $('routePanelBody').addEventListener('click', e => {
+    const link = e.target.closest('[data-village]');
+    if (!link) return;
+    $('fromCity').value = 'Neluwa';
+    refreshToOptions(link.getAttribute('data-village'));
+    $('departureTime').value = nowHHMM();
+    doSearch(true);
+  });
+
   $('quickChips').addEventListener('click', e => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
@@ -1733,9 +2305,20 @@ function init(){
   $('typeColomboBtn').addEventListener('click', () => setAddType('colombo'));
   $('typeVillageBtn').addEventListener('click', () => setAddType('village'));
   $('addSubmitBtn').addEventListener('click', submitAddBus);
-  $('manageList').addEventListener('click', e => {
-    const btn = e.target.closest('[data-del]');
-    if (btn) handleDeleteClick(btn);
+  $('cancelEditBtn').addEventListener('click', cancelEdit);
+  $('manageFilter').addEventListener('change', renderManageList);
+  document.addEventListener('click', e => {
+    const editBtn = e.target.closest('[data-edit]');
+    if (editBtn){
+      const key = editBtn.getAttribute('data-edit');
+      const sep = key.indexOf(':');
+      startEdit(key.slice(0, sep), key.slice(sep + 1));
+      return;
+    }
+    const delBtn = e.target.closest('[data-delbus]');
+    if (delBtn){ handleDeleteBus(delBtn.getAttribute('data-delbus')); return; }
+    const resBtn = e.target.closest('[data-restore]');
+    if (resBtn) handleRestoreBus(resBtn.getAttribute('data-restore'));
   });
 
   /* Keep hero, countdowns and highlights fresh */
